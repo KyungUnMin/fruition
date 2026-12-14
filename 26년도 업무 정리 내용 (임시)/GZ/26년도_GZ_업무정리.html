@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>26년도 건즈(GunZ) 업무 정리</title>
+<style>
+:root{
+  --bg:#fbfbfa;--card:#fff;--ink:#37352f;--sub:#787774;--line:#e9e9e7;--soft:#f1f1ef;
+  --blue:#2f6fde;--blue-s:#e7f0fd;--green:#2f8a5b;--green-s:#e6f4ec;--red:#c4453d;--red-s:#fbeaea;
+  --amber:#b7791f;--amber-s:#fdf3e1;--purple:#7a4fc9;--purple-s:#f1ebfb;--code:#f3f2ef;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;font-size:15.5px;line-height:1.75}
+.wrap{display:grid;grid-template-columns:240px 1fr;max-width:1300px;margin:0 auto}
+nav{position:sticky;top:0;height:100vh;overflow:auto;padding:26px 16px;border-right:1px solid var(--line);font-size:14px}
+nav .h{font-size:12px;color:var(--sub);font-weight:700;margin:18px 6px 4px;letter-spacing:.04em}
+nav a{display:block;color:var(--ink);text-decoration:none;padding:3px 8px;border-radius:5px}
+nav a:hover{background:var(--soft)}
+main{padding:40px 56px 100px;min-width:0}
+h1{font-size:32px;margin:0 0 6px}
+h2{font-size:24px;margin:56px 0 14px;padding-bottom:6px;border-bottom:1px solid var(--line);scroll-margin-top:16px}
+h3{font-size:18px;margin:28px 0 10px}
+h4{font-size:15.5px;margin:20px 0 8px}
+p{margin:6px 0}
+.lead{color:var(--sub)}
+code{background:var(--code);color:var(--red);padding:1px 5px;border-radius:4px;font-size:13.5px;font-family:Consolas,"JetBrains Mono",monospace}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14.5px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600}
+td.k{width:110px;background:var(--soft);font-weight:600}
+.aside{display:flex;gap:12px;background:var(--soft);border-radius:8px;padding:14px 16px;margin:14px 0}
+.aside .ic{font-size:20px;line-height:1.4}
+.aside.warn{background:var(--amber-s)}
+.aside.info{background:var(--blue-s)}
+details{border:1px solid var(--line);border-radius:8px;margin:12px 0;background:var(--card)}
+summary{cursor:pointer;padding:10px 14px;font-weight:600;list-style:none}
+summary::before{content:"▶";display:inline-block;font-size:11px;margin-right:8px;transition:transform .15s;color:var(--sub)}
+details[open]>summary::before{transform:rotate(90deg)}
+details>.in{padding:2px 18px 14px}
+.topic{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px 30px;margin:26px 0;scroll-margin-top:16px}
+.topic>h2{margin-top:0;border:none;padding:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.num{font-size:13px;font-weight:800;padding:2px 9px;border-radius:6px;background:var(--blue-s);color:var(--blue)}
+.num.weak{background:var(--soft);color:var(--sub)}
+.meta{color:var(--sub);font-size:13.5px;margin-bottom:10px}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:0 6px;border-radius:4px;margin:0 2px;vertical-align:1px;white-space:nowrap}
+.t-c{background:var(--green-s);color:var(--green)}
+.t-d{background:var(--blue-s);color:var(--blue)}
+.t-q{background:var(--amber-s);color:var(--amber)}
+/* trade-off */
+.to{border:2px solid var(--purple);border-radius:10px;padding:14px 18px;margin:16px 0;background:var(--card)}
+.to .tt{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:700;font-size:15.5px;margin-bottom:6px}
+.to .who{font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px}
+.who.me{background:var(--purple-s);color:var(--purple)}
+.who.org{background:var(--soft);color:var(--sub)}
+.who.rev{background:var(--red-s);color:var(--red)}
+.who.q{background:var(--amber-s);color:var(--amber)}
+.to table td:first-child{font-weight:600;width:30%}
+.to tr.pick td{background:var(--green-s)}
+.to tr.pick td:first-child::before{content:"✅ ";}
+.why{display:grid;grid-template-columns:96px 1fr;gap:4px 10px;font-size:14.5px;margin-top:8px}
+.why b{color:var(--purple)}
+.quote{border-left:3px solid var(--ink);padding:4px 14px;color:var(--ink);margin:10px 0;font-style:normal}
+.c3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.c4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.cell{background:var(--soft);border-radius:8px;padding:10px 12px;font-size:14px}
+.cell .l{font-weight:800;font-size:13px;margin-bottom:3px}
+.cell.c .l{color:var(--blue)} .cell.p .l{color:var(--green)}
+.story{background:var(--blue-s);border-radius:8px;padding:14px 18px;margin-top:14px}
+.story b{color:var(--blue)}
+.frame{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.frame .box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.frame .box h3{margin:0 0 8px}
+ul,ol{padding-left:22px;margin:6px 0} li{margin:2px 0}
+.qa td:first-child{width:46px;font-weight:800;color:var(--amber)}
+@media(max-width:1000px){.wrap{grid-template-columns:1fr}nav{position:static;height:auto;border:none;border-bottom:1px solid var(--line)}main{padding:24px 18px}.c3,.c4,.frame{grid-template-columns:1fr}}
+@media print{nav{display:none}.wrap{display:block}details{border:none}details>summary{display:none}details>.in{display:block}}
+.t-n{background:var(--purple-s);color:var(--purple)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <div class="h">시작</div>
+  <a href="#how">읽는 법</a>
+  <a href="#frame">3C4P 프레임</a>
+  <a href="#bg">배경</a>
+  <a href="#overview">트레이드오프 한눈에</a>
+  <div class="h">핵심 업무</div>
+  <a href="#t3">T3 루덴어스 대응 · DLL 1.0.0</a>
+  <a href="#t5">T5 치지직 드롭스 유실·중복 방지</a>
+  <a href="#t1">T1 크리에이터즈 Steam 연동</a>
+  <a href="#t4">T4 웹 작업 큐 순서 버그</a>
+  <a href="#t7">T7 트위치 드롭스 V2</a>
+  <div class="h">인터뷰 필요</div>
+  <a href="#t6">T6 루덴어스 결제 장애</a>
+  <a href="#t2">T2 스팀 결제·환불 버그</a>
+  <div class="h">부록</div>
+  <a href="#appx">규칙 정비 · 기타 · AI</a>
+  <a href="#qs">확인할 질문</a>
+</nav>
+
+<main>
+<h1>26년도 건즈(GunZ) 업무 정리</h1>
+<p class="lead">2026년 건즈 글로벌 서버에서 한 일 가운데, 면접과 포트폴리오에 쓸 수 있는 것을 골라 <b>트레이드오프 중심</b>으로 정리했습니다. 7월부터 맡은 신규 시스템 두 개(마상 크리에이터즈, 스트리밍 드롭스)와 그 결제·보상 안정화가 대부분입니다.</p>
+<p class="lead" style="font-size:13.5px">근거: 2026년 본인 git 커밋(비머지 199 + 머지 24, 06-11 ~ 12-01), Claude Code 대화 이력, 본인 연구노트 5편, 코드 리뷰 대응 문서 · 작성 2026-12-14 · AI 인수인계용 상세본은 <code>26년도_GZ_업무정리.md</code></p>
+
+<section id="how">
+<div class="aside info"><div class="ic">📌</div><div>
+  <b>읽는 법</b>
+  <ul>
+    <li>주제마다 <b>요약 → 상세(접힘) → ⚖️ 트레이드오프 → 3C4P → 면접용 스토리</b> 순서입니다. 목차는 <b>면접 활용도 순</b>으로 배치했고, 번호(T1~T7)는 시간순입니다.</li>
+    <li><span style="border:2px solid var(--purple);border-radius:4px;padding:0 6px">보라색 테두리</span> 상자가 트레이드오프이고, <span class="tag t-c">✅ 초록 행</span>이 실제로 고른 선택지입니다.</li>
+    <li>결정 주체 배지
+      <ul>
+        <li><span style="font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--purple-s);color:var(--purple)">내 판단</span> 직접 내린 결정</li>
+        <li><span style="font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--soft);color:var(--sub)">조직 지시</span> 위나 협업 부서에서 정해진 것</li>
+        <li><span style="font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--red-s);color:var(--red)">리뷰 반영</span> 리뷰로 바뀐 것 (내 판단이 바뀐 경우 포함)</li>
+        <li><span style="font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--amber-s);color:var(--amber)">확인 필요</span> 누가 정했는지 기록이 없는 것</li>
+      </ul>
+    </li>
+    <li>근거 태그
+      <ul>
+        <li><span class="tag t-c">커밋</span> git으로 확인</li>
+        <li><span class="tag t-d">대화</span> 대화 이력에서 직접 말하거나 결정한 것</li>
+        <li><span class="tag t-n">노트</span> 본인이 쓴 연구노트·리뷰 대응 문서</li>
+        <li><span class="tag t-q">확인 필요</span> 확인 전에는 답안에 쓰지 마세요</li>
+      </ul>
+    </li>
+  </ul>
+</div></div>
+<div class="aside warn"><div class="ic">⚠️</div><div>
+  <ul style="margin:0">
+    <li>키 값, 시크릿, IP, DB 계정, 외부 API 경로, 동료 실명은 넣지 않았습니다. 외부에 낼 때는 내부 테이블명·설정 키·협력사명도 일반화하세요.</li>
+    <li>7~8월 주 작업 세션의 대화 원본이 없어 <b>T1·T2는 근거가 얇습니다</b>(프롬프트 한 줄과 커밋, 연구노트만 있음).</li>
+    <li><b>소재 중복</b>: 지원 이력에 이미 "마상 크리에이터즈 지원 DLL (건즈 글로벌 + DK온라인)"을 썼습니다. T1·T3과 같은 소재입니다(Q1). 25년도 노션의 "대기실 설정 연동"은 2026년 커밋이 없어 25년 소재로 둡니다.</li>
+    <li>성과 수치(매출, 크리에이터 수, 결제 건수)는 자료에 없습니다. 만들어 쓰지 마세요.</li>
+  </ul>
+</div></div>
+</section>
+
+<section id="frame">
+<h2>3C4P 프레임 <span style="font-size:14px;color:var(--sub);font-weight:400">· 유튜브 "면접왕 이형"</span></h2>
+<div class="frame">
+  <div class="box">
+    <h3 style="color:var(--blue)">3C: 왜 했는가 <small style="color:var(--sub);font-weight:400">(배경과 목적)</small></h3>
+    <table>
+      <tr><td class="k">Customer<br><small>고객</small></td><td>만족시키거나 해결해야 할 대상. 1차는 실제 고객(유저, 크리에이터), 2차는 타 부서와 타 회사(웹팀, 기획, 사업, DBA, 빌링사), 3차는 팀원·상사·리뷰어.</td></tr>
+      <tr><td class="k">Company<br><small>회사/조직</small></td><td>당시 조직의 상황, 목표, 과제, 그리고 그 안에서 <b>본인의 역할</b>.</td></tr>
+      <tr><td class="k">Competitor<br><small>경쟁자/대안</small></td><td>벤치마킹하거나 비교한 대상.<br><b style="color:var(--purple)">→ 이 문서에서는 "검토한 대안", 즉 트레이드오프의 반대편으로 씁니다.</b></td></tr>
+    </table>
+  </div>
+  <div class="box">
+    <h3 style="color:var(--green)">4P: 어떻게 했는가 <small style="color:var(--sub);font-weight:400">(실행과 결과)</small></h3>
+    <table>
+      <tr><td class="k">Product<br><small>결과물</small></td><td>최종 결과물이나 핵심 성과.</td></tr>
+      <tr><td class="k">Price<br><small>비용/효율</small></td><td>시간·리소스를 줄인 지점. <b>감수한 비용</b>도 여기에 씁니다.</td></tr>
+      <tr><td class="k">Place<br><small>채널/접점</small></td><td>문제를 해결한 구체적인 위치(코드 경로, DB, DLL, 설정).</td></tr>
+      <tr><td class="k">Promotion<br><small>알리기/소통</small></td><td>문서화, 리뷰 대응 문서, 설득과 협의.</td></tr>
+    </table>
+  </div>
+</div>
+<div class="aside"><div class="ic">💡</div><div><b>트레이드오프를 답변에 녹이는 공식</b>
+  <ol>
+    <li>대안 A와 B가 있었다 (Competitor)</li>
+    <li>A는 ~가 좋지만 ~가 문제였다</li>
+    <li>상황이 ~였기 때문에 B를 택했다 (Company, Customer)</li>
+    <li>그 대가로 ~를 감수했다 (Price)</li>
+    <li>다시 한다면 ~ (성장)</li>
+  </ol></div></div>
+</section>
+
+<section id="bg">
+<h2>배경 (모든 주제 공통)</h2>
+<ul>
+  <li><b>서버</b>: 건즈 매치서버, C++(C++11 이전 문법), MSVC. 레거시 소스 상당수가 CP949. <span class="tag t-c">커밋</span></li>
+  <li><b>퍼블리셔</b>: 글로벌은 Steam. 11월부터 <b>루덴어스</b>(자체 웹 런처로 들어오는 국내 유저, 결제는 국내 빌링사 경유)가 같은 서버에 들어옵니다. <span class="tag t-n">노트</span></li>
+  <li><b>비동기 구조</b>: DB 작업과 웹 작업은 워커 스레드에서 실행하고 결과만 메인 스레드에서 처리합니다. 결제처럼 순서가 중요한 작업은 플레이어별 큐로 하나씩 돌립니다. <span class="tag t-c">커밋</span></li>
+  <li><b>신규 시스템 두 개</b>
+    <ul>
+      <li><b>마상 크리에이터즈</b>: 유저가 크리에이터 후원 코드를 등록하면 그 유저 결제액 일부가 크리에이터 포인트로 쌓이는 사내 플랫폼. 게임서버는 사내 DLL로 연동합니다.</li>
+      <li><b>스트리밍 드롭스</b>: 방송 시청 보상. 외부 API에서 받을 보상을 GET → 게임 우편으로 지급 → 외부에 지급 완료 PATCH.</li>
+    </ul>
+  </li>
+</ul>
+</section>
+
+<section id="overview">
+<h2>트레이드오프 한눈에 보기</h2>
+<table>
+  <tr><th style="width:44px">#</th><th>선택 상황</th><th>버린 쪽</th><th>고른 쪽</th><th style="width:120px">결정 주체</th></tr>
+  <tr><td>T1</td><td>후원 정보 보관 (7월)</td><td>로그인마다 웹 API 조회</td><td>게임 DB에 저장</td><td>내 판단 → T3에서 뒤집힘</td></tr>
+  <tr><td>T1</td><td>매니저 위치</td><td>전역 싱글턴</td><td>서버 객체의 멤버</td><td>내 판단</td></tr>
+  <tr><td>T1</td><td>자동 만료 처리</td><td>수동 해제 잡 재사용</td><td>별도 클래스 (→ T3에서 bool로 통합)</td><td>내 판단</td></tr>
+  <tr><td>T1</td><td>시각 기준</td><td>DB <code>NOW()</code></td><td>게임서버 시각을 인자로</td><td>내 판단</td></tr>
+  <tr><td>T2</td><td>환불 조회 기준 시각</td><td>매번 갱신</td><td>성공 시에만 갱신</td><td>확인 필요</td></tr>
+  <tr><td>T3</td><td>퍼블리셔별 API 클라이언트</td><td>하나 + 분기 파라미터</td><td>퍼블리셔별 객체 2개</td><td>내 판단 (직접 코딩)</td></tr>
+  <tr><td>T3</td><td>후원 정보 원천</td><td>DB + 웹 이중 관리</td><td>웹 단일 원천, DB 코드 −577줄</td><td>조직 지시</td></tr>
+  <tr><td>T3</td><td>DLL 내부 구조</td><td>상속 (KR 하위 클래스)</td><td>조합 (HTTP/후원/결제 모듈)</td><td>확인 필요</td></tr>
+  <tr><td>T3</td><td>"후원 중 아님(404)"</td><td>공통 파서 수정</td><td>조회 API에서만 성공으로</td><td>확인 필요</td></tr>
+  <tr><td>T3</td><td>리뷰 14건</td><td>전부 수정</td><td>이번 변경분 5건 수정, 기존 구조 9건 보류</td><td>내 판단</td></tr>
+  <tr><td>T3</td><td>외부 거래번호 자료형</td><td>64비트로 변경</td><td>DWORD 유지 + 초과 로그</td><td>내 판단 → T6</td></tr>
+  <tr><td>T4</td><td>큐 버그 수정 위치</td><td>크리에이터즈 작업만 우회</td><td>공통 완료 처리를 DB 큐 패턴으로</td><td>확인 필요</td></tr>
+  <tr><td>T5</td><td>플랫폼 확장 구조</td><td>플랫폼×도메인 매트릭스</td><td>고정 매핑</td><td>내 판단 (웹팀 사정)</td></tr>
+  <tr><td>T5</td><td>외부 확정(PATCH) 순서</td><td>PATCH 먼저, 저장 나중</td><td>저장 확인 후 PATCH</td><td>리뷰 반영</td></tr>
+  <tr><td>T5</td><td>claim과 우편</td><td>별도 트랜잭션</td><td>한 트랜잭션</td><td>리뷰 반영</td></tr>
+  <tr><td>T5</td><td>PATCH 재시도</td><td>재시도 컬럼·로직 신설</td><td>확인 시각 NULL → 다음 GET 때 자동</td><td>내 판단</td></tr>
+  <tr><td>T5</td><td>로그의 시크릿</td><td>진단용으로 남김</td><td>마스킹</td><td>내 판단</td></tr>
+  <tr><td>T5</td><td>아이템 존재 검증 위치</td><td>웹 워커 스레드</td><td>메인 스레드</td><td>내 판단 (내 회귀를 내가 잡음)</td></tr>
+  <tr><td>T5</td><td>우편 시스템 기존 결함</td><td>같이 수정</td><td>보류, 별도 보고</td><td>내 판단</td></tr>
+  <tr><td>T6</td><td>후속 수정 범위 / 배포 순서</td><td>기존 결제 경로까지 / 바이너리 먼저</td><td>크리에이터즈만 / 스키마 먼저</td><td>내 판단</td></tr>
+  <tr><td>T7</td><td>API 버전 분기</td><td>인터페이스 / define</td><td>퍼블리셔별 설정값 + 함수 내부 분기</td><td>내 판단</td></tr>
+  <tr><td>T7</td><td>설정 누락 시</td><td>기본 V1로 동작</td><td>로그 후 요청만 실패</td><td>내 판단</td></tr>
+  <tr><td>T7</td><td>JSON 바디 요청</td><td>새 함수</td><td>기존 함수에 기본 인자</td><td>내 판단</td></tr>
+</table>
+<div class="aside"><div class="ic">⭐</div><div><b>가장 강한 이야기 두 개</b>
+<ul>
+  <li><b>같은 질문, 다른 답</b>: 7월에 "HTTP가 실패할 수 있다"며 후원 정보를 DB에 뒀는데(T1), 10월에 조회 API가 생기고 웹에서 직접 해제하는 경로가 생기자 웹 단일 원천으로 뒤집었습니다(T3). 요구사항 변경 질문에 바로 쓸 수 있습니다.</li>
+  <li><b>유실 대신 중복을 남긴다</b>: 드롭스에서 "외부 확정 먼저"를 "저장 먼저"로 뒤집어, 돌이킬 수 없는 유실 대신 막을 수 있는 중복이 최악이 되게 했습니다(T5).</li>
+</ul></div></div>
+</section>
+
+<!-- ================= T3 ================= -->
+<article class="topic" id="t3">
+<h2><span class="num">T3</span> 루덴어스 대응: 퍼블리셔 분기, 후원 정보 웹 일원화, DLL 1.0.0</h2>
+<div class="meta">2026-09-16 ~ 11-04 개발, 11-12 머지 <code>22d1871b6</code> (43 files +1662/−905) · <code>51f28a56d</code> <code>e25a1a7b4</code> <code>b55f9d1b4</code> <code>03393045d</code> <code>9c3f5c0f1</code></div>
+<table>
+  <tr><td class="k">문제</td><td>자체 런처(루덴어스) 유저가 글로벌 서버에 들어오면서, 한 서버가 Steam·루덴어스 두 퍼블리셔의 크리에이터즈를 함께 처리해야 했습니다. 루덴어스는 연동 정보가 다르고 결제가 국내 빌링사를 거치므로, <b>결제 요청에 후원 크리에이터 정보를 함께 실어야</b> 했습니다. <span class="tag t-n">노트</span></td></tr>
+  <tr><td class="k">원인</td><td>DLL 클라이언트가 하나뿐이고, 결제 기능은 KR 전용 하위 클래스에만 있어 "글로벌 + 빌링사" 조합을 표현할 수 없었습니다. 후원 정보는 DB와 웹에 이중 저장돼 있었습니다. <span class="tag t-n">노트</span></td></tr>
+  <tr><td class="k">행동</td><td>퍼블리셔별 클라이언트 2개 → 후원 정보 DB 코드 제거, 로그인 시 웹 조회 → DLL을 상속에서 조합으로 재설계(1.0.0) → 404·오류 지점 추적 → 리뷰 14건 판정</td></tr>
+  <tr><td class="k">결과</td><td>11-12 머지. 서버 DB 코드 −577줄. 루덴어스 결제 한 건으로 크리에이터 포인트 적립까지 처리. <span class="tag t-c">커밋</span><span class="tag t-n">노트</span></td></tr>
+</table>
+
+<details><summary>상세 진행 과정</summary><div class="in">
+<ol>
+  <li>결제 경로가 세 갈래임을 정리했습니다: 글로벌 = Steam, KR = 국내 빌링 COM, 루덴어스 = DLL의 HTTP 결제 확정. 유저 계정의 퍼블리셔 ID로 분기합니다. <span class="tag t-d">대화</span></li>
+  <li>퍼블리셔별 클라이언트 2개. AI가 의도를 잘못 구현하자 <b>직접 코드를 고쳤습니다</b> ("내 의도가 파악이 안 된 것 같아서 내가 일단 직접 코드 수정했어"). <span class="tag t-d">대화</span></li>
+  <li>10월 20일 전후: 후원 정보를 DB에 쓰지 않고 로그인마다 웹 조회 API로 받기로 결정됐습니다. 다음 날 DB 코드를 제거했습니다(10 files +17/−577). <span class="tag t-c">커밋</span><span class="tag t-q">결정자</span></li>
+  <li>자동 만료와 수동 해제를 한 클래스 + 생성자 bool로 통합했습니다. <span class="tag t-d">대화</span></li>
+  <li>웹이 주는 ISO 8601 시각(<code>Z</code>, <code>+09:00</code>, 소수점 초)을 UTC epoch로 변환하고, 형식이 틀리면 0 → 자동 만료 판단에서 제외합니다. <span class="tag t-n">노트</span></li>
+  <li>DLL 1.0.0: 공통 HTTP(연결 3초/전체 5초) / 후원 API / 결제 API(빌링 설정이 있을 때만 생성). 결제 기능 없는 클라이언트에서 결제를 부르면 "지원 안 함" 코드. libcurl 단계마다 오류 지점 번호. 테스트 접속 정보는 env 파일로 빼서 시크릿이 저장소에 안 들어가게 했습니다. <span class="tag t-c">커밋</span><span class="tag t-n">노트</span></li>
+  <li>리뷰(11-05) 판정 기준: "이번 브랜치로 생겼거나 커진 문제는 수정, master에 이미 있던 결제·비동기 구조 문제나 사실과 다른 지적은 보류". <span class="tag t-n">노트</span>
+    <ul>
+      <li>보류: 외부 결제 후 DB 지급 실패 시 자동 복구 없음 → 기존 구조, fatal 로그로 CS</li>
+      <li>보류: 로그인 직후 후원 조회 전에 결제하면 크리에이터 몫 누락 → 정상 UI로 불가, 유저 이득 없음</li>
+      <li>수정: 이미 후원 중인데 시작 재요청이 실패하면 기존 정보 삭제 → 웹 호출 전에 거절</li>
+      <li>수정: 웹 작업 큐 순서 버그 → <a href="#t4">T4</a></li>
+      <li>수정(로그만): 외부 거래번호 32비트 축소 → 자료형 유지 + 초과 로그 → <a href="#t6">T6</a></li>
+      <li>보류: 결제 API 대기가 DB 스레드에서 → 기존 구조, 라이브 장기 운영 중 보고 없음. ("DB 스레드에서 웹 작업?" <span class="tag t-d">대화</span>)</li>
+      <li>수정: HTTP 응답 크기 무제한 → 상한 + 예외 처리</li>
+    </ul>
+  </li>
+  <li>머지 타이밍: 다음 날 스팀 패치, 다음 주 목요일 루덴어스 런칭, KR 영향 없음, 설정 키 이름 변경 필요 — 이 조건을 정리해 순서를 정했습니다. <span class="tag t-d">대화</span></li>
+</ol></div></details>
+
+<div class="to">
+  <div class="tt">⚖️ ① 퍼블리셔별 API 클라이언트 <span class="who me">내 판단 · 직접 코딩</span><span class="tag t-d">대화</span></div>
+  <table>
+    <tr><th>선택지</th><th>장점</th><th>단점</th></tr>
+    <tr><td>클라이언트 하나 + 호출마다 퍼블리셔 파라미터</td><td>객체 하나로 끝납니다</td><td>시크릿·게임 ID·URL·결제 유무가 모두 달라 내부 분기가 커집니다</td></tr>
+    <tr class="pick"><td>퍼블리셔별 객체 2개, 매니저가 선택</td><td>이미 라이브인 Steam 쪽은 그대로 두고 루덴어스만 추가합니다</td><td>설정 섹션이 늘고, 분기를 빠뜨리면 오동작합니다</td></tr>
+  </table>
+  <div class="why"><b>보완</b><span>분기 누락 위험은 "스팀 유저 결제는 서버 매니저에서 거부 + DLL에서도 결제 기능 없는 클라이언트는 거부"의 <b>2중 차단</b>으로 막았습니다. <span class="tag t-n">노트</span><span class="tag t-q">2중 차단 판단 주체</span></span></div>
+</div>
+
+<div class="to">
+  <div class="tt">⚖️ ② 후원 정보 원천: DB 이중 관리 vs 웹 단일 <span class="who org">조직 지시</span><span class="tag t-c">커밋</span><span class="tag t-n">노트</span><span class="tag t-q">결정자 Q3</span></div>
+  <table>
+    <tr><th>선택지</th><th>장점</th><th>단점</th></tr>
+    <tr><td>기존 유지 (DB + 웹)</td><td>웹 장애 때도 로그인 시 후원 정보가 있습니다 (T1에서 DB를 고른 이유)</td><td>웹에서 직접 해제되거나 한쪽 기록이 실패하면 인게임 표시와 실제 후원이 달라집니다</td></tr>
+    <tr class="pick"><td>웹 조회 API를 단일 원천으로, 서버 DB 코드 전부 제거</td><td>불일치가 원천적으로 없어지고, 동기화가 필요 없습니다. −577줄</td><td>로그인마다 HTTP. 웹 장애 시 후원 정보가 비어 보입니다</td></tr>
+  </table>
+  <div class="why"><b>계기</b><span>크리에이터즈 쪽에 후원 정보 조회 API가 생겼습니다.</span><b>감수한 것</b><span>웹 의존. 조회 실패 시 에러 로그 + 빈 후원 코드로 처리합니다.</span><b>면접 포인트</b><span>7월에 내가 고른 답이 조건이 바뀌자 반대로 간 사례입니다. 뒤집힌 이유(조회 API 등장, 웹에서의 직접 해제)를 함께 말하세요.</span></div>
+</div>
+
+<div class="to">
+  <div class="tt">⚖️ ③ DLL 구조: 상속 vs 조합 <span class="who q">확인 필요 · Q4</span><span class="tag t-n">노트</span></div>
+  <table>
+    <tr><th>선택지</th><th>장점</th><th>단점</th></tr>
+    <tr><td>상속 유지 (8~9월 구조: KR 하위 클래스가 결제를 재정의)</td><td>라이브 코드를 건드리지 않습니다 (8월에 이 이유로 상속을 택함)</td><td>HTTP 코드가 클래스마다 중복, "글로벌 + 빌링사" 조합 클래스 없음, 후원과 결제가 한 계층에 묶임</td></tr>
+    <tr class="pick"><td>조합: HTTP / 후원 API / 결제 API 모듈, 결제는 설정이 있을 때만</td><td>외부 인터페이스를 유지해 서버 호출부 변경 최소. 다른 게임은 생성 인자만 바꿔 재사용</td><td>DLL 버전 업(1.0.0), 서버와 DLL을 함께 배포해야 함</td></tr>
+  </table>
+  <div class="why"><b>흐름</b><span>"라이브를 지키려고 상속" → 한계가 보이자 "외부 인터페이스는 지키고 내부만 조합으로". 같은 원칙(라이브 영향 최소)을 다른 방법으로 지킨 사례입니다.</span></div>
+</div>
+
+<div class="to">
+  <div class="tt">⚖️ ④ "후원 중 아님(404)" 처리 <span class="who q">확인 필요</span><span class="tag t-c">커밋</span><span class="tag t-n">노트</span></div>
+  <table>
+    <tr><th>선택지</th><th>장점</th><th>단점</th></tr>
+    <tr><td>공통 응답 파서에서 404를 성공으로</td><td>한 곳만 고칩니다</td><td>후원 시작 API의 404("연동 정보 없음") 같은 진짜 오류까지 숨깁니다</td></tr>
+    <tr class="pick"><td>404 의미가 "미후원"으로 확정되는 조회 API에서만 변환</td><td>의미가 다른 404를 구분합니다. 후원 안 한 대부분 유저의 로그인마다 쌓이던 오류 로그가 사라집니다</td><td>API별 해석 코드가 생깁니다</td></tr>
+  </table>
+</div>
+
+<div class="to">
+  <div class="tt">⚖️ ⑤ 런칭 직전 리뷰 14건: 전부 수정 vs 범위 판정 <span class="who me">내 판단</span><span class="tag t-n">노트</span><span class="tag t-d">대화</span></div>
+  <table>
+    <tr><th>선택지</th><th>장점</th><th>단점</th></tr>
+    <tr><td>지적된 것 전부 수정</td><td>잠재 위험이 줄고 리뷰어가 만족합니다</td><td>결제·종료 로직처럼 라이브에서 검증된 구조를 런칭 직전에 건드립니다</td></tr>
+    <tr class="pick"><td>이번 변경이 만들거나 키운 문제만 수정(5), 기존 구조·틀린 지적은 사유를 적어 보류(9)</td><td>런칭 일정 유지, 회귀 범위 최소</td><td>기존 구조의 위험(지급 실패 자동 복구 없음 등)은 로그와 CS에 기댑니다</td></tr>
+  </table>
+  <div class="why"><b>보류의 근거</b><span>"정상 UI로는 불가", "유저 이득 없음", "라이브 장기 운영 중 보고 없음"처럼 항목마다 왜 괜찮은지 적었습니다.</span><b>예외</b><span>큐 순서 버그(T4)는 기존 공통 문제였지만 고쳤습니다. <span class="tag t-q">이유 Q5</span></span></div>
+</div>
+
+<div class="to">
+  <div class="tt">⚖️ ⑥ 외부 거래번호 자료형 <span class="who me">내 판단</span><span class="tag t-c">커밋</span><span class="tag t-n">노트</span> → <a href="#t6">T6</a></div>
+  <table>
+    <tr><th>선택지</th><th>장점</th><th>단점</th></tr>
+    <tr><td>64비트로 변경</td><td>축소 문제가 해소됩니다</td><td>기존 결제 코드 전반이 32비트 거래번호 구조라 변경 범위가 큽니다</td></tr>
+    <tr class="pick"><td>32비트 유지 + 범위를 넘으면 원본 로그</td><td>변경 최소</td><td>충돌을 막지는 못하고 사후 확인만 됩니다</td></tr>
+  </table>
+  <div class="why"><b>이후</b><span>병합 때 다른 작업자의 64비트 변경과 합치며 AI가 빌드 오류를 숫자 변환으로 고쳤고, 이것이 T6 장애로 이어졌습니다.</span><b>다시 한다면</b><span><span class="tag t-q">본인 회고 Q6</span> (후보: 외부 식별자는 숫자로 바꾸지 않고 문자열 그대로 — 실제 사후 수정도 그렇게 됨)</span></div>
+</div>
+
+<h4>3C4P</h4>
+<div class="c3">
+  <div class="cell c"><div class="l">Customer</div>1차: 루덴어스 유저, 크리에이터 · 2차: 크리에이터즈 웹팀, 국내 빌링사, 런칭 일정을 가진 사업팀, 리뷰어 · 3차: 같은 DLL을 쓸 DK·타 게임</div>
+  <div class="cell c"><div class="l">Company</div>루덴어스 런칭(다음 주 목요일) 직전, Steam은 이미 라이브. 나는 크리에이터즈 서버·DLL 담당</div>
+  <div class="cell c"><div class="l">Competitor</div>①~⑥의 대안, 8월의 상속 구조</div>
+</div>
+<div class="c4">
+  <div class="cell p"><div class="l">Product</div>퍼블리셔 분기, 웹 단일 원천, DLL 1.0.0, 오류 지점 추적</div>
+  <div class="cell p"><div class="l">Price</div>DB 코드 −577줄, 리뷰 9건 보류로 범위 통제. 감수: 로그인마다 HTTP, 일부 위험은 CS 의존</div>
+  <div class="cell p"><div class="l">Place</div>크리에이터즈 매니저, 로그인 처리, 루덴어스 결제 잡, DLL</div>
+  <div class="cell p"><div class="l">Promotion</div>연구노트(11-06), 리뷰 반영 계획 문서(항목별 사유), 큐 버그 설명 문서</div>
+</div>
+<div class="story"><b>🎤 면접용 스토리</b><br>
+저는 이미 라이브 중인 결제 연동에 새 퍼블리셔를 붙이면서 기존 동작을 지킨 경험이 있습니다. 한 서버가 스팀과 자체 런처 유저를 함께 받게 됐는데, 런처 쪽은 결제가 국내 빌링사를 거쳐서 결제 요청에 후원 크리에이터 정보까지 실어야 했습니다. 스팀 쪽을 건드리지 않도록 퍼블리셔별 클라이언트를 따로 두고, 스팀 유저 결제가 빌링사로 새지 않게 서버와 DLL 두 곳에서 막았습니다. DLL은 외부 인터페이스는 그대로 두고 내부를 HTTP, 후원, 결제 모듈로 나눠 다른 게임에서도 설정만 바꿔 쓰게 했습니다. 런칭 직전 리뷰에서 14건이 나왔는데, 이번 변경이 만든 문제 5건만 고치고 기존 결제 구조 문제는 사유를 적어 보류해 일정을 지켰습니다.</div>
+</article>
+
+<!-- ================= T5 ================= -->
+<article class="topic" id="t5">
+<h2><span class="num">T5</span> 치지직 드롭스: 보상 유실·중복 방지 (리뷰 4차)</h2>
+<div class="meta">2026-09 이름 일반화 <code>13590c508</code> ~ 11-11 머지 <code>05a041668</code> (23 files +1054/−270) · <code>bf137d475</code> <code>61a8a29b7</code> <code>935b79452</code> · 11-13 <code>c70ed5750</code> · 11-19 <code>c95a9d004</code></div>
+<table>
+  <tr><td class="k">문제</td><td>기존 트위치 드롭스를 국내 플랫폼 치지직으로 확장했습니다. GET → 우편 지급 → 외부 PATCH 흐름에서, 리뷰 결과 <b>보상 유실과 중복 지급</b> 경로가 여럿 나왔습니다. <span class="tag t-n">노트</span></td></tr>
+  <tr><td class="k">원인</td><td>외부 PATCH를 로컬 저장보다 먼저 보냄 · 중복 방지 기록과 우편이 별도 트랜잭션 · 보상 단위 중복 방지 기록 없음 · 서버 종료 시 결과 폐기 · 응답 검증 부족 <span class="tag t-n">노트</span></td></tr>
+  <tr><td class="k">행동</td><td>1차 중복 방지 테이블 → 2차 순서 반전·단일 트랜잭션·자동 재시도·검증·마스킹 → 3차 내 회귀 2건 + 기존 버그 2건 → 4차 종료 순서·로그 버퍼·할당 실패</td></tr>
+  <tr><td class="k">결과</td><td>11-11 머지, 11-13 루덴어스 URL 대응, 11-19 라이브 로그 정리. 실제 유실·중복 발생 건수는 자료가 없습니다. <span class="tag t-c">커밋</span><span class="tag t-q">수치</span></td></tr>
+</table>
+
+<details><summary>상세 진행 과정 (리뷰 1~4차)</summary><div class="in">
+<ol>
+  <li><b>설계</b>: 최소 변경. 트위치 → <code>StreamingDrops</code>로 이름만 일반화하고 메일 ID는 일부러 그대로 뒀습니다. 퍼블리셔 enum으로 분기하도록 직접 다시 짰습니다. <span class="tag t-d">대화</span></li>
+  <li><b>1차 리뷰</b> (수정 6 / 보류 8) <span class="tag t-n">노트</span>
+    <ul>
+      <li>수정: (계정, 보상) 단위 UNIQUE 중복 방지 테이블, 우편 프로시저 반환값 확인, 아이템 코드·개수 검증</li>
+      <li>로그만: 아이템 5개 이상, 같은 보상 번호 중복 → 실제 보상은 "패키지 상자" 1개이고, 웹팀과 "같은 번호를 중복으로 내리지 않고 개수를 올린다"고 <b>협의를 마쳤습니다</b>(근거 링크 첨부)</li>
+      <li>보류: 같은 우편 2회 지급, 수령 상태 비원자성 → <b>모든 우편 수령 경로의 기존 공용 시스템 문제</b>라 별도 문서로 분리</li>
+      <li>처음에는 큰 원자 프로시저 대신 "선점 먼저 → 우편, 실패는 로그 → CS"로 단순화를 택했습니다. <span class="tag t-d">대화</span></li>
+    </ul></li>
+  <li><b>2차 리뷰</b> (11-10) <span class="tag t-c">커밋</span><span class="tag t-n">노트</span>
+    <ul>
+      <li>순서 반전: GET → 선점+우편(한 트랜잭션) → 저장 확인된 것만 PATCH → PATCH 확인 기록</li>
+      <li>기존 "지급 일시" 컬럼을 "PATCH 확인 일시"로 의미만 바꿨습니다. 새 컬럼 없음. 비어 있으면 다음 GET 때 자동 재시도</li>
+      <li>선점 결과를 신규 / PATCH 재시도 필요 / 완료 / DB 오류로 구분</li>
+      <li>서버 종료 시에도 결과를 버리지 않게 기존 결제와 같은 패턴으로 처리</li>
+      <li>응답 검증: 보상 번호 &gt; 0, 아이템 배열 비어 있지 않음, 범위 검사, 실제 아이템 존재, 개수 ≤ 999, 응답당 보상 ≤ 50</li>
+      <li>우편 제목의 플랫폼명은 코드에선 이미 넘기고 있었고, 메시지 리소스 수정은 기획자에게 요청했습니다(기획 역할)</li>
+      <li>"PK에 플랫폼 구분이 없다" 지적 → 계정 테이블을 확인해 계정 ID가 퍼블리셔와 무관하게 전역 유일함을 보이고 변경하지 않았습니다</li>
+      <li>배포 순서 체크리스트: 테이블 → 프로시저 2종 → SQL 테스트 → 바이너리 → 통합 테스트</li>
+    </ul></li>
+  <li><b>3차 리뷰</b> <span class="tag t-n">노트</span>
+    <ul>
+      <li>회귀(내 2차 작업): 아이템 존재 확인을 웹 워커에 넣었는데, 그 함수는 캐시 미스 때 공유 map에 쓰는 함수였습니다 → 메인 스레드로 이동 <code>61a8a29b7</code></li>
+      <li>회귀(내 2차 작업): 종료 처리에서 콜백을 재사용했더니, 이미 내려간 웹 프록시에 PATCH를 다시 게시 → 종료 전용 분기(로그만, 다음 GET에서 재시도)</li>
+      <li>기존 버그: JSON 객체를 문자열로 꺼내다 예외 / HTTP 응답 무제한 누적 → 1 MiB 상한 <code>935b79452</code></li>
+    </ul></li>
+  <li><b>4차 리뷰</b>: 종료 중 남은 결과 처리와 아이템 매니저 해제 순서, 응답 전문을 8 KiB 로그 버퍼에 넣던 문제(→ 타입과 길이만 기록), 할당 실패 처리 안에서 다시 할당하던 문제. <span class="tag t-n">노트</span></li>
+  <li>SQL은 관리자와 AI 도구 리뷰를 반영했고, 중복 판정은 최종적으로 중복 키 오류(1062)만 처리합니다. <span class="tag t-d">대화</span><span class="tag t-n">노트</span></li>
+  <li>11-13: 루덴어스 드롭스 URL 경로가 기존과 달라 설정으로 분리했습니다. <span class="tag t-c">커밋</span></li>
+</ol></div></details>
+
+<div class="aside"><div class="ic">⭐</div><div>"리뷰를 어떻게 받아들이나요?" 질문에 맞는 주제입니다. ① 리뷰로 내 판단이 바뀐 것(순서 반전), ② 리뷰 지적을 근거로 반박한 것(PK 변경 불필요), ③ 내 수정이 만든 회귀를 다음 차수에서 직접 정리한 것이 모두 있습니다.</div></div>
+
+<div class="to">
+  <div class="tt">⚖️ ① 외부 확정(PATCH)과 로컬 저장 순서 <span class="who rev">리뷰 반영</span><span class="tag t-c">커밋</span><span class="tag t-n">노트</span></div>
+  <table>
+    <tr><th>선택지</th><th>장점</th><th>단점</th></tr>
+    <tr><td>기존: PATCH 먼저, 로컬 저장 나중 (1차에서는 실패 로그만 추가)</td><td>외부 쪽 중복 걱정이 없습니다</td><td>외부엔 "지급 완료"인데 로컬 저장이 실패하면 <b>보상이 영구히 사라집니다</b></td></tr>
+    <tr class="pick"><td>선점+우편을 한 트랜잭션으로 저장하고, 확인된 것만 PATCH</td><td>유실이 없습니다. 최악은 "지급됐는데 PATCH 미확인"</td><td>같은 보상이 다시 내려옵니다 → 중복 방지 테이블이 꼭 필요</td></tr>
+  </table>
+  <div class="why"><b>선택 이유</b><span>유실은 되돌릴 수 없지만 중복은 테이블로 막을 수 있습니다. <b>막을 수 있는 쪽을 최악으로 남겼습니다.</b></span><b>흐름</b><span>1차에서는 로그로 대응했다가 2차 리뷰로 순서 자체를 바꿨습니다. 리뷰가 내 판단을 바꾼 사례입니다.</span></div>
+</div>
+
+<div class="to">
+  <div class="tt">⚖️ ② PATCH 실패 재시도 <span class="who me">내 판단</span><span class="tag t-d">대화</span><span class="tag t-n">노트</span></div>
+  <table>
+    <tr><th>선택지</th><th>장점</th><th>단점</th></tr>
+    <tr><td>재시도 컬럼·재시도 스케줄 신설</td><td>명시적입니다</td><td>테이블과 로직이 늘어납니다</td></tr>
+    <tr class="pick"><td>"확인 일시"가 비어 있으면 미확인 → 다음 GET 때 자연스럽게 재시도</td><td>기존 컬럼 의미만 바꿔 별도 로직이 없습니다</td><td>재시도가 유저의 다음 조회 시점에 의존합니다</td></tr>
+  </table>
+</div>
+
+<div class="to">
+  <div class="tt">⚖️ ③ 아이템 존재 검증 위치 <span class="who me">내 판단 · 내 회귀를 내가 잡음</span><span class="tag t-c">커밋</span><span class="tag t-d">대화</span></div>
+  <table>
+    <tr><th>선택지</th><th>장점</th><th>단점</th></tr>
+    <tr><td>웹 워커에서 (2차 작업 때 위치)</td><td>검증을 한 곳에 모읍니다</td><td>그 함수가 공유 map에 쓰는 함수라 경쟁 조건이 생기고, 종료 순서상 NULL 역참조 위험</td></tr>
+    <tr class="pick"><td>순수 파싱 검증은 워커, 아이템 존재 확인은 메인 스레드</td><td>메인은 단일 스레드라 락이 필요 없습니다</td><td>검증 로직이 두 곳으로 나뉩니다</td></tr>
+  </table>
+  <div class="why"><b>포인트</b><span>"워커에서 불러도 되나"를 먼저 의심하고 함수 내부를 확인했습니다.</span></div>
+</div>
+
+<div class="to">
+  <div class="tt">⚖️ ④ 로그의 시크릿 <span class="who me">내 판단 · 고민 끝에</span><span class="tag t-d">대화</span><span class="tag t-c">커밋</span></div>
+  <table>
+    <tr><th>선택지</th><th>장점</th><th>단점</th></tr>
+    <tr><td>요청 URL 전체를 오류 로그에 남김</td><td>키 설정 오류를 바로 진단합니다</td><td>로그를 보는 모든 사람에게 시크릿 노출</td></tr>
+    <tr class="pick"><td>공통 HTTP 클라이언트 오류 로그에서 시크릿 값만 마스킹</td><td>노출 차단, 나머지 정보는 그대로</td><td>키 설정 오류 진단이 어려워집니다</td></tr>
+  </table>
+</div>
+
+<div class="to">
+  <div class="tt">⚖️ ⑤ 플랫폼 확장 구조 <span class="who me">내 판단 · 웹팀 사정</span><span class="tag t-d">대화</span></div>
+  <table>
+    <tr><th>선택지</th><th>장점</th><th>단점</th></tr>
+    <tr><td>플랫폼 × 도메인 매트릭스 (범용)</td><td>새 플랫폼을 설정만으로 추가</td><td>웹팀이 그 구조에 맞춰 API를 줄 수 없었습니다</td></tr>
+    <tr class="pick"><td>고정 매핑 + 퍼블리셔 enum 분기</td><td>지금 있는 두 플랫폼에 정확, 변경 최소</td><td>플랫폼이 늘면 코드를 고쳐야 합니다</td></tr>
+  </table>
+  <div class="why"><b>이후</b><span>실제로 루덴어스 URL 차이(11-13), 트위치 V2(11-30)처럼 플랫폼별 차이가 계속 나왔습니다(<a href="#t7">T7</a>).</span><b>다시 한다면</b><span><span class="tag t-q">Q9</span></span></div>
+</div>
+
+<div class="to">
+  <div class="tt">⚖️ ⑥ 우편 시스템 기존 결함 <span class="who me">내 판단</span><span class="tag t-n">노트</span></div>
+  <table>
+    <tr><th>선택지</th><th>장점</th><th>단점</th></tr>
+    <tr><td>이번에 같이 수정</td><td>근본 해결</td><td>영향 범위가 모든 우편 수령 경로. 드롭스 일정과 무관한 큰 회귀 위험</td></tr>
+    <tr class="pick"><td>보류하고 별도 문서로 보고</td><td>드롭스 범위를 지킵니다</td><td>기존 위험은 남습니다 <span class="tag t-q">이후 처리 Q5</span></td></tr>
+  </table>
+</div>
+
+<h4>3C4P</h4>
+<div class="c3">
+  <div class="cell c"><div class="l">Customer</div>1차: 시청 보상을 받는 유저 · 2차: 웹팀(API·보상 규칙 협의), 기획(메시지 리소스), 관리자·DBA(SQL 리뷰), 리뷰어 · 3차: 드롭스를 운영할 팀</div>
+  <div class="cell c"><div class="l">Company</div>치지직 드롭스와 루덴어스 런칭이 같은 시기 <span class="tag t-q">런칭일</span></div>
+  <div class="cell c"><div class="l">Competitor</div>①~⑥의 대안, 기존 트위치 드롭스 구현</div>
+</div>
+<div class="c4">
+  <div class="cell p"><div class="l">Product</div>유실·중복 방지 흐름, 종료 시 안전 처리, 응답 검증</div>
+  <div class="cell p"><div class="l">Price</div>리뷰 4차. 감수: 재시도가 다음 조회에 의존, 우편 기존 결함 잔존</div>
+  <div class="cell p"><div class="l">Place</div>드롭스 웹 잡, 선점/확인 프로시저, 공통 HTTP 클라이언트, 서버 종료 순서</div>
+  <div class="cell p"><div class="l">Promotion</div>차수별 리뷰 대응 문서, 우편 보류 항목 문서, 배포 체크리스트, 웹팀 협의 링크</div>
+</div>
+<div class="story"><b>🎤 면접용 스토리</b><br>
+저는 외부 플랫폼 보상 연동에서 보상이 사라지는 경로를 없앤 경험이 있습니다. 기존 흐름은 외부 서버에 지급 완료를 먼저 알리고 게임 우편을 나중에 만들어서, 그 사이에 DB가 실패하면 보상이 영영 사라질 수 있었습니다. 순서를 뒤집어 중복 방지 기록과 우편을 한 트랜잭션으로 저장하고, 저장이 확인된 것만 외부에 완료를 보내도록 바꿨습니다. 그러면 최악의 경우가 유실이 아니라 다시 내려오는 보상이 되는데, 이건 중복 방지 테이블로 막을 수 있습니다. 재시도는 별도 로직 없이, 확인 시각이 비어 있으면 다음 조회 때 다시 보내게 했습니다. 리뷰를 네 차례 받으면서 제 수정이 만든 스레드 문제도 다음 차수에서 직접 찾아 고쳤습니다.</div>
+</article>
+
+<!-- ================= T1 ================= -->
+<article class="topic" id="t1">
+<h2><span class="num">T1</span> 마상 크리에이터즈 (Steam) 서버 연동</h2>
+<div class="meta">2026-06-19 분석 노트 → 07-01 첫 구현 <code>177a14af2</code> → 8월 안정화 · <code>eb129d124</code> <code>889a1a18d</code> <code>7c23111de</code> <code>1d7e1113e</code> <code>a754cde52</code> · 쿼리 리뷰 반영 7회 이상</div>
+<table>
+  <tr><td class="k">문제</td><td>사내 신규 플랫폼 "마상 크리에이터즈"를 건즈 글로벌(Steam)에 붙여야 했습니다. <span class="tag t-n">노트</span></td></tr>
+  <tr><td class="k">조건</td><td>Steam은 별도 빌링사가 없어 결제 시점에 후원 정보를 실을 수 없습니다 → 게임서버가 결제·환불 이력을 모아 주기적으로 웹에 전달해야 했습니다. <span class="tag t-n">노트</span></td></tr>
+  <tr><td class="k">행동</td><td>레거시 인플루언서 연동 DLL(DK)과 기존 스팀 결제 흐름 분석 → 패킷 3쌍 설계 → DLL 연동 → 비동기 웹/DB 잡 → 결제·환불 이력 저장과 정기 전송 → 30일 자동 만료 메일</td></tr>
+  <tr><td class="k">결과</td><td>8월 노트에 "GZ/G는 이미 라이브 서비스를 시작한 상태"로 기록돼 있습니다. <span class="tag t-n">노트</span><span class="tag t-q">반영일·성과 Q2</span></td></tr>
+</table>
+<details><summary>상세 진행 과정 (7~8월 대화 원본 없음, 프롬프트·커밋·노트 기준)</summary><div class="in">
+<ul>
+  <li>로그아웃 중 비동기 작업이 끝나는 경우 계정 ID로 소유자를 다시 확인했습니다. <span class="tag t-d">대화</span></li>
+  <li>쿨다운은 요청 시각 기준, 취소해도 유지. 후원 코드는 영숫자와 <code>#</code>만 허용(SQL 주입 방어), 검증 함수는 매니저의 정적 함수로 뒀습니다. <span class="tag t-d">대화</span></li>
+  <li>우편 문자셋 오류 → EUC-KR로 맞춤. 다른 언어 메시지 파일에 문구가 없으면 클라가 죽는 문제를 확인했습니다. <span class="tag t-d">대화</span></li>
+  <li>결제·환불 이력: 테이블 분리, 플랫폼 유저 ID·계정·거래번호·주문번호 저장, 전송 기준 시각 인덱스, 분산 서버 대비 서버 ID. "모든 서버가 Steam을 조회"하는 설계는 검토 후 폐기. <span class="tag t-d">대화</span><span class="tag t-q">폐기 이유 Q7</span></li>
+  <li>환불 일괄 INSERT, 매 정시 스케줄("이미 지난 시각이면 주기만큼 더함"), 전송 LIMIT 500. <span class="tag t-c">커밋</span></li>
+  <li>JSON 라이브러리가 빈 배열에서 크래시 → 예외 처리. curl SSL은 Release에서만 검증. <span class="tag t-c">커밋</span></li>
+  <li>결제 로그 DB 요구사항이 여러 번 바뀌며 쿼리를 수정했고, 쿼리 리뷰 피드백을 7회 이상 반영했습니다. <span class="tag t-c">커밋</span><span class="tag t-q">요청자 Q7</span></li>
+  <li>08-01 후원 등록/취소 코드 정리(17 files +153/−1863). <span class="tag t-c">커밋</span></li>
+</ul></div></details>
+
+<div class="to">
+  <div class="tt">⚖️ ① 후원 정보를 어디에 둘까 (7월) <span class="who me">내 판단</span><span class="tag t-n">노트</span></div>
+  <table>
+    <tr><th>선택지</th><th>장점</th><th>단점</th></tr>
+    <tr><td>로그인마다 웹 API로 조회 (처음 계획)</td><td>원천이 하나라 불일치가 없습니다</td><td>HTTP가 실패하면 후원 정보를 모릅니다</td></tr>
+    <tr class="pick"><td>게임 DB에 저장하고 로그인 시 DB에서 읽기</td><td>웹 장애와 무관하게 정보를 줍니다</td><td>웹·DB 이중 관리, 불일치 가능</td></tr>
+  </table>
+  <div class="why"><b>이유</b><span>노트 원문 요지: "HTTP 통신이 실패할 가능성을 간과했다 → DB에 저장하는 방식으로 변경".</span><b>이후</b><span>10월에 <a href="#t3">T3 ②</a>에서 웹 단일 원천으로 뒤집혔습니다.</span><b>다시 한다면</b><span><span class="tag t-q">Q10</span></span></div>
+</div>
+
+<div class="to">
+  <div class="tt">⚖️ ② 시각 기준: DB 시각 vs 게임서버 시각 <span class="who me">내 판단</span><span class="tag t-d">대화</span></div>
+  <table>
+    <tr><th>선택지</th><th>장점</th><th>단점</th></tr>
+    <tr><td>프로시저 안에서 DB <code>NOW()</code></td><td>호출부가 단순합니다</td><td>쿨다운·만료 판단(게임서버 메모리)과 기록 시각이 어긋날 수 있습니다</td></tr>
+    <tr class="pick"><td>게임서버 시각을 정수(unix time)로 전달</td><td>판단과 기록 기준이 하나</td><td>인자 증가, UTC/로컬 변환에 주의</td></tr>
+  </table>
+</div>
+
+<div class="to">
+  <div class="tt">⚖️ ③ 자동 만료: 수동 해제 재사용 vs 별도 클래스 <span class="who me">내 판단</span><span class="tag t-d">대화</span></div>
+  <table>
+    <tr><th>선택지</th><th>장점</th><th>단점</th></tr>
+    <tr><td>수동 해제 잡을 변수로 분기해 재사용</td><td>코드가 적습니다</td><td>응답 패킷과 우편이 달라 분기가 곳곳에 생깁니다</td></tr>
+    <tr class="pick"><td>새 클래스</td><td>흐름이 단순합니다</td><td>비슷한 코드 중복</td></tr>
+  </table>
+  <div class="why"><b>이후</b><span>T3 리팩터링 때 공통부가 굳은 뒤 한 클래스 + bool로 다시 합쳤습니다. "처음엔 분리, 굳은 뒤 통합".</span></div>
+</div>
+
+<div class="to">
+  <div class="tt">⚖️ 후보 (확인 전에는 쓰지 말 것) <span class="who q">Q7</span></div>
+  <ul>
+    <li>매니저를 전역 싱글턴 대신 서버 객체 멤버로 (DLL 생성·해제를 서버 수명과 묶음) — 결정 문장이 남아 있지 않음 <span class="tag t-d">대화</span></li>
+    <li>결제·환불 이력 테이블 분리 vs 단일, 환불 조회 하루 → 1시간, 분산 서버 설계 폐기</li>
+    <li>후원 시작 시 웹 먼저 vs DB 먼저</li>
+  </ul>
+</div>
+
+<h4>3C4P</h4>
+<div class="c3">
+  <div class="cell c"><div class="l">Customer</div>1차: 크리에이터, 후원 유저 · 2차: 크리에이터즈 웹팀, 사업팀, DBA · 3차: 같은 DLL을 쓸 DK 등</div>
+  <div class="cell c"><div class="l">Company</div>사내 신규 마케팅 플랫폼의 첫 적용. 나는 서버 연동 담당 <span class="tag t-q">지시자·일정</span></div>
+  <div class="cell c"><div class="l">Competitor</div>레거시 인플루언서 DLL(벤치마킹), ①~③의 대안</div>
+</div>
+<div class="c4">
+  <div class="cell p"><div class="l">Product</div>후원 시작/중단/조회/자동 만료, 결제·환불 이력과 정기 전송</div>
+  <div class="cell p"><div class="l">Price</div>사전 분석 노트 후 구현, 쿼리 리뷰 7회 이상, 정리 커밋 −1863줄</div>
+  <div class="cell p"><div class="l">Place</div>비동기 웹/DB 잡, 스케줄러, 이력 프로시저</div>
+  <div class="cell p"><div class="l">Promotion</div>연구노트 06-19·07-03</div>
+</div>
+<div class="story"><b>🎤 면접용 스토리</b><br>
+저는 사내 크리에이터 후원 플랫폼을 글로벌 게임 서버에 연동한 경험이 있습니다. 스팀은 결제 시점에 후원 정보를 함께 보낼 수 없어서, 서버가 결제와 환불 이력을 모아 정해진 주기로 웹에 전달하는 구조로 설계했습니다. 처음에는 로그인할 때마다 웹에서 후원 정보를 받으려 했지만, HTTP가 실패하면 정보가 사라진다는 점을 보고 DB에 저장하는 방식으로 바꿨습니다. 쿨다운과 만료 판단은 게임 서버 메모리에서 하기 때문에, 기록 시각도 DB 시각이 아니라 게임 서버 시각을 넘기도록 맞췄습니다. 이후 웹에 조회 API가 생기면서 다시 웹 단일 원천으로 정리했습니다.</div>
+</article>
+
+<!-- ================= T4 ================= -->
+<article class="topic" id="t4">
+<h2><span class="num">T4</span> 웹 작업 큐 순서 보장 버그 (기존 공통 버그)</h2>
+<div class="meta">2026-11-09 · <code>baee6398e</code> (3 files +9/−4) · T3 리뷰 수정 4번 · 설명 문서 별도 작성</div>
+<table>
+  <tr><td class="k">문제</td><td>결제처럼 순서가 중요한 작업은 플레이어별 큐에서 하나씩 실행합니다. 그런데 큐와 무관한 웹 작업(로그인, 쿠폰, 트위치, 크리에이터즈)이 끝날 때도 그 플레이어의 "실행 중" 표시가 풀려, 결제 진행 중에 다음 결제가 동시에 시작될 수 있었습니다. <span class="tag t-n">노트</span></td></tr>
+  <tr><td class="k">원인</td><td>완료 처리가 "큐에서 나온 작업인지"를 보지 않고 소유자만 보고 표시를 풀었습니다. DB 작업 큐는 같은 문제를 "큐 소유자" 표시로 이미 막고 있었는데 웹 큐에는 없었습니다. <span class="tag t-c">커밋</span></td></tr>
+  <tr><td class="k">행동</td><td>DB 큐와 같은 방식: 큐에서 꺼낼 때 표시, 완료 시 표시가 있는 작업만 해제합니다.</td></tr>
+  <tr><td class="k">결과</td><td>9줄. 스팀 결제·업적 동작은 그대로, 크리에이터즈 코드는 무변경. <span class="tag t-c">커밋</span><span class="tag t-n">노트</span></td></tr>
+</table>
+<div class="to">
+  <div class="tt">⚖️ 수정 위치 <span class="who q">확인 필요 · Q5</span></div>
+  <table>
+    <tr><th>선택지</th><th>장점</th><th>단점</th></tr>
+    <tr><td>크리에이터즈 작업만 우회 (표시를 안 건드리게)</td><td>이번 기능 범위 안</td><td>쿠폰·트위치 등 같은 문제를 가진 다른 작업은 그대로</td></tr>
+    <tr class="pick"><td>공통 완료 처리를 DB 큐와 같은 패턴으로</td><td>모든 웹 작업에서 해결, 검증된 패턴 재사용, 9줄</td><td>공통 코드라 결제·업적 회귀 확인 필요</td></tr>
+  </table>
+</div>
+<h4>3C4P</h4>
+<div class="c3">
+  <div class="cell c"><div class="l">Customer</div>1차: 결제 유저 · 2차: 리뷰어 · 3차: 이후 웹 작업을 추가할 팀원</div>
+  <div class="cell c"><div class="l">Company</div>런칭 직전, 결제 경로 신뢰성이 최우선</div>
+  <div class="cell c"><div class="l">Competitor</div>크리에이터즈만 우회하는 안</div>
+</div>
+<div class="c4">
+  <div class="cell p"><div class="l">Product</div>공통 버그 수정 9줄</div>
+  <div class="cell p"><div class="l">Price</div>새 방식 대신 DB 큐 패턴 재사용</div>
+  <div class="cell p"><div class="l">Place</div>웹 작업 디스패치와 완료 처리</div>
+  <div class="cell p"><div class="l">Promotion</div>"웹작업 직렬화 설명" 문서</div>
+</div>
+<div class="story"><b>🎤 면접용 스토리</b><br>
+코드 리뷰에서 새 기능의 웹 작업이 스팀 결제의 직렬화를 깰 수 있다는 지적을 받았는데, 확인해 보니 그 기능만의 문제가 아니라 웹 작업 전체의 오래된 버그였습니다. 결제처럼 순서가 중요한 작업은 플레이어별 큐로 하나씩 돌리는데, 큐와 상관없는 작업이 끝나도 실행 중 표시가 풀리고 있었습니다. DB 작업 큐는 이미 같은 문제를 "큐에서 나온 작업인지" 표시로 막고 있어서, 그 패턴을 웹 큐에 그대로 가져와 아홉 줄로 고쳤습니다.</div>
+</article>
+
+<!-- ================= T7 ================= -->
+<article class="topic" id="t7">
+<h2><span class="num">T7</span> 글로벌 트위치 드롭스 V2 API 전환</h2>
+<div class="meta">2026-11-27 ~ 11-30 · <code>128c41351</code> <code>872b640e2</code> (5 files +207/−25)</div>
+<table>
+  <tr><td class="k">문제</td><td>글로벌(트위치) 드롭스 API가 V2로 바뀌었습니다. URL이 다르고 시크릿을 쿼리스트링이 아닌 JSON 바디로 보내야 합니다. 루덴어스(치지직)는 V1 그대로. <span class="tag t-d">대화</span><span class="tag t-c">커밋</span></td></tr>
+  <tr><td class="k">행동</td><td>드롭스 설정을 로그인 설정에서 별도 섹션으로 분리, 퍼블리셔별 API 버전(글로벌 2 / 루덴어스 1)과 시크릿 분리, 제품 코드도 설정화. 웹팀에 물어보고 curl로 바디 방식을 직접 확인했습니다. <span class="tag t-d">대화</span></td></tr>
+  <tr><td class="k">결과</td><td>커밋 완료. <span class="tag t-q">라이브 반영 Q12</span></td></tr>
+</table>
+<div class="to">
+  <div class="tt">⚖️ ① 버전 분기 방식 <span class="who me">내 판단</span><span class="tag t-d">대화</span></div>
+  <table>
+    <tr><th>선택지</th><th>장점</th><th>단점</th></tr>
+    <tr><td>인터페이스(전략 패턴) 또는 define</td><td>구조가 깔끔합니다</td><td>버전 두 개, 차이는 URL과 인증 위치뿐 → 과설계. define은 빌드가 갈립니다</td></tr>
+    <tr class="pick"><td>퍼블리셔별 버전 설정값 + 기존 함수 안에서 분기</td><td>변경 최소, 재빌드 없이 전환</td><td>버전이 늘면 분기도 늘어납니다</td></tr>
+  </table>
+</div>
+<div class="to">
+  <div class="tt">⚖️ ② 설정이 없을 때 <span class="who me">내 판단</span><span class="tag t-d">대화</span></div>
+  <table>
+    <tr><th>선택지</th><th>장점</th><th>단점</th></tr>
+    <tr><td>기본값 V1로 동작</td><td>설정을 빠뜨려도 돕니다</td><td>글로벌에서 조용히 옛 API를 부릅니다</td></tr>
+    <tr class="pick"><td>기본 0 → 오류 로그 후 그 요청만 실패, 서버는 정상 기동</td><td>설정 누락이 바로 드러나고, 로컬 서버는 설정 없이 뜹니다</td><td>설정을 빠뜨리면 드롭스가 멈춥니다</td></tr>
+  </table>
+</div>
+<div class="to">
+  <div class="tt">⚖️ ③ JSON 바디 요청 <span class="who me">내 판단</span><span class="tag t-d">대화</span></div>
+  <table>
+    <tr><th>선택지</th><th>장점</th><th>단점</th></tr>
+    <tr><td>바디용 새 함수 추가</td><td>의미가 명확합니다</td><td>HTTP 함수가 늘어납니다</td></tr>
+    <tr class="pick"><td>기존 GET 함수에 기본 인자</td><td>기존 호출부 변경 없음</td><td>함수 시그니처가 조금 무거워집니다</td></tr>
+  </table>
+  <div class="why"><b>덧붙임</b><span>JSON 라이브러리의 직렬화 함수에서 크래시가 나서 바디를 직접 조립했습니다. <span class="tag t-d">대화</span></span></div>
+</div>
+<h4>3C4P</h4>
+<div class="c3">
+  <div class="cell c"><div class="l">Customer</div>1차: 글로벌 시청 보상 유저 · 2차: 웹팀 · 3차: 서버를 띄우는 팀원</div>
+  <div class="cell c"><div class="l">Company</div>외부 API 사양 변경 대응</div>
+  <div class="cell c"><div class="l">Competitor</div>인터페이스·define, 기본 V1, 새 함수</div>
+</div>
+<div class="c4">
+  <div class="cell p"><div class="l">Product</div>V2 연동, 드롭스 설정 분리</div>
+  <div class="cell p"><div class="l">Price</div>기존 함수 재사용, 5개 파일</div>
+  <div class="cell p"><div class="l">Place</div>드롭스 웹 잡, 서버 설정</div>
+  <div class="cell p"><div class="l">Promotion</div>추가 설정 키를 팀에 텍스트로 안내 (로컬 설정 파일은 각자 반영)</div>
+</div>
+<div class="story"><b>🎤 면접용 스토리</b><br>
+외부 방송 플랫폼 보상 API가 글로벌만 새 버전으로 바뀌었을 때, 인터페이스를 새로 만드는 대신 퍼블리셔별 버전 설정값으로 기존 함수 안에서 분기했습니다. 버전이 두 개뿐이고 차이도 URL과 인증 위치 정도라 구조를 키울 이유가 없다고 봤습니다. 설정이 없으면 이전 버전으로 조용히 도는 대신 오류 로그를 남기고 그 요청만 실패하게 해서, 설정 누락이 바로 드러나면서도 로컬 서버는 설정 없이 뜨게 했습니다. 시크릿을 바디로 보내는지는 웹팀에 묻고 curl로 직접 확인한 뒤 반영했습니다.</div>
+</article>
+
+<!-- ================= T6 ================= -->
+<article class="topic" id="t6">
+<h2><span class="num weak">T6</span> 루덴어스 결제 장애(크레딧 미지급) 대응 <span class="who q" style="font-size:12px;padding:1px 8px;border-radius:999px">인터뷰 필요</span></h2>
+<div class="meta">2026-11-25 ~ 12-01 · 원인 변경 <code>e41c0c4bc</code>(11-11) · 근본 수정 동료 <code>b7a81136e</code>(11-26) · 본인 후속 <code>68d97eca5</code>(12-01, 4 files +17/−3)</div>
+<table>
+  <tr><td class="k">문제</td><td>라이브에서 "결제됐는데 크레딧이 안 들어왔다". DB 지급 단계 오류. <span class="tag t-d">대화</span></td></tr>
+  <tr><td class="k">원인</td><td>빌링사 거래번호는 "시각 14자리 + 16진수 6자" 형식인데, 이를 64비트 숫자로 변환하면서 첫 비숫자에서 잘리거나 최대값으로 포화 → 같은 주문번호 반복 → UNIQUE 위반 → 롤백 → 결제는 됐는데 미지급. 간헐적(분석 중 약 6%). <span class="tag t-c">커밋</span><span class="tag t-d">대화</span></td></tr>
+  <tr><td class="k">경위</td><td>숫자 변환 코드는 11-11 master 병합 후 빌드 오류를 <b>AI가 고친 코드</b>였고, 본인 커밋으로 들어갔습니다. <span class="tag t-c">커밋</span><span class="tag t-d">대화</span></td></tr>
+  <tr><td class="k">행동</td><td>AI의 초기 결론("첫 결제 이후 전부 실패")을 실제 데이터로 정정 → 근본 수정은 동료 담당, 본인이 만들던 AI 수정안은 되돌림 → 후속으로 크리에이터즈 결제 이력에 Steam 거래번호 대신 NULL 기록. <span class="tag t-d">대화</span><span class="tag t-c">커밋</span></td></tr>
+  <tr><td class="k">결과</td><td>원본 문자열을 그대로 주문번호로 쓰도록 수정됨(동료). <span class="tag t-q">본인 담당 범위·미지급 보상 처리 Q6</span></td></tr>
+</table>
+<div class="to">
+  <div class="tt">⚖️ ① 후속 수정 범위와 배포 순서 <span class="who me">내 판단</span><span class="tag t-d">대화</span></div>
+  <table>
+    <tr><th>선택지</th><th>장점</th><th>단점</th></tr>
+    <tr><td>기존 결제(COM) 경로까지 함께 정리</td><td>한 번에 일관성</td><td>장애 직후 라이브 결제 경로를 더 건드립니다</td></tr>
+    <tr class="pick"><td>크리에이터즈 경로만, 스키마(NULL 허용) 먼저 배포 → 바이너리</td><td>영향 최소. 순서가 반대면 새 바이너리가 NULL을 넣다 실패</td><td>기존 경로 정리는 남습니다</td></tr>
+  </table>
+</div>
+<div class="aside warn"><div class="ic">❓</div><div><b>회고는 본인 문장으로</b> (Q6). 연결된 판단: <a href="#t3">T3 ⑥</a>에서 거래번호를 32비트로 유지했고, 병합 때 AI의 빌드 수정을 그대로 커밋했습니다. 후보: "외부 식별자는 숫자로 바꾸지 않는다", "병합 중 AI가 고친 결제 코드는 따로 검토한다". 확인 전에는 쓰지 마세요.</div></div>
+<div class="story"><b>🎤 면접용 스토리 (확인 후 사용)</b><br>
+런칭 직후 일부 결제에서 크레딧이 들어오지 않는 장애가 있었습니다. 원인은 빌링사 거래번호가 숫자와 문자가 섞인 형식인데 이를 숫자로 변환하면서 값이 잘리거나 최대값으로 뭉개져 주문번호가 중복된 것이었습니다. AI는 처음에 첫 결제 이후 전부 실패한다고 했지만 실제 데이터로 보니 일부 건만 실패하는 간헐적 문제였습니다. 근본 수정은 동료가 맡아 원본 문자열을 그대로 쓰도록 했고, 저는 크리에이터즈 쪽 이력 기록만 최소 범위로 정리하고 스키마를 먼저 배포하는 순서로 반영했습니다.</div>
+</article>
+
+<!-- ================= T2 ================= -->
+<article class="topic" id="t2">
+<h2><span class="num weak">T2</span> 스팀 결제·환불 연동 버그 수정 <span class="who q" style="font-size:12px;padding:1px 8px;border-radius:999px">인터뷰 필요</span></h2>
+<div class="meta">2026-08 ~ 09 · bugfix 브랜치 8개 · <code>74d19c3c2</code> <code>ac51f9dcf</code> <code>c7400d87b</code> <code>dcd40a717</code> <code>8a224bc89</code> <code>f80ac1457</code> <code>e84207ff9</code></div>
+<ul>
+  <li>소액결제 검사: 응답 금액이 세금 제외라 조건이 틀렸음 → 세금 포함 금액으로. <span class="tag t-c">커밋</span></li>
+  <li>결제 확정(FinalizeTxn) 상태 처리, 취소 시 후원 정보 정리. <span class="tag t-c">커밋</span></li>
+  <li>환불 조회 API의 기준 시각은 "마지막으로 조회한 시각"이라는 의미를 <b>직접 찾아냈고</b>, 실패해도 갱신하던 것을 <b>성공했을 때만</b> 갱신하도록, 0 방어 추가. <span class="tag t-c">커밋</span><span class="tag t-d">대화</span></li>
+  <li>차지백 프로시저가 라이브의 로케일 날짜 문자열(예: 월/일/년 시:분:초 PM)을 파싱하지 못함 → 프로시저를 직접 수정, 중복 키 오류(1062)는 "이미 기록됨"으로 정상 처리. <span class="tag t-c">커밋</span><span class="tag t-d">대화</span></li>
+</ul>
+<div class="to">
+  <div class="tt">⚖️ 후보: 환불 조회 기준 시각 갱신 <span class="who q">확인 필요 · Q8</span></div>
+  <table>
+    <tr><th>선택지</th><th>장점</th><th>단점</th></tr>
+    <tr><td>조회할 때마다 갱신</td><td>단순합니다</td><td>실패한 구간의 환불이 영영 빠집니다</td></tr>
+    <tr class="pick"><td>성공했을 때만 갱신 + 중복 키는 정상 처리</td><td>유실이 없습니다</td><td>같은 구간을 다시 받으므로 중복 대비가 필요합니다</td></tr>
+  </table>
+  <div class="why"><b>연결</b><span>T5 ①과 같은 원칙(유실 대신 막을 수 있는 중복)입니다. 두 사례를 묶으면 "정합성 설계 원칙" 답변이 됩니다. 결정 주체 확인 후 사용.</span></div>
+</div>
+</article>
+
+<!-- ================= 부록 ================= -->
+<section id="appx">
+<h2>부록: 규칙 정비 · 기타 · AI 활용</h2>
+<h3>개발 환경·규칙 정비</h3>
+<ul>
+  <li><b>인코딩 규칙</b>: 레거시 소스(CP949)를 AI가 UTF-8로 저장해 무관한 줄이 대량 변경되는 일이 반복됐습니다(복구 커밋 <code>fdc9388e7</code> <code>83b519324</code> <code>a47e35b48</code>). 요청해서 프로젝트 AI 규칙 파일에 확인·복구 절차를 넣었습니다. <span class="tag t-c">커밋</span><span class="tag t-d">대화</span></li>
+  <li><b>설정 파일 수정 금지</b>: AI가 개발자 로컬 설정을 고친 일 이후 "절대 수정하지 않고, 필요한 키는 텍스트로 안내"를 규칙화했습니다. <span class="tag t-d">대화</span></li>
+  <li><b>스킬 제작</b>: 코드 흐름 트리 표기, 로컬 DB 읽기 전용 조회(쓰기 쿼리는 사람이 실행), 리뷰 대응 문서 생성(수정/보류 분류). T3·T5의 리뷰 대응 문서가 이 방식으로 나왔습니다. <span class="tag t-d">대화</span></li>
+</ul>
+<h3>기타 (이 문서에 넣을지 Q11)</h3>
+<ul>
+  <li>DK온라인 국내 크리에이터즈 결제 연동(8~9월 노트): 빌링사 API, 위변조 방지 서명, 타임아웃 3/5초. "시크릿을 여러 게임서버에 흩지 않으려고 빌링서버 경유 구조 유지"라는 판단이 노트에 있습니다. DK 저장소라 커밋은 확인 못 했습니다. <span class="tag t-n">노트</span></li>
+  <li>킹스레이드 국내 재런칭(3~5월 노트): 소탕 모듈 분석·확장, 길드전·길드 토벌전 상태 머신 복구, Redis 분산 락. <span class="tag t-n">노트</span></li>
+  <li>킹스레이드 Node.js용 크리에이터즈 PRD(11월), 스키드러시 암호화 도구 이식 가이드(11월). <span class="tag t-d">대화</span></li>
+</ul>
+<h3>AI 활용: "판단과 검증은 내가"</h3>
+<table>
+  <tr><th style="width:150px">유형</th><th>사례</th></tr>
+  <tr><td>AI 구현을 직접 고침</td><td>퍼블리셔별 클라이언트를 AI가 의도와 다르게 구현 → 직접 수정</td></tr>
+  <tr><td>AI 주장을 반박</td><td>계정 정보 NULL 체크가 필요하다는 주장 → 값으로 보관됨을 지적 / Steam API URL 버전 의문 / 불필요한 함수·저장 항목 거부 / "UID까지 왜 남겨? AID만"</td></tr>
+  <tr><td>스레드 안전성 의심</td><td>워커에서 아이템 매니저를 불러도 되는지 먼저 의심 → 쓰기 함수로 확인 (T5 ③)</td></tr>
+  <tr><td>리뷰·AI 지적 검증</td><td>"허황된 얘기 아냐?", "DB 스레드에서 웹 작업?" — 코드로 확인한 뒤 수정/보류 판정</td></tr>
+  <tr><td>AI 분석 정정</td><td>결제 장애에서 "첫 결제 이후 전부 실패" → 실제는 간헐적 (T6)</td></tr>
+  <tr><td>AI가 만든 버그</td><td>병합 후 빌드 수정이 장애 원인 → AI 수정안 되돌림 (T6)</td></tr>
+  <tr><td>병합 재검토</td><td>"병합을 상당히 잘못 한 것 같은데" — AI 병합 결과를 다시 확인</td></tr>
+  <tr><td>반복 실수 규칙화</td><td>인코딩 훼손, 설정 파일 수정 → AI 규칙 파일</td></tr>
+  <tr><td>세션 간 교차검증</td><td>한 세션의 분석 보고를 다른 세션으로 검증</td></tr>
+</table>
+</section>
+
+<section id="qs">
+<h2>확인할 질문</h2>
+<p class="lead">답해 주시면 해당 <span class="tag t-q">확인 필요</span> 항목을 채워 넣겠습니다.</p>
+<table class="qa">
+  <tr><td>Q1</td><td>지원 이력에 이미 쓴 "마상 크리에이터즈 지원 DLL (건즈 글로벌 + DK온라인)"과 T1·T3을 <b>같은 소재로 묶어 쓸까요</b>, DK 부분을 따로 쓸까요? 2026년 작업으로 보는 게 맞나요?</td></tr>
+  <tr><td>Q2</td><td>크리에이터즈 Steam 연동의 라이브 반영일, 루덴어스·치지직 드롭스 런칭일. 공개 가능한 성과(크리에이터 수, 적립 건수 등)가 있나요?</td></tr>
+  <tr><td>Q3</td><td>10월 "후원 정보 DB 제거, 웹 단일 원천" 결정은 누가 내렸나요(웹팀 / 팀장 / 본인 제안)? 본인 의견은 어땠나요?</td></tr>
+  <tr><td>Q4</td><td>DLL을 상속에서 조합 구조로 바꾼 것은 본인 제안인가요? 404 처리와 2중 차단도 본인 판단인가요?</td></tr>
+  <tr><td>Q5</td><td>리뷰에서 기존 공통 문제인 웹 큐 버그(T4)만 고친 이유는? 우편 시스템 기존 결함은 이후 처리됐나요?</td></tr>
+  <tr><td>Q6</td><td>결제 장애에서 본인이 맡은 범위(원인 분석 / 수정 / 보상 처리)와 회고 한 문장. 거래번호를 32비트로 유지한 판단을 지금은 어떻게 보나요?</td></tr>
+  <tr><td>Q7</td><td>T1의 결제·환불 테이블 분리, 환불 조회 1시간 주기, 분산 서버 설계 폐기, 매니저 위치 — 각각 누구 결정이고 왜였나요? 결제 로그 DB 요구사항 변경은 누가 요청했나요?</td></tr>
+  <tr><td>Q8</td><td>환불 조회 "성공 시에만 기준 시각 갱신"과 차지백 중복 키 정상 처리는 본인 판단인가요? 실제로 빠진 환불이 있었나요?</td></tr>
+  <tr><td>Q9</td><td>드롭스의 확장형 매트릭스 설계를 접은 일, 다시 한다면 어떻게 하겠나요? (이후 플랫폼별 차이가 계속 나옴)</td></tr>
+  <tr><td>Q10</td><td>7월 "후원 정보 DB 저장" 판단이 10월에 뒤집혔는데, 다시 한다면 처음부터 어떻게 했을까요?</td></tr>
+  <tr><td>Q11</td><td>DK 결제 연동, 킹스레이드 재런칭(소탕·길드전·Redis 락), Node.js PRD, 스키드러시 암호화 가이드를 이 문서에 넣을까요, 별도 문서로 뺄까요?</td></tr>
+  <tr><td>Q12</td><td>트위치 V2 전환은 라이브에 반영됐나요?</td></tr>
+</table>
+</section>
+</main>
+</div>
+</body>
+</html>
