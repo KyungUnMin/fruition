@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>민경운 게임 서버 프로그래머 포트폴리오</title>
+<style>
+@font-face{font-family:"Pretendard";src:url("fonts/PretendardVariable.woff2") format("woff2");font-weight:45 920}
+:root{
+  --paper:#F4F2EC; --ink:#1B1B1A; --ink2:#3F3D39; --sub:#74706A; --faint:#ABA69C;
+  --rule:#D9D4CA; --acc:#C8431F; --acc2:#F4E1D7; --code:Consolas,"Pretendard",monospace;
+}
+@page{size:297mm 210mm;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Pretendard",sans-serif;font-weight:400;color:var(--ink);font-size:9pt;line-height:1.6;letter-spacing:-.005em;
+  word-break:keep-all;overflow-wrap:break-word;-webkit-print-color-adjust:exact;print-color-adjust:exact;counter-reset:pg}
+p{margin:0 0 2mm}
+b{font-weight:650}
+.page{width:297mm;height:210mm;position:relative;overflow:hidden;background:var(--paper);
+  break-after:page;page-break-after:always;padding:16mm 15mm 13mm;counter-increment:pg}
+.page:last-child{break-after:auto}
+.hd{position:absolute;top:7.5mm;left:15mm;right:15mm;display:flex;justify-content:space-between;
+  font-size:7pt;font-weight:500;letter-spacing:.04em;color:var(--sub)}
+.hd b{color:var(--ink)}
+.ft{position:absolute;bottom:6.5mm;right:15mm;font-size:7pt;font-weight:500;color:var(--sub);letter-spacing:.04em}
+.ft::after{content:counter(pg,decimal-leading-zero) " / 10"}
+.lab{font-size:7.2pt;font-weight:650;letter-spacing:.06em;color:var(--acc);margin-bottom:1.2mm}
+.labg{font-size:7.2pt;font-weight:600;letter-spacing:.06em;color:var(--sub);margin-bottom:1.2mm}
+code{font-family:var(--code);font-size:.92em;background:#E7E2D7;padding:0 .3em;border-radius:1.5px;color:var(--ink2)}
+
+/* case layout */
+.case{display:grid;grid-template-columns:72mm 1fr;column-gap:10mm;height:100%}
+.side{display:flex;flex-direction:column;height:100%}
+.num{font-weight:200;font-size:40pt;line-height:.9;color:var(--acc);letter-spacing:-.03em}
+.title{font-weight:750;font-size:16.5pt;line-height:1.36;letter-spacing:-.025em;margin:3.5mm 0 3.5mm}
+.lead{font-size:9pt;line-height:1.72;color:var(--ink2)}
+.res{margin-top:auto;border-top:1.4pt solid var(--ink);padding-top:2.4mm}
+.res .big{font-weight:700;font-size:21pt;line-height:1.05;letter-spacing:-.03em}
+.res .big em{font-style:normal;color:var(--acc)}
+.res .d{font-size:8pt;line-height:1.5;color:var(--ink2);margin-top:1.2mm}
+.meta{display:grid;grid-template-columns:13mm 1fr;row-gap:.8mm;margin:3.5mm 0 0;padding-top:2.5mm;border-top:.5pt solid var(--rule);font-size:7.8pt;line-height:1.45}
+.meta dt{font-weight:600;color:var(--sub)}
+.meta dd{margin:0}
+.main{display:flex;flex-direction:column;height:100%}
+figure{margin:0}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:7.2pt;color:var(--sub);margin-top:1.6mm}
+figcaption b{color:var(--acc);margin-right:2mm}
+.steps{list-style:none;margin:3mm 0 0;padding:0;font-size:8pt;line-height:1.5;color:var(--ink2)}
+.steps li{display:grid;grid-template-columns:12mm 1fr;padding:1.1mm 0;border-top:.5pt solid var(--rule)}
+.steps li span{font-weight:650;color:var(--acc)}
+.mini{width:100%;border-collapse:collapse;font-size:7.9pt;line-height:1.45;margin-top:3mm}
+.mini td{padding:1.2mm 2mm 1.2mm 0;border-top:.5pt solid var(--rule);vertical-align:top}
+.bad{color:var(--acc);font-weight:650}
+
+/* ledger */
+.ledger{width:100%;border-collapse:collapse;table-layout:fixed;font-size:8.7pt;line-height:1.6;margin-top:7mm}
+.ledger th{font-weight:600;font-size:7.2pt;letter-spacing:.04em;color:var(--sub);text-align:left;padding:0 3.5mm 1.3mm 0;border-bottom:1.1pt solid var(--ink)}
+.ledger td{vertical-align:top;padding:2.6mm 3.5mm 2.6mm 0;border-bottom:.5pt solid var(--rule)}
+.ledger tr:last-child td{border-bottom:none}
+.ledger .q{font-weight:700;line-height:1.4}
+.ledger .who{display:inline-block;margin-top:1mm;font-weight:500;font-size:6.6pt;color:var(--sub);border:.5pt solid var(--faint);padding:0 1.2mm;border-radius:1px}
+.ledger .no{color:var(--sub)}
+.ledger .no b,.ledger .yes b{display:block;margin-bottom:.3mm}
+.ledger .no b{color:#5D5953}
+.ledger .no b::before,.ledger .yes b::before{content:"";display:inline-block;width:5.5px;height:5.5px;margin-right:5px;vertical-align:1px}
+.ledger .no b::before{border:1px solid var(--faint)}
+.ledger .yes b::before{background:var(--acc)}
+.ledger .why{color:var(--ink2)}
+.ledger .why i{font-style:normal;color:var(--sub)}
+.hl{font-weight:700;font-size:10.5pt;letter-spacing:-.015em;margin:4.5mm 0 2mm}
+.note{font-size:8pt;line-height:1.6;color:var(--ink2);border-left:1.6pt solid var(--acc);padding:.3mm 0 .3mm 3mm;margin-top:3mm}
+
+/* svg */
+.s-box{fill:#FBFAF6;stroke:#1B1B1A;stroke-width:1}
+.s-boxf{fill:#1B1B1A;stroke:none}
+.s-boxg{fill:none;stroke:#ABA69C;stroke-width:1;stroke-dasharray:3 2.5}
+.s-boxa{fill:#F4E1D7;stroke:#C8431F;stroke-width:1.1}
+.s-boxp{fill:#E9E4D9;stroke:none}
+.s-ln{stroke:#1B1B1A;stroke-width:1.1;fill:none}
+.s-lnt{stroke:#1B1B1A;stroke-width:.6;fill:none}
+.s-lna{stroke:#C8431F;stroke-width:1.35;fill:none}
+.s-lng{stroke:#ABA69C;stroke-width:1;fill:none;stroke-dasharray:3 2.5}
+.s-life{stroke:#ABA69C;stroke-width:.8;stroke-dasharray:2 3;fill:none}
+svg text{font-family:"Pretendard",sans-serif;font-size:10.5px;fill:#1B1B1A}
+svg .b{font-weight:700}
+svg .s{font-size:9.4px;fill:#6E6A63}
+svg .xs{font-size:8.6px;fill:#6E6A63}
+svg .m{font-family:Consolas,"Pretendard",monospace;font-size:9.6px;fill:#3F3D39}
+svg .lane{font-size:8.8px;font-weight:650;letter-spacing:.4px;fill:#74706A}
+svg .a{fill:#C8431F}
+svg .g{fill:#ABA69C}
+
+/* cover */
+.cover{padding:0}
+.cv{position:absolute;inset:0;display:grid;grid-template-columns:1fr 84mm}
+.cv-l{padding:15mm 14mm 13mm 17mm;display:flex;flex-direction:column}
+.cv-r{background:var(--ink);color:var(--paper);padding:15mm 12mm 13mm;display:flex;flex-direction:column}
+.cv-top{font-size:7.4pt;font-weight:600;letter-spacing:.08em;color:var(--sub)}
+.cv-h{font-weight:800;font-size:29pt;line-height:1.3;letter-spacing:-.04em;margin:11mm 0 0}
+.cv-h em{font-style:normal;color:var(--acc)}
+.cv-intro{font-size:9.4pt;line-height:1.75;color:var(--ink2);margin-top:6mm;max-width:150mm}
+.cv-name{display:flex;align-items:baseline;gap:5mm;margin-top:auto}
+.cv-name .n{font-weight:800;font-size:20pt;letter-spacing:.02em}
+.cv-name .r{font-size:8.4pt;color:var(--ink2)}
+.prod{width:100%;border-collapse:collapse;font-size:8.2pt;line-height:1.45;margin-top:3mm}
+.prod td{padding:1.5mm 3mm 1.5mm 0;border-bottom:.5pt solid var(--rule);vertical-align:top}
+.prod tr:first-child td{border-top:1.1pt solid var(--ink)}
+.prod .g{font-weight:700;width:24mm}
+.prod .e{font-family:var(--code);font-size:7.4pt;color:var(--ink2);width:52mm}
+.stack{font-size:7.8pt;color:var(--sub);margin-top:3mm}
+.stack b{color:var(--ink2);margin-right:2mm}
+.cv-r .labg{color:#9C968B}
+.kn .row{padding:3.8mm 0;border-top:.5pt solid #48453F}
+.kn .row:first-of-type{border-top:none;padding-top:2mm}
+.kn .v{font-weight:700;font-size:22pt;line-height:1;letter-spacing:-.03em}
+.kn .v em{font-style:normal;color:#E96A44}
+.kn .l{font-size:8pt;line-height:1.55;color:#CFC9BD;margin-top:1.6mm}
+.toc{margin-top:auto;font-size:7.8pt;line-height:1.75;color:#CFC9BD;border-top:.5pt solid #48453F;padding-top:3mm}
+.toc span{display:inline-block;width:7mm;color:#E96A44;font-weight:600}
+.contact{margin-top:4mm;font-family:var(--code);font-size:7.8pt;line-height:1.8;color:#EAE5DA}
+
+/* short + principles */
+.shorts{display:grid;grid-template-columns:repeat(4,1fr);column-gap:7mm}
+.card{border-top:1.4pt solid var(--ink);padding-top:2.4mm;display:flex;flex-direction:column}
+.card .cn{display:flex;justify-content:space-between;font-size:7.2pt;font-weight:600;color:var(--sub)}
+.card .cn b{color:var(--acc)}
+.card h4{font-weight:750;font-size:13pt;line-height:1.38;letter-spacing:-.02em;margin:2.4mm 0 3.5mm}
+.card .fig{margin:0 0 4mm}
+.card p{font-size:8.9pt;line-height:1.75;color:var(--ink2);margin:0 0 2.4mm}
+.card .out{margin-top:auto;padding-top:2.2mm;border-top:.5pt solid var(--rule);font-size:8.4pt}
+.card .out b{font-size:10.5pt;margin-right:1.5mm}
+.pr{display:grid;grid-template-columns:repeat(4,1fr);column-gap:7mm}
+.pr>div{border-top:.5pt solid var(--rule);padding-top:2.2mm}
+.pr .pn{font-weight:300;font-size:22pt;line-height:1;color:var(--acc)}
+.pr h4{font-weight:750;font-size:11.5pt;line-height:1.4;margin:2mm 0 1.8mm}
+.pr p{font-size:8.8pt;line-height:1.7;color:var(--ink2);margin:0}
+.pr .ev{font-size:7.8pt;color:var(--sub);margin-top:1.2mm}
+.rb{display:grid;grid-template-columns:repeat(3,1fr);column-gap:6mm;margin-top:3mm}
+.rb>div{border-top:1.1pt solid var(--ink);padding-top:2mm}
+.rb .t{font-size:8.4pt;font-weight:650;color:var(--acc)}
+.rb p{font-size:8.9pt;line-height:1.72;color:var(--ink2);margin:2.4mm 0 0}
+.rb .o{font-size:8.6pt;margin-top:2.6mm;padding-top:1.8mm;border-top:.5pt solid var(--rule)}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+ <defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.2 L8.6,5 L1,8.8" fill="none" stroke="#1B1B1A" stroke-width="1.5"/></marker>
+  <marker id="aha" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.2 L8.6,5 L1,8.8" fill="none" stroke="#C8431F" stroke-width="1.6"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1,1.2 L8.6,5 L1,8.8" fill="none" stroke="#ABA69C" stroke-width="1.5"/></marker>
+  <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#C9C2B5" stroke-width="1.4"/></pattern>
+ </defs>
+</svg>
+
+<!-- ============ 01 COVER ============ -->
+<section class="page cover">
+ <div class="cv">
+  <div class="cv-l">
+   <div class="cv-top">GAME SERVER PROGRAMMER · PORTFOLIO 2026</div>
+   <div class="cv-h">라이브를 지키면서,<br>다음 개발이 쉬워지는<br>구조를 <em>만듭니다.</em></div>
+   <div class="cv-intro">마상소프트 서버팀에서 일하고 있습니다. 서버팀 9명이 17개 라이브 서비스를 맡는 환경에서 5개 게임의 서버 콘텐츠 개발, 운영, 장애 대응을 담당했고, 마이크로볼츠는 라이브 주 담당자로 운영 문의와 장애를 처리했습니다. 장애는 오류를 만든 처리 흐름까지 따라가 원인을 찾고, 고칠 때는 원인만큼만 바꿉니다.</div>
+   <div class="cv-name"><div class="n">민경운</div><div class="r">게임 서버 프로그래머 · 경력 약 2년</div></div>
+   <table class="prod">
+    <tr><td class="g">마이크로볼츠</td><td class="e">C++ · Linux · MySQL 8.0</td><td>라이브 주 담당. 장애 대응, 로그·DB 개선, 콘텐츠 개발</td></tr>
+    <tr><td class="g">건즈 글로벌</td><td class="e">C++ (MSVC) · MySQL</td><td>크리에이터 후원, 방송 시청 보상, 웹 작업 큐 동시성</td></tr>
+    <tr><td class="g">DK온라인</td><td class="e">C++ · MSSQL · 빌링 서버</td><td>후원 플랫폼 서버 기능, 국내 빌링사 결제 연동</td></tr>
+    <tr><td class="g">킹스레이드</td><td class="e">Node.js · Redis · Docker · MySQL</td><td>소탕 콘텐츠 확장, 결제·환불 정산 기록</td></tr>
+    <tr><td class="g">스키드러쉬</td><td class="e">C++ (VS2003) · MSSQL</td><td>결제 키 암호화, 신규 유저 퀘스트 호출 아이템</td></tr>
+   </table>
+   <div class="stack"><b>STACK</b>C++ · Node.js · MySQL · MSSQL · Linux · Windows · Boost.Asio · Redis · Docker · CMake · vcpkg · GTest · Git · SVN</div>
+  </div>
+  <div class="cv-r">
+   <div class="labg">SELECTED NUMBERS</div>
+   <div class="kn">
+    <div class="row"><div class="v">120,000 <em>→</em> 0</div><div class="l">하루 평균 누락되던 운영 로그 건수.<br>수정 후 1년간 같은 유형 재발 없음</div></div>
+    <div class="row"><div class="v">45<em>%</em></div><div class="l">게임 서버 통합으로 줄인 월 서버 운영비<br>(월 수백만 원 규모에서 45% 이상)</div></div>
+    <div class="row"><div class="v"><em>×</em>10</div><div class="l">마일리지 뽑기 도입 후 일 평균 유료 뽑기<br>재화 소모량 (약 40,000 → 420,000 RT)</div></div>
+   </div>
+   <div class="toc">
+    <span>01</span>운영 로그 누락 해결<br>
+    <span>02</span>해외 리전 분리 뒤 리스폰 버그<br>
+    <span>03</span>방송 시청 보상, 유실도 중복도 없게<br>
+    <span>04</span>여러 서버 중 한 대만 환불 수집<br>
+    <span>05</span>기획 데이터로 동작하는 출석판<br>
+    <span>06</span>세 게임에 붙인 후원 라이브러리<br>
+    <span>07</span>VS2003 서버 결제 키 암호화<br>
+    <span>A–D</span>짧은 사례 · 일하는 방식<br>
+    <span>08</span>개인 프로젝트 TuxBase-MMO
+   </div>
+   <div class="contact">insetour07@gmail.com<br>github.com/KyungUnMin</div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ 02 CASE 01 ============ -->
+<section class="page">
+ <div class="hd"><span><b>민경운</b> 게임 서버 포트폴리오</span><span>CASE 01 · 마이크로볼츠 · 장애 분석 / 데이터 정합성</span></div>
+ <div class="case">
+  <div class="side">
+   <div class="num">01</div>
+   <div class="title">운영 로그<br>하루 12만 건 누락 해결</div>
+   <div class="lead">
+    <p>운영툴에서 유저 로그가 보이지 않아 사업팀의 CS 대응이 늦어졌고, 서버팀에는 로그 분석 요청이 반복해서 들어왔습니다.</p>
+    <p>로그 적재 프로시저의 처리 단계마다 상태 값을 오류 테이블에 남겨 어디서 멈추는지 추적했습니다. Bulk INSERT가 실패하면 그 배치 전체가 예외 테이블에만 남아 운영툴에서 조회되지 않는 구조가 원인이었습니다.</p>
+   </div>
+   <div class="note">장애를 고칠 때 눈앞의 오류만 지우지 않고, 그 오류를 만든 구조와 전체 처리 흐름을 함께 봐야 한다는 것을 배웠습니다.</div>
+   <div class="res"><div class="big">120,000 <em>→</em> 0</div><div class="d">하루 평균 누락 건수 (2024.07 ~ 2025.06 누락분).<br>수정 후 1년간 같은 유형 재발 없음</div></div>
+   <dl class="meta"><dt>연도</dt><dd>2025</dd><dt>기술</dt><dd>MySQL 이벤트 · 저장 프로시저 · Error Handler</dd><dt>역할</dt><dd>원인 분석, 처리 구조 수정, 사업팀 공유</dd></dl>
+  </div>
+  <div class="main">
+   <figure>
+    <svg viewBox="0 0 640 272">
+     <text x="0" y="9" class="lane">로그 적재 흐름</text>
+     <rect x="0" y="18" width="128" height="46" class="s-box"/><text x="10" y="37" class="b">원본 로그 테이블</text><text x="10" y="54" class="s">게임 서버가 JSON 적재</text>
+     <line x1="128" y1="41" x2="150" y2="41" class="s-ln" marker-end="url(#ah)"/>
+     <rect x="152" y="18" width="142" height="46" class="s-box"/><text x="162" y="37" class="b">파티셔닝 프로시저</text><text x="162" y="54" class="s">MySQL 이벤트가 주기 호출</text>
+     <line x1="294" y1="41" x2="316" y2="41" class="s-ln" marker-end="url(#ah)"/>
+     <rect x="318" y="22" width="104" height="38" class="s-boxf"/><text x="370" y="45" class="m" text-anchor="middle" style="fill:#FAF8F3">Bulk INSERT</text>
+     <line x1="422" y1="41" x2="458" y2="41" class="s-ln" marker-end="url(#ah)"/><text x="428" y="35" class="xs">성공</text>
+     <rect x="460" y="18" width="180" height="46" class="s-box"/><text x="470" y="37" class="b">유형별 로그 테이블 ×10</text><text x="470" y="54" class="s">운영툴이 조회하는 곳</text>
+     <line x1="370" y1="60" x2="370" y2="92" class="s-lna" marker-end="url(#aha)"/><text x="378" y="82" class="xs a">실패한 배치는?</text>
+     <line x1="0" y1="104" x2="640" y2="104" class="s-lnt"/>
+     <text x="0" y="122" class="lane">오류 행이 1개 섞인 배치를 처리하는 세 가지 방식</text>
+     <text x="0" y="149" class="b">기존 구조</text><text x="0" y="163" class="xs">배치 단위 실패</text>
+     <g transform="translate(128,139)">
+      <rect x="0" width="22" height="18" class="s-boxg"/><rect x="26" width="22" height="18" class="s-boxg"/><rect x="52" width="22" height="18" class="s-boxg"/><rect x="78" width="22" height="18" class="s-boxa"/><rect x="104" width="22" height="18" class="s-boxg"/><rect x="130" width="22" height="18" class="s-boxg"/>
+     </g>
+     <text x="298" y="149" class="b a">배치 전체가 예외 테이블로</text><text x="298" y="164" class="s">정상 행까지 운영툴에서 보이지 않음 → 하루 약 120,000건</text>
+     <text x="0" y="195" class="b" style="fill:#74706A">INSERT IGNORE</text><text x="0" y="209" class="xs">버린 안</text>
+     <g transform="translate(128,185)">
+      <rect x="0" width="22" height="18" class="s-boxf"/><rect x="26" width="22" height="18" class="s-boxf"/><rect x="52" width="22" height="18" class="s-boxf"/><rect x="78" width="22" height="18" class="s-boxg"/><rect x="104" width="22" height="18" class="s-boxf"/><rect x="130" width="22" height="18" class="s-boxf"/>
+     </g>
+     <text x="298" y="195" class="b" style="fill:#74706A">오류 행이 조용히 사라짐</text><text x="298" y="210" class="s">성능은 그대로지만 Error Handler에 잡히지 않아 1~2건씩 유실</text>
+     <text x="0" y="241" class="b">Error Handler</text><text x="0" y="255" class="xs a">고른 안</text>
+     <g transform="translate(128,231)">
+      <rect x="0" width="22" height="18" class="s-boxf"/><rect x="26" width="22" height="18" class="s-boxf"/><rect x="52" width="22" height="18" class="s-boxf"/><rect x="78" width="22" height="18" class="s-boxa"/><rect x="104" width="22" height="18" class="s-boxf"/><rect x="130" width="22" height="18" class="s-boxf"/>
+     </g>
+     <text x="298" y="241" class="b">실패한 배치만 1건씩 재삽입</text><text x="298" y="256" class="s">정상 행은 모두 제자리로, 진짜 오류 행만 예외 테이블에 남아 추적 가능</text>
+    </svg>
+    <figcaption><b>FIG 01</b>검은 칸은 유형별 테이블에 들어간 행, 붉은 칸은 예외 테이블에 남은 행, 점선 칸은 운영툴에서 보이지 않게 된 행.</figcaption>
+   </figure>
+   <table class="ledger">
+    <colgroup><col style="width:25mm"><col style="width:40mm"><col style="width:42mm"><col></colgroup>
+    <thead><tr><th>판단</th><th>버린 안</th><th>고른 안</th><th>이유 · 감수한 것</th></tr></thead>
+    <tr><td class="q">실패한 배치를<br>어떻게 처리할지</td>
+     <td class="no"><b>INSERT IGNORE</b>성능 저하가 없다. 대신 실패한 행이 기록 없이 버려진다.</td>
+     <td class="yes"><b>Error Handler + 단건 재삽입</b>실패한 배치만 한 건씩 다시 넣는다.</td>
+     <td class="why">성능 저하는 처리 주기를 조정하거나 나중에 개선할 수 있지만, 유실된 로그는 되돌릴 수 없습니다. 로그는 CS 대응과 운영 판단의 근거입니다.<br><i>감수: 오류가 몰리면 단건 처리만큼 느려짐</i></td></tr>
+    <tr><td class="q">결과 공유</td>
+     <td class="no"><b>서버팀이 계속 대신 조회</b>요청이 올 때마다 분석해 전달한다.</td>
+     <td class="yes"><b>원인과 수정 내용을 사업팀에 공유</b></td>
+     <td class="why">사업팀이 운영툴에서 로그를 직접 확인하게 되어 CS 지연이 풀렸고, 서버팀에 반복되던 분석 요청도 없어졌습니다.</td></tr>
+   </table>
+  </div>
+ </div>
+ <div class="ft"></div>
+</section>
+
+<!-- ============ 03 CASE 02 ============ -->
+<section class="page">
+ <div class="hd"><span><b>민경운</b> 게임 서버 포트폴리오</span><span>CASE 02 · 마이크로볼츠 · 상태 동기화 / 레이턴시</span></div>
+ <div class="case">
+  <div class="side">
+   <div class="num">02</div>
+   <div class="title">해외 리전 분리 뒤 생긴<br>리스폰 불가 버그</div>
+   <div class="lead">
+    <p>중계(캐스트) 서버를 북미·유럽 리전으로 옮긴 뒤, QA 리그전에서 가끔 한 플레이어의 캐릭터가 생성되지 않아 리스폰도 이동도 할 수 없었습니다. 로컬에서는 재현되지 않았습니다.</p>
+   </div>
+   <ul class="steps">
+    <li><span>10/01</span>서버 시간 차이, 데이터 불일치, 연결 끊김 가설을 로그로 하나씩 배제</li>
+    <li><span>10/08</span>로컬 클라+로컬 서버는 정상, 로컬 클라+QA 서버는 재현 → 레이턴시 의심</li>
+    <li><span>10/13</span>디버거 중단점으로 타이밍을 늦춰 로컬에서 실제 경로 그대로 재현</li>
+    <li><span>10/14~</span>로그를 보강한 서버를 공용 QA 머신에 격리 실행, 클라 계측 병행</li>
+    <li><span>10/28</span>상태 전이를 시퀀스로 정리해 원인 확정, 조건 1줄 머지</li>
+   </ul>
+   <div class="res"><div class="big"><em>1</em>줄 수정</div><div class="d">QA 리그전 6~7판 연속 재현 없음</div></div>
+   <dl class="meta"><dt>연도</dt><dd>2026.10 · 약 4주</dd><dt>기술</dt><dd>C++ · 패킷 상태 동기화 · Linux 배포</dd><dt>역할</dt><dd>라이브 주 담당으로 원인 분석 주도</dd></dl>
+  </div>
+  <div class="main">
+   <figure>
+    <svg viewBox="0 0 640 282">
+     <rect x="30" y="0" width="130" height="36" class="s-box"/><text x="95" y="16" class="b" text-anchor="middle">클라이언트 A</text><text x="95" y="29" class="xs" text-anchor="middle">국내</text>
+     <rect x="255" y="0" width="130" height="36" class="s-boxf"/><text x="320" y="16" class="b" text-anchor="middle" style="fill:#FAF8F3">중계 서버</text><text x="320" y="29" class="xs" text-anchor="middle" style="fill:#CFC9BD">북미 · 유럽 리전</text>
+     <rect x="480" y="0" width="130" height="36" class="s-box"/><text x="545" y="16" class="b" text-anchor="middle">클라이언트 B</text><text x="545" y="29" class="xs" text-anchor="middle">상대 플레이어</text>
+     <line x1="95" y1="36" x2="95" y2="212" class="s-life"/><line x1="320" y1="36" x2="320" y2="212" class="s-life"/><line x1="545" y1="36" x2="545" y2="212" class="s-life"/>
+     <rect x="556" y="48" width="66" height="18" class="s-box"/><text x="589" y="61" class="m" text-anchor="middle">LOADING</text>
+     <rect x="556" y="118" width="66" height="18" class="s-boxf"/><text x="589" y="131" class="m" text-anchor="middle" style="fill:#FAF8F3">LOADED</text>
+     <line x1="545" y1="66" x2="323" y2="80" class="s-ln" marker-end="url(#ah)"/>
+     <text x="436" y="64" class="s" text-anchor="middle">상태 동기화 패킷 (LOADING)</text>
+     <line x1="320" y1="82" x2="99" y2="186" class="s-lna" marker-end="url(#aha)"/>
+     <text x="226" y="104" class="xs a" transform="rotate(25 226 104)" text-anchor="middle">해외 리전 경유로 늦게 도착</text>
+     <text x="2" y="62" class="xs">A가 아는 B의 상태</text>
+     <rect x="20" y="78" width="68" height="18" class="s-box"/><text x="54" y="91" class="m" text-anchor="middle">LOADING</text>
+     <line x1="54" y1="96" x2="54" y2="124" class="s-ln" marker-end="url(#ah)"/>
+     <rect x="20" y="126" width="68" height="18" class="s-boxf"/><text x="54" y="139" class="m" text-anchor="middle" style="fill:#FAF8F3">LOADED</text>
+     <rect x="20" y="186" width="68" height="18" class="s-boxa"/><text x="54" y="199" class="m a" text-anchor="middle">LOADING</text>
+     <path d="M20,195 C4,180 4,150 20,136" class="s-lna" marker-end="url(#aha)"/>
+     <text x="110" y="196" class="b a">늦은 패킷이 덮어써 이전 단계로 되돌아감</text>
+     <text x="110" y="211" class="s">A의 화면에서 B 캐릭터가 생성되지 않음 → 리스폰 · 이동 불가</text>
+     <rect x="0" y="228" width="640" height="54" class="s-boxp"/>
+     <text x="14" y="246" class="lane" style="fill:#C8431F">수정 — 조건 1줄</text>
+     <text x="14" y="265" class="m" style="font-size:10.5px">if (current ≥ LOADED &amp;&amp; received ≥ LOADED) apply(received);</text>
+     <text x="626" y="265" class="xs" text-anchor="end">현재 · 수신 상태가 둘 다 LOADED 이상일 때만 반영 (요약한 의사 코드)</text>
+    </svg>
+    <figcaption><b>FIG 02</b>원인 확정에 쓴 시퀀스를 단순화. 로컬끼리는 지연이 거의 없어 이 순서가 생기지 않았다.</figcaption>
+   </figure>
+   <table class="ledger">
+    <colgroup><col style="width:25mm"><col style="width:46mm"><col style="width:46mm"><col></colgroup>
+    <thead><tr><th>판단</th><th>버린 안</th><th>고른 안</th><th>이유 · 감수한 것</th></tr></thead>
+    <tr><td class="q">재현 방법</td>
+     <td class="no"><b>지연 코드를 넣어 재현</b>반복은 쉽지만 방장이 튕기는 다른 증상을 만들어 원래 버그와 구분할 수 없었다.</td>
+     <td class="yes"><b>디버거 중단점으로 타이밍 조절</b>코드를 오염시키지 않고 실제 경로를 관찰한다.</td>
+     <td class="why">원인 분석에서는 재현의 편의보다 정확성이 중요하다고 판단했습니다.<br><i>감수: 수동이라 반복이 번거로움</i></td></tr>
+    <tr><td class="q">공용 QA 서버<br>검증 방법</td>
+     <td class="no"><b>실행 파일 복사 / RPM 정식 설치</b>복사는 OS·라이브러리가 달라 실패했고, 정식 설치는 QA 환경 전체에 영향을 준다.</td>
+     <td class="yes"><b>RPM에서 서버와 lib만 추출해 격리 실행</b>별도 경로(LD_LIBRARY_PATH), 다른 실행 파일 이름.</td>
+     <td class="why">사수의 조언을 받아 정했고, 테스트·원복 절차를 표로 만들어 진행했습니다. 원복은 프로세스 종료와 파일 삭제로 끝납니다.</td></tr>
+   </table>
+  </div>
+ </div>
+ <div class="ft"></div>
+</section>
+
+<!-- ============ 04 CASE 03 ============ -->
+<section class="page">
+ <div class="hd"><span><b>민경운</b> 게임 서버 포트폴리오</span><span>CASE 03 · 건즈 글로벌 · 외부 API 연동 / 트랜잭션 순서</span></div>
+ <div class="case">
+  <div class="side">
+   <div class="num">03</div>
+   <div class="title">방송 시청 보상,<br>유실도 중복도 없게</div>
+   <div class="lead">
+    <p>방송 시청 보상(드롭스)을 국내 스트리밍 플랫폼으로 확장했습니다. 외부 API에서 받을 보상을 조회하고, 게임 우편으로 지급하고, 외부에 지급 완료를 알리는 세 단계입니다.</p>
+    <p>코드 리뷰를 네 차례 받으며 세 단계 사이에서 보상이 사라지거나 두 번 지급될 수 있는 경로를 막았습니다. 공용 우편 시스템의 기존 결함은 범위를 나눠 별도로 보고했습니다.</p>
+   </div>
+   <div class="note">응답 검증: 보상 번호 &gt; 0, strtol 범위 검사, 아이템 존재, 개수 ≤ 999, 응답당 보상 ≤ 50, 응답 크기 1 MiB 상한. 로그의 시크릿 값은 마스킹.</div>
+   <div class="res"><div class="big">유실 <em>→</em> 재전달</div><div class="d">최악의 경우를 되돌릴 수 없는 유실에서,<br>유일 키로 막을 수 있는 재전달로 바꿨다</div></div>
+   <dl class="meta"><dt>연도</dt><dd>2026.09 ~ 11</dd><dt>기술</dt><dd>C++ · 외부 HTTP API · MySQL · 멀티스레드</dd><dt>역할</dt><dd>서버 연동 담당, 리뷰 4차 대응</dd></dl>
+  </div>
+  <div class="main">
+   <figure>
+    <svg viewBox="0 0 640 242">
+     <text x="0" y="9" class="lane">기존 — 외부에 먼저 완료를 알린다</text>
+     <rect x="0" y="18" width="140" height="42" class="s-box"/><text x="10" y="35" class="m">① GET</text><text x="10" y="51" class="s">받을 보상 조회</text>
+     <line x1="140" y1="39" x2="164" y2="39" class="s-ln" marker-end="url(#ah)"/>
+     <rect x="166" y="18" width="140" height="42" class="s-box"/><text x="176" y="35" class="m">② PATCH</text><text x="176" y="51" class="s">외부에 지급 완료 통보</text>
+     <line x1="306" y1="39" x2="330" y2="39" class="s-ln" marker-end="url(#ah)"/>
+     <rect x="332" y="18" width="140" height="42" class="s-boxa"/><text x="342" y="35" class="m a">③ INSERT</text><text x="342" y="51" class="s">게임 우편 저장</text>
+     <line x1="472" y1="39" x2="496" y2="39" class="s-lna" marker-end="url(#aha)"/><text x="474" y="32" class="xs a">실패</text>
+     <rect x="498" y="18" width="142" height="42" class="s-boxa"/><text x="508" y="35" class="b a">보상 유실</text><text x="508" y="51" class="s">외부는 완료, 유저는 못 받음</text>
+     <line x1="0" y1="80" x2="640" y2="80" class="s-lng"/>
+     <text x="0" y="100" class="lane">수정 — 저장이 확인된 것만 외부에 확정한다</text>
+     <rect x="0" y="110" width="112" height="50" class="s-box"/><text x="10" y="130" class="m">① GET</text><text x="10" y="147" class="s">받을 보상 조회</text>
+     <line x1="112" y1="135" x2="130" y2="135" class="s-ln" marker-end="url(#ah)"/>
+     <rect x="132" y="106" width="206" height="58" class="s-box" style="stroke-width:1.7"/><text x="142" y="124" class="m">② 한 트랜잭션</text><text x="142" y="141" class="b">중복 방지 기록 + 우편 저장</text><text x="142" y="156" class="s">(계정, 보상) 유일 키</text>
+     <line x1="338" y1="135" x2="356" y2="135" class="s-ln" marker-end="url(#ah)"/>
+     <rect x="358" y="110" width="126" height="50" class="s-box"/><text x="368" y="130" class="m">③ PATCH</text><text x="368" y="147" class="s">저장된 것만 확정</text>
+     <line x1="484" y1="135" x2="502" y2="135" class="s-ln" marker-end="url(#ah)"/>
+     <rect x="504" y="110" width="136" height="50" class="s-boxf"/><text x="514" y="130" class="m" style="fill:#FAF8F3">④ 확인 시각 기록</text><text x="514" y="147" class="s" style="fill:#CFC9BD">기록되면 완료</text>
+     <line x1="421" y1="160" x2="421" y2="190" class="s-lna" marker-end="url(#aha)"/><text x="428" y="180" class="xs a">PATCH 실패</text>
+     <rect x="346" y="192" width="170" height="40" class="s-boxa"/><text x="356" y="209" class="b a">확인 시각이 비어 있음</text><text x="356" y="224" class="s">별도 재시도 로직 없음</text>
+     <path d="M346,212 L56,212 L56,162" class="s-ln" marker-end="url(#ah)"/>
+     <text x="66" y="205" class="s">다음 조회 때 같은 보상이 다시 내려옴</text>
+     <text x="66" y="230" class="s">→ 유일 키가 두 번째 우편을 막고 PATCH만 다시 보낸다</text>
+    </svg>
+    <figcaption><b>FIG 03</b>2차 리뷰 지적을 받아 외부 확정과 로컬 저장의 순서를 뒤집었다.</figcaption>
+   </figure>
+   <table class="ledger">
+    <colgroup><col style="width:25mm"><col style="width:44mm"><col style="width:44mm"><col></colgroup>
+    <thead><tr><th>판단</th><th>버린 안</th><th>고른 안</th><th>이유 · 감수한 것</th></tr></thead>
+    <tr><td class="q">확정과 저장 순서<br><span class="who">리뷰 반영</span></td>
+     <td class="no"><b>통보 먼저, 저장 나중</b>저장 실패는 로그로 남겨 CS로 대응하려 했다.</td>
+     <td class="yes"><b>기록 + 우편을 한 트랜잭션으로 저장한 뒤 통보</b></td>
+     <td class="why">리뷰에서 순서 자체가 문제라는 지적을 받고 바꿨습니다. 대가로 보상이 다시 내려올 수 있어 유일 키로 막았습니다.</td></tr>
+    <tr><td class="q">통보 실패 재시도<br><span class="who">내 판단</span></td>
+     <td class="no"><b>재시도 컬럼과 스케줄 신설</b>명시적이지만 테이블과 로직이 늘어난다.</td>
+     <td class="yes"><b>기존 시각 컬럼을 '외부 확인 시각'으로</b>비어 있으면 다음 조회 때 재시도된다.</td>
+     <td class="why">새 컬럼 없이 의미만 바꿨습니다.<br><i>감수: 재시도가 유저의 다음 조회 시점에 의존</i></td></tr>
+    <tr><td class="q">아이템 검증 위치<br><span class="who">직접 찾은 회귀</span></td>
+     <td class="no"><b>웹 워커 스레드에서 검증</b>2차 때 제가 넣은 위치. 이 조회 함수는 캐시 미스 때 공유 맵에 쓴다.</td>
+     <td class="yes"><b>형식 검증은 워커, 아이템 확인은 메인 스레드</b></td>
+     <td class="why">워커에서 불러도 되는 함수인지 먼저 의심했고, 쓰기 함수임을 확인해 3차 때 옮겼습니다. 메인은 단일 스레드라 락이 필요 없습니다.</td></tr>
+   </table>
+  </div>
+ </div>
+ <div class="ft"></div>
+</section>
+
+<!-- ============ 05 CASE 04 ============ -->
+<section class="page">
+ <div class="hd"><span><b>민경운</b> 게임 서버 포트폴리오</span><span>CASE 04 · 킹스레이드 · 분산 잠금 / 정산 데이터</span></div>
+ <div class="case">
+  <div class="side">
+   <div class="num">04</div>
+   <div class="title">여러 게임 서버 중<br>한 대만 환불을 수집하게</div>
+   <div class="lead">
+    <p>크리에이터 후원 정산을 위해 스팀·구글·애플의 결제와 환불 내역을 별도 DB에 남겨야 했습니다. 스팀은 환불을 먼저 처리하므로 내역을 주기적으로 가져와야 합니다.</p>
+    <p>먼저 적용한 건즈는 서버마다 1시간 타이머로 조회합니다. 같은 서버가 여러 대 뜨는 킹스레이드에 그대로 옮기면 스토어 API를 서버 수만큼 호출하고, 기준 시각도 서버마다 달라집니다.</p>
+   </div>
+   <div class="note">리뷰 보완: 모든 상태 갱신에 '소유자 = 자신' 조건, 같은 초에 몰린 페이지는 1초 옮겨 재조회, 10페이지 상한은 cursor로 이어받기, 시간 초과 시 소켓 강제 종료.</div>
+   <div class="res"><div class="big">서버 <em>1</em>대만 실행</div><div class="d">어느 서버가 죽어도 5분 안에 다른 서버가 이어받고,<br>스토어 호출은 하루 약 24회</div></div>
+   <dl class="meta"><dt>연도</dt><dd>2026.11 ~ 12</dd><dt>기술</dt><dd>Node.js · MySQL · Redis · 외부 결제 API</dd><dt>역할</dt><dd>결제·환불 기록 저장 설계와 구현</dd></dl>
+  </div>
+  <div class="main">
+   <figure>
+    <svg viewBox="0 0 640 262">
+     <rect x="0" y="0" width="256" height="100" class="s-boxg"/><text x="10" y="16" class="lane">서버 그룹 A</text>
+     <rect x="12" y="26" width="94" height="28" class="s-box"/><text x="59" y="44" class="b" text-anchor="middle">게임 서버 1</text>
+     <rect x="12" y="62" width="94" height="28" class="s-box" style="stroke-width:1.8"/><text x="59" y="80" class="b" text-anchor="middle">게임 서버 2</text>
+     <rect x="160" y="38" width="84" height="38" class="s-boxp"/><text x="202" y="55" class="m" text-anchor="middle">Redis A</text><text x="202" y="69" class="xs" text-anchor="middle">그룹 전용</text>
+     <rect x="0" y="112" width="256" height="100" class="s-boxg"/><text x="10" y="128" class="lane">서버 그룹 B</text>
+     <rect x="12" y="138" width="94" height="28" class="s-box"/><text x="59" y="156" class="b" text-anchor="middle">게임 서버 3</text>
+     <rect x="12" y="174" width="94" height="28" class="s-box"/><text x="59" y="192" class="b" text-anchor="middle">게임 서버 4</text>
+     <rect x="160" y="150" width="84" height="38" class="s-boxp"/><text x="202" y="167" class="m" text-anchor="middle">Redis B</text><text x="202" y="181" class="xs" text-anchor="middle">그룹 전용</text>
+     <text x="0" y="228" class="xs a">Redis 락은 그룹 하나 범위 → 그룹마다 한 대씩 동시에 실행될 수 있다</text>
+     <rect x="380" y="0" width="260" height="212" class="s-box"/>
+     <rect x="380" y="0" width="260" height="28" class="s-boxf"/><text x="392" y="19" class="b" style="fill:#FAF8F3">결제 기록 DB</text><text x="628" y="19" class="xs" text-anchor="end" style="fill:#CFC9BD">전 그룹 공용</text>
+     <text x="392" y="46" class="lane">동기화 상태 · 1행</text>
+     <text x="392" y="66" class="m">owner</text><text x="478" y="66" class="s">잠금을 잡은 서버</text>
+     <text x="392" y="85" class="m">lease_until</text><text x="478" y="85" class="s">잠금 만료 시각 (DB 시각)</text>
+     <text x="392" y="104" class="m">last_success</text><text x="478" y="104" class="s">마지막 성공 시각</text>
+     <text x="392" y="123" class="m">cursor</text><text x="478" y="123" class="s">이어받을 페이지 위치</text>
+     <line x1="392" y1="136" x2="628" y2="136" class="s-lnt"/>
+     <text x="392" y="154" class="s">시각은 DB 기준이라 서버 시계 차이에 영향 없음.</text>
+     <text x="392" y="171" class="s">잠금이 만료돼 두 서버가 겹쳐도</text>
+     <text x="392" y="186" class="s">유일 키가 중복 저장을 한 번 더 막는다.</text>
+     <line x1="106" y1="76" x2="376" y2="70" class="s-ln" style="stroke-width:1.8" marker-end="url(#ah)"/>
+     <text x="300" y="64" class="xs" text-anchor="middle" style="fill:#1B1B1A;font-weight:700">갱신 1행 → 실행</text>
+     <line x1="106" y1="40" x2="376" y2="50" class="s-lng" marker-end="url(#ahg)"/>
+     <line x1="106" y1="152" x2="376" y2="110" class="s-lng" marker-end="url(#ahg)"/>
+     <line x1="106" y1="188" x2="376" y2="130" class="s-lng" marker-end="url(#ahg)"/>
+     <text x="300" y="196" class="xs" text-anchor="middle">갱신 0행 → 건너뜀</text>
+     <rect x="0" y="238" width="640" height="24" class="s-boxp"/>
+     <text x="10" y="254" class="m" style="font-size:9.4px">UPDATE sync_state SET owner=:me, lease_until=NOW()+:lease WHERE lease_until IS NULL OR lease_until &lt; NOW();</text>
+    </svg>
+    <figcaption><b>FIG 04</b>5분마다 모든 서버가 이 UPDATE를 시도하고 영향 행이 1인 서버만 실행한다. 실제 조회는 마지막 성공 후 1시간이 지났을 때만. (이름은 일반화)</figcaption>
+   </figure>
+   <table class="ledger">
+    <colgroup><col style="width:25mm"><col style="width:44mm"><col style="width:44mm"><col></colgroup>
+    <thead><tr><th>판단</th><th>버린 안</th><th>고른 안</th><th>이유 · 감수한 것</th></tr></thead>
+    <tr><td class="q">누가 실행할지</td>
+     <td class="no"><b>특정 서버 한 대 / 기존 Redis 락</b>한 대는 그 서버가 죽으면 멈춘다. Redis 락은 그룹 범위라 공용 DB와 맞지 않는다.</td>
+     <td class="yes"><b>공용 DB 상태 행에 조건부 UPDATE</b>잠금 범위를 데이터 범위에 맞춘다.</td>
+     <td class="why">모든 서버가 시도하고 한 대만 실행하므로 장애에 강하고, 실패하면 모든 서버가 1시간 쉬는 백오프로 호출량을 묶었습니다.</td></tr>
+    <tr><td class="q">정산 금액의 출처</td>
+     <td class="no"><b>상품 정가 (AI 추천)</b>바로 쓸 수 있지만 국가별 가격, 할인, 세금이 빠진다.</td>
+     <td class="yes"><b>구글 주문 API의 실제 결제액</b>QA 실제 주문번호로 권한을 직접 확인.</td>
+     <td class="why">정산 규칙이 '유저가 결제한 금액의 일부'였고, 나중에 바꾸면 과거 실제 금액을 구하지 못할 수 있었습니다.</td></tr>
+    <tr><td class="q">금액 채우는 시점</td>
+     <td class="no"><b>먼저 저장, 나중에 UPDATE</b>웹팀의 증분 복제는 이미 옮긴 행의 UPDATE를 반영하지 못한다.</td>
+     <td class="yes"><b>조회 후 1회 INSERT</b>실패하면 금액만 비운 채 저장.</td>
+     <td class="why">DBA와 정한 '로그성 테이블은 INSERT만' 원칙을 지켰고, 기록 저장은 결제 응답을 기다리게 하지 않도록 비동기로 뺐습니다.</td></tr>
+   </table>
+  </div>
+ </div>
+ <div class="ft"></div>
+</section>
+
+<!-- ============ 06 CASE 05 ============ -->
+<section class="page">
+ <div class="hd"><span><b>민경운</b> 게임 서버 포트폴리오</span><span>CASE 05 · 마이크로볼츠 · 데이터 주도 콘텐츠 설계</span></div>
+ <div class="case">
+  <div class="side">
+   <div class="num">05</div>
+   <div class="title">기획 데이터로<br>동작을 정하는 출석판</div>
+   <div class="lead">
+    <p>신규·복귀 유저용 출석판 두 개를 요청받았습니다. 기존에는 출석판마다 로직이 따로 있어, 새로 추가할 때마다 서버 코드와 DB를 함께 고쳐야 했습니다.</p>
+    <p>비슷한 요청이 계속 올 것으로 보고, 출석판 동작을 시작 기준과 결석 처리 플래그의 조합으로 정의하는 범용 구조로 설계했습니다. 대상(전체·신규·복귀), 기간, 활성 조건(레벨·플레이 시간)도 데이터로 정합니다.</p>
+   </div>
+   <div class="hl">다시 한다면</div>
+   <ul class="steps" style="margin-top:0">
+    <li><span>저장</span>BIGINT 대신 문자열로 저장해 64일 제한을 없앤다</li>
+    <li><span>조건</span>enum 대신 모듈과 인자를 JSON으로 정의해, 새 조건도 데이터만으로 추가</li>
+    <li><span>입력</span>테이블을 확정하기 전에 기획자가 데이터를 입력하는 흐름부터 확인한다</li>
+   </ul>
+   <div class="res"><div class="big">데이터 <em>+1</em>행</div><div class="d">새 출석판 추가 비용. 출석 이벤트, 시즌 패스 등<br>출석 기반 콘텐츠에 재사용</div></div>
+   <dl class="meta"><dt>연도</dt><dd>2025</dd><dt>기술</dt><dd>C++ · MySQL · 비트 플래그</dd><dt>역할</dt><dd>테이블 설계, 서버 구현, 기획팀 협업</dd></dl>
+  </div>
+  <div class="main">
+   <figure>
+    <svg viewBox="0 0 640 282">
+     <text x="0" y="9" class="lane">시작 기준 — 이벤트 4일째에 처음 출석한 유저</text>
+     <text x="0" y="31" class="s">이벤트 기간</text>
+     <rect x="96" y="18" width="58" height="20" class="s-box"/><text x="125" y="32" class="m" text-anchor="middle">1일</text>
+     <rect x="158" y="18" width="58" height="20" class="s-box"/><text x="187" y="32" class="m" text-anchor="middle">2일</text>
+     <rect x="220" y="18" width="58" height="20" class="s-box"/><text x="249" y="32" class="m" text-anchor="middle">3일</text>
+     <rect x="282" y="18" width="58" height="20" class="s-boxf"/><text x="311" y="32" class="xs" text-anchor="middle" style="fill:#FAF8F3">4일 첫 출석</text>
+     <rect x="344" y="18" width="58" height="20" class="s-box"/><text x="373" y="32" class="m" text-anchor="middle">5일</text>
+     <rect x="406" y="18" width="58" height="20" class="s-box"/><text x="435" y="32" class="m" text-anchor="middle">6일</text>
+     <text x="0" y="62" class="b">FIXED</text><text x="0" y="75" class="xs">항상 1일차부터</text>
+     <rect x="96" y="52" width="58" height="22" class="s-boxa"/><text x="125" y="67" class="m a" text-anchor="middle">1일차</text>
+     <rect x="158" y="52" width="58" height="22" class="s-box"/><text x="187" y="67" class="m" text-anchor="middle">2일차</text>
+     <rect x="220" y="52" width="58" height="22" class="s-box"/><text x="249" y="67" class="m" text-anchor="middle">3일차</text>
+     <text x="490" y="67" class="s">신규 · 복귀처럼 시작이 다른 유저</text>
+     <text x="0" y="98" class="b">RELATIVE</text><text x="0" y="111" class="xs">경과 일수에 맞춰</text>
+     <rect x="96" y="88" width="58" height="22" fill="url(#hatch)" stroke="#ABA69C"/><text x="125" y="103" class="m g" text-anchor="middle">1일차</text>
+     <rect x="158" y="88" width="58" height="22" fill="url(#hatch)" stroke="#ABA69C"/><text x="187" y="103" class="m g" text-anchor="middle">2일차</text>
+     <rect x="220" y="88" width="58" height="22" fill="url(#hatch)" stroke="#ABA69C"/><text x="249" y="103" class="m g" text-anchor="middle">3일차</text>
+     <rect x="282" y="88" width="58" height="22" class="s-boxa"/><text x="311" y="103" class="m a" text-anchor="middle">4일차</text>
+     <rect x="344" y="88" width="58" height="22" class="s-box"/><text x="373" y="103" class="m" text-anchor="middle">5일차</text>
+     <text x="490" y="103" class="s">이벤트 일정에 맞춘 보상</text>
+     <line x1="0" y1="124" x2="640" y2="124" class="s-lng"/>
+     <text x="0" y="142" class="lane">결석 처리 — 3일째에 결석한 유저</text>
+     <text x="0" y="164" class="s">접속한 날</text>
+     <rect x="96" y="151" width="58" height="20" class="s-boxf"/><text x="125" y="165" class="xs" text-anchor="middle" style="fill:#FAF8F3">출석</text>
+     <rect x="158" y="151" width="58" height="20" class="s-boxf"/><text x="187" y="165" class="xs" text-anchor="middle" style="fill:#FAF8F3">출석</text>
+     <rect x="220" y="151" width="58" height="20" class="s-boxg"/><text x="249" y="165" class="xs" text-anchor="middle">결석</text>
+     <rect x="282" y="151" width="58" height="20" class="s-boxf"/><text x="311" y="165" class="xs" text-anchor="middle" style="fill:#FAF8F3">출석</text>
+     <rect x="344" y="151" width="58" height="20" class="s-boxf"/><text x="373" y="165" class="xs" text-anchor="middle" style="fill:#FAF8F3">출석</text>
+     <text x="0" y="195" class="b">TRUE</text><text x="0" y="208" class="xs">결석일 무시</text>
+     <rect x="96" y="185" width="58" height="22" class="s-box"/><text x="125" y="200" class="m" text-anchor="middle">1일차</text>
+     <rect x="158" y="185" width="58" height="22" class="s-box"/><text x="187" y="200" class="m" text-anchor="middle">2일차</text>
+     <rect x="282" y="185" width="58" height="22" class="s-boxa"/><text x="311" y="200" class="m a" text-anchor="middle">3일차</text>
+     <rect x="344" y="185" width="58" height="22" class="s-box"/><text x="373" y="200" class="m" text-anchor="middle">4일차</text>
+     <text x="490" y="200" class="s">다음 출석으로 이어간다</text>
+     <text x="0" y="231" class="b">FALSE</text><text x="0" y="244" class="xs">결석일 건너뜀</text>
+     <rect x="96" y="221" width="58" height="22" class="s-box"/><text x="125" y="236" class="m" text-anchor="middle">1일차</text>
+     <rect x="158" y="221" width="58" height="22" class="s-box"/><text x="187" y="236" class="m" text-anchor="middle">2일차</text>
+     <rect x="220" y="221" width="58" height="22" fill="url(#hatch)" stroke="#ABA69C"/><text x="249" y="236" class="m g" text-anchor="middle">3일차</text>
+     <rect x="282" y="221" width="58" height="22" class="s-boxa"/><text x="311" y="236" class="m a" text-anchor="middle">4일차</text>
+     <rect x="344" y="221" width="58" height="22" class="s-box"/><text x="373" y="236" class="m" text-anchor="middle">5일차</text>
+     <text x="490" y="236" class="s">그 일차는 비운 채 넘어간다</text>
+     <line x1="0" y1="256" x2="640" y2="256" class="s-lnt"/>
+     <text x="0" y="276" class="m">state = 1543</text>
+     <g transform="translate(96,264)">
+      <rect x="0" width="14" height="16" class="s-boxa"/><rect x="16" width="14" height="16" class="s-boxa"/><rect x="32" width="14" height="16" class="s-boxa"/><rect x="48" width="14" height="16" class="s-box"/><rect x="64" width="14" height="16" class="s-box"/><rect x="80" width="14" height="16" class="s-box"/><rect x="96" width="14" height="16" class="s-box"/><rect x="112" width="14" height="16" class="s-box"/><rect x="128" width="14" height="16" class="s-box"/><rect x="144" width="14" height="16" class="s-boxa"/><rect x="160" width="14" height="16" class="s-boxa"/><rect x="176" width="14" height="16" class="s-box"/><rect x="192" width="14" height="16" class="s-box"/>
+      <text x="214" y="12" class="xs">… 64일</text>
+     </g>
+     <text x="390" y="276" class="s">유저 출석 상태를 BIGINT 1행의 비트로 저장 (1·2·3·10·11일차)</text>
+    </svg>
+    <figcaption><b>FIG 05</b>출석판마다 달랐던 두 규칙을 플래그로 분리했다. 붉은 칸은 4일째 접속한 날 받는 보상 일차.</figcaption>
+   </figure>
+   <table class="ledger">
+    <colgroup><col style="width:25mm"><col style="width:44mm"><col style="width:44mm"><col></colgroup>
+    <thead><tr><th>판단</th><th>버린 안</th><th>고른 안</th><th>이유 · 감수한 것</th></tr></thead>
+    <tr><td class="q">요청 범위</td>
+     <td class="no"><b>요청받은 두 출석판만 구현</b>빠르지만 다음 출석판에서 같은 수정이 반복된다.</td>
+     <td class="yes"><b>범용 출석판 시스템</b>새 출석판은 플래그 조합의 데이터로 정의.</td>
+     <td class="why">같은 요청이 다시 올 때 코드를 고치지 않게 하는 쪽을 택했습니다.<br><i>감수: 조건 테이블과 상태 관리 로직의 복잡도</i></td></tr>
+    <tr><td class="q">유저 출석 상태</td>
+     <td class="no"><b>출석할 때마다 레코드 INSERT</b>읽기 쉽지만 레코드 수와 조회·INSERT 부담이 커진다.</td>
+     <td class="yes"><b>BIGINT 비트 플래그 1행</b>단일 행 조회·갱신으로 끝난다.</td>
+     <td class="why">저장 공간과 조회 성능을 얻었습니다. 비트 값을 풀어 보여 주는 조회용 프로시저를 함께 제공했습니다.<br><i>감수: 최대 64일, 낮은 가독성</i></td></tr>
+   </table>
+  </div>
+ </div>
+ <div class="ft"></div>
+</section>
+
+<!-- ============ 07 CASE 06 ============ -->
+<section class="page">
+ <div class="hd"><span><b>민경운</b> 게임 서버 포트폴리오</span><span>CASE 06 · 건즈 글로벌 · DK온라인 · 킹스레이드 · C++ 라이브러리 / 결제 연동</span></div>
+ <div class="case">
+  <div class="side">
+   <div class="num">06</div>
+   <div class="title">결제 구조가 다른 세 게임에<br>붙인 후원 라이브러리</div>
+   <div class="lead">
+    <p>쓰던 외부 인플루언서 SDK가 사라지면서 회사가 크리에이터 후원 플랫폼을 직접 만들었습니다. 유저가 후원 코드를 등록하면 이후 결제 금액의 일부가 크리에이터 포인트로 쌓입니다.</p>
+    <p>게임 서버와 플랫폼 웹 API를 잇는 C++ 라이브러리(DLL)를 만들어 세 게임에 붙였습니다. 세 게임은 결제 구조가 모두 달랐습니다.</p>
+   </div>
+   <div class="note">킹스레이드(Node.js)는 C++ 애드온 대신 다시 구현했습니다. 네이티브 빌드와 배포 환경 의존을 피하려고, 건즈의 결과 코드와 예외 처리 규칙을 테스트로 먼저 고정한 뒤 동작만 같게 맞췄습니다.</div>
+   <div class="res"><div class="big">DLL <em>1</em>개</div><div class="d">curl · jsoncpp · fmt를 정적으로 묶어 파일 하나만 전달.<br>결제 기능 유무는 생성 시 설정으로 결정</div></div>
+   <dl class="meta"><dt>연도</dt><dd>2026.06 ~ 12</dd><dt>기술</dt><dd>C++ DLL · libcurl · vcpkg/CMake · MSSQL · Node.js</dd><dt>역할</dt><dd>라이브러리 설계·구현, 세 게임 서버 연동</dd></dl>
+  </div>
+  <div class="main">
+   <figure>
+    <svg viewBox="0 0 640 272">
+     <rect x="0" y="0" width="204" height="70" class="s-box"/><text x="10" y="18" class="b">건즈 글로벌</text><text x="194" y="18" class="xs" text-anchor="end">C++ · Steam 결제</text>
+     <text x="10" y="38" class="s">결제 시점에 후원 정보를 보낼 수 없어</text><text x="10" y="54" class="s">서버가 결제·환불 이력을 주기적으로 전송</text>
+     <rect x="218" y="0" width="204" height="70" class="s-box"/><text x="228" y="18" class="b">DK온라인</text><text x="412" y="18" class="xs" text-anchor="end">C++ · 국내 빌링사</text>
+     <text x="228" y="38" class="s">결제 요청에 후원 크리에이터</text><text x="228" y="54" class="s">정보를 함께 싣는다</text>
+     <rect x="436" y="0" width="204" height="70" class="s-boxg"/><text x="446" y="18" class="b">킹스레이드</text><text x="630" y="18" class="xs" text-anchor="end">Node.js</text>
+     <text x="446" y="38" class="s">Node.js로 다시 구현</text><text x="446" y="54" class="s">동작은 건즈와 같게 (테스트로 고정)</text>
+     <line x1="102" y1="70" x2="102" y2="92" class="s-ln" marker-end="url(#ah)"/>
+     <line x1="320" y1="70" x2="320" y2="92" class="s-ln" marker-end="url(#ah)"/>
+     <rect x="0" y="96" width="250" height="176" class="s-boxp"/>
+     <text x="12" y="114" class="lane">v0.0.1 — 상속</text>
+     <rect x="64" y="124" width="130" height="28" class="s-box"/><text x="129" y="142" class="m" text-anchor="middle">IClient</text>
+     <line x1="129" y1="170" x2="129" y2="154" class="s-ln" marker-end="url(#ah)"/>
+     <rect x="64" y="172" width="130" height="28" class="s-box"/><text x="129" y="190" class="m" text-anchor="middle">CClient · 건즈</text>
+     <line x1="129" y1="218" x2="129" y2="202" class="s-ln" marker-end="url(#ah)"/>
+     <rect x="64" y="220" width="130" height="28" class="s-box"/><text x="129" y="238" class="m" text-anchor="middle">CKRClient · DK</text>
+     <text x="12" y="264" class="xs a">결제사가 다른 게임마다 클래스가 늘어난다</text>
+     <line x1="256" y1="184" x2="284" y2="184" class="s-ln" marker-end="url(#ah)"/>
+     <rect x="290" y="96" width="350" height="176" class="s-box" style="stroke-width:1.5"/>
+     <text x="302" y="114" class="lane" style="fill:#C8431F">v1.0.0 — 조합</text>
+     <rect x="306" y="124" width="318" height="78" fill="none" stroke="#1B1B1A" stroke-width=".7"/>
+     <text x="316" y="140" class="m">CClient</text><text x="614" y="140" class="xs" text-anchor="end">외부 인터페이스는 유지</text>
+     <rect x="316" y="148" width="142" height="46" class="s-box"/><text x="326" y="166" class="b">후원 API</text><text x="326" y="182" class="xs">등록 · 해제 · 조회, 항상 생성</text>
+     <rect x="470" y="148" width="144" height="46" class="s-boxa"/><text x="480" y="166" class="b a">결제 API</text><text x="480" y="182" class="xs">빌링 설정이 있을 때만 생성</text>
+     <rect x="306" y="214" width="318" height="40" class="s-boxf"/><text x="316" y="231" class="b" style="fill:#FAF8F3">HTTP 클라이언트</text><text x="316" y="246" class="xs" style="fill:#CFC9BD">GET · POST · PATCH, 연결 3초 / 전체 5초, 단계별 오류 지점 번호</text>
+    </svg>
+    <figcaption><b>FIG 06</b>라이브 중인 건즈 코드를 건드리지 않으려 고른 상속이 기능이 늘며 한계를 보여, 내부를 조합 구조로 다시 설계했다. (클래스 이름은 일반화)</figcaption>
+   </figure>
+   <table class="ledger">
+    <colgroup><col style="width:25mm"><col style="width:46mm"><col style="width:44mm"><col></colgroup>
+    <thead><tr><th>판단</th><th>버린 안</th><th>고른 안</th><th>이유 · 감수한 것</th></tr></thead>
+    <tr><td class="q">상속 구조 유지</td>
+     <td class="no"><b>v0.0.1 상속 유지</b>두 게임에서 동작하지만 '서비스 국가'가 클래스 계층이 됐고, 결제 없는 클래스에도 결제 함수가 있다.</td>
+     <td class="yes"><b>HTTP 계층 분리 + 결제는 선택 부품</b></td>
+     <td class="why">이 아쉬움을 제가 먼저 제기해 재설계했고, 이후 다른 프로젝트에 라이브러리를 고치지 않고 전달할 수 있게 됐습니다.<br><i>감수: 공개 헤더 변경, 두 게임 사용 측 수정</i></td></tr>
+    <tr><td class="q">DK 후원 성공<br>응답 시점</td>
+     <td class="no"><b>웹 API 성공 즉시 응답</b>DB 저장이 실패하면 재접속 시 후원이 사라진다.</td>
+     <td class="yes"><b>DB 저장 성공 후 응답과 메모리 반영</b></td>
+     <td class="why">클라, 서버 메모리, DB가 항상 같은 상태여야 한다고 봤습니다.<br><i>감수: DB 왕복만큼 응답 지연</i></td></tr>
+    <tr><td class="q">DK 후원 거래 키</td>
+     <td class="no"><b>여러 값을 이어 MD5 해시</b>해시는 유일성을 보장하지 않고, 디버깅 때 원래 값을 알 수 없다.</td>
+     <td class="yes"><b>유저 · 콘텐츠 · 시각 · 원자적 순번 원문 조합</b>50자 제한 안, DLL 안에서 생성.</td>
+     <td class="why">빌링 서버는 한 대이고 멀티스레드라 원자적 정수로 같은 초 안의 중복을 막았습니다.</td></tr>
+   </table>
+  </div>
+ </div>
+ <div class="ft"></div>
+</section>
+
+<!-- ============ 08 CASE 07 ============ -->
+<section class="page">
+ <div class="hd"><span><b>민경운</b> 게임 서버 포트폴리오</span><span>CASE 07 · 스키드러쉬 · 레거시 빌드 / 보안 설계</span></div>
+ <div class="case">
+  <div class="side">
+   <div class="num">07</div>
+   <div class="title">VS2003 서버에<br>결제 키 암호화 이식</div>
+   <div class="lead">
+    <p>결제 API 서명 키가 소스와 git 히스토리에 하드코딩돼 있었습니다. 감사로 실제 쓰는 키를 골라 설정 파일로 옮겨 라이브에 반영했고, 회사 방침에 맞춰 DB에 암호화해 저장하도록 다시 옮겼습니다.</p>
+    <p>사내 복호화 코드는 OpenSSL 1.1.1이 필요했지만, 서버는 VS2003(C++03)이라 링크 단계에서 런타임 함수 6개가 없어 실패했습니다.</p>
+   </div>
+   <table class="mini">
+    <tr><td style="width:30mm"><b>유출된 곳</b></td><td><b>결과</b></td></tr>
+    <tr><td>DB · 저장소 · 설정 중 한 곳</td><td>안전 (재료가 모자람)</td></tr>
+    <tr><td>DB + 서버 설정</td><td class="bad">노출 (공개키는 저장소에)</td></tr>
+    <tr><td>서버 머신 전체</td><td class="bad">노출 (어떤 방식도 못 막음)</td></tr>
+   </table>
+   <div class="res"><div class="big">재료 <em>3</em>곳 분산</div><div class="d">한 곳만 유출돼서는 키를 만들 수 없게 했다.<br>검증: 두 빌드 성공, 디버거로 원래 키와 일치, 실패 경로 3종</div></div>
+   <dl class="meta"><dt>연도</dt><dd>2026.11 ~ 12</dd><dt>기술</dt><dd>C++03 · VS2003 · OpenSSL · MSSQL</dd><dt>역할</dt><dd>감사, 범위·구조·실패 정책 결정, 검증, 배포</dd></dl>
+  </div>
+  <div class="main">
+   <figure>
+    <svg viewBox="0 0 640 232">
+     <text x="0" y="9" class="lane">서버 시작 — 평문은 메모리에만</text>
+     <rect x="0" y="18" width="114" height="54" class="s-box"/><text x="10" y="36" class="b">DB</text><text x="10" y="52" class="s">Base64 암호문</text><text x="10" y="65" class="xs">결제 설정 JSON 1행</text>
+     <line x1="114" y1="45" x2="128" y2="45" class="s-ln" marker-end="url(#ah)"/>
+     <rect x="130" y="18" width="114" height="54" class="s-box"/><text x="140" y="36" class="b">RSA 해제</text><text x="140" y="52" class="s">공개키</text><text x="140" y="65" class="xs">저장소에 커밋</text>
+     <line x1="244" y1="45" x2="258" y2="45" class="s-ln" marker-end="url(#ah)"/>
+     <rect x="260" y="18" width="114" height="54" class="s-boxa"/><text x="270" y="36" class="b a">AES-128-CBC</text><text x="270" y="52" class="s">키 · IV</text><text x="270" y="65" class="xs">서버 설정 파일</text>
+     <line x1="374" y1="45" x2="388" y2="45" class="s-ln" marker-end="url(#ah)"/>
+     <rect x="390" y="18" width="114" height="54" class="s-boxa"/><text x="400" y="36" class="b a">글자 섞기 해제</text><text x="400" y="52" class="s">Seed</text><text x="400" y="65" class="xs">서버 설정 파일</text>
+     <line x1="504" y1="45" x2="518" y2="45" class="s-ln" marker-end="url(#ah)"/>
+     <rect x="520" y="18" width="120" height="54" class="s-boxf"/><text x="530" y="36" class="b" style="fill:#FAF8F3">결제 키</text><text x="530" y="52" class="s" style="fill:#CFC9BD">메모리에만 보관</text><text x="530" y="65" class="xs" style="fill:#CFC9BD">로그엔 길이만</text>
+     <text x="0" y="92" class="s">RSA 겹은 공개키로 푸는 구조라 비밀을 지켜 주지 못한다. 실제 비밀은 AES 키 · IV와 Seed다.</text>
+     <text x="0" y="122" class="lane">빌드 — VS2003 EXE 안의 결제 모듈 (static lib)</text>
+     <rect x="0" y="130" width="640" height="102" class="s-box" style="stroke-width:1.3"/>
+     <rect x="12" y="142" width="198" height="44" class="s-box"/><text x="22" y="160" class="b">결제 키 로더 (신규)</text><text x="22" y="176" class="xs">libcrypto pragma는 실제 링크되는 obj에</text>
+     <rect x="221" y="142" width="198" height="44" class="s-box"/><text x="231" y="160" class="b">복호화 코드 (원본 그대로)</text><text x="231" y="176" class="xs">알고리즘 무수정, rand 자체 구현</text>
+     <rect x="430" y="142" width="198" height="44" class="s-boxa"/><text x="440" y="160" class="b a">VS2003 호환 shim</text><text x="440" y="176" class="m" style="font-size:8.6px">#if _MSC_VER &lt; 1400 · CRT 6개</text>
+     <rect x="12" y="194" width="304" height="30" class="s-boxp"/><text x="22" y="213" class="s" style="fill:#1B1B1A">OpenSSL 1.1.1 libcrypto (static) · 새 DLL 의존은 CRYPT32.dll 하나</text>
+     <rect x="324" y="194" width="304" height="30" class="s-boxg"/><text x="334" y="213" class="s">OpenSSL 0.9.8k 링크 4줄 — dumpbin으로 미사용 증명 후</text><text x="618" y="213" class="b a" text-anchor="end">삭제</text>
+    </svg>
+    <figcaption><b>FIG 07</b>복호화 순서와 빌드 구성. 서버 exe 프로젝트 파일은 고치지 않았다.</figcaption>
+   </figure>
+   <table class="ledger">
+    <colgroup><col style="width:25mm"><col style="width:46mm"><col style="width:44mm"><col></colgroup>
+    <thead><tr><th>판단</th><th>버린 안</th><th>고른 안</th><th>이유 · 감수한 것</th></tr></thead>
+    <tr><td class="q">복호화 구현</td>
+     <td class="no"><b>받은 사전 빌드 lib (처음 제 제안)</b>VS2003에 링크할 수 없고(LTCG, /MD), 내부 srand가 서버 랜덤 시드를 덮어쓴다.</td>
+     <td class="yes"><b>원본 소스를 그대로 복사 + 연결 코드와 shim</b>실패 이유를 문자열로 받는다.</td>
+     <td class="why">알고리즘을 다시 쓰면 복호화가 깨질 위험이 있어 원본을 그대로 두었습니다.<br><i>감수: 저수준 shim 유지 비용</i></td></tr>
+    <tr><td class="q">링크 충돌</td>
+     <td class="no"><b>exe 3개의 링커 설정에 새 lib 추가</b>프로젝트 파일을 더 고치고 옛 링크가 남는다.</td>
+     <td class="yes"><b>안 쓰는 옛 OpenSSL 링크 삭제</b>새 lib는 소스 pragma로.</td>
+     <td class="why">'정말 안 쓰는가'를 기존 exe 의존성 확인과 링크를 빼고 빌드하는 실험으로 먼저 증명했습니다.</td></tr>
+    <tr><td class="q">재료 보관 위치</td>
+     <td class="no"><b>소스 하드코딩 (처음 제 생각)</b>소스와 DB만 있으면 키가 드러나, 없애려던 '소스의 비밀값'이 다시 생긴다.</td>
+     <td class="yes"><b>서버 실행 폴더의 설정 파일</b>설정이 없거나 깨지면 이유를 로그로 남기고 시작 중단.</td>
+     <td class="why">유출 시나리오별로 따져 보고 첫 생각을 바꿨습니다.<br><i>감수: 서버마다 값 3개를 정확히 넣는 운영 부담</i></td></tr>
+   </table>
+  </div>
+ </div>
+ <div class="ft"></div>
+</section>
+
+<!-- ============ 09 SHORT + HOW I WORK ============ -->
+<section class="page">
+ <div class="hd"><span><b>민경운</b> 게임 서버 포트폴리오</span><span>짧은 사례 · 일하는 방식</span></div>
+ <div class="lab">SHORT CASES</div>
+ <div class="shorts">
+  <div class="card">
+   <div class="cn"><span><b>A</b> 동시성</span><span>건즈 글로벌</span></div>
+   <h4>9줄로 고친<br>결제 직렬화 버그</h4>
+   <div class="fig"><svg viewBox="0 0 260 64" style="width:100%">
+     <rect x="0" y="0" width="58" height="24" class="s-boxf"/><text x="29" y="16" class="xs" text-anchor="middle" style="fill:#FAF8F3">결제 1 실행</text>
+     <rect x="64" y="0" width="58" height="24" class="s-box"/><text x="93" y="16" class="xs" text-anchor="middle" style="fill:#1B1B1A">결제 2 대기</text>
+     <rect x="0" y="34" width="58" height="24" class="s-boxg"/><text x="29" y="50" class="xs" text-anchor="middle">쿠폰 완료</text>
+     <text x="66" y="44" class="xs a">큐 밖 작업이 '실행 중' 표시를 풀어</text><text x="66" y="57" class="xs a">결제 2가 동시에 시작</text>
+   </svg></div>
+   <p>플레이어별 웹 작업 큐 밖의 작업(로그인, 쿠폰)이 끝나도 '실행 중' 표시가 풀려, 결제 도중 다음 결제가 시작될 수 있었습니다.</p>
+   <p>DB 작업 큐가 이미 쓰던 '큐에서 나온 작업인지' 표시 패턴을 웹 큐에 그대로 가져왔습니다.</p>
+   <div class="out"><b>3파일 9줄</b>검증된 패턴 재사용</div>
+  </div>
+  <div class="card">
+   <div class="cn"><span><b>B</b> 시간 경계</span><span>킹스레이드</span></div>
+   <h4>한 요청 안에서<br>기준 시각은 하나</h4>
+   <div class="fig"><svg viewBox="0 0 260 64" style="width:100%">
+     <line x1="0" y1="30" x2="260" y2="30" class="s-ln"/>
+     <line x1="140" y1="6" x2="140" y2="46" class="s-lna"/><text x="146" y="12" class="xs a" style="font-weight:700">05:00 초기화</text>
+     <rect x="30" y="22" width="64" height="16" class="s-box"/><text x="62" y="34" class="xs" text-anchor="middle" style="fill:#1B1B1A">검증</text>
+     <rect x="160" y="22" width="76" height="16" class="s-boxa"/><text x="198" y="34" class="xs a" text-anchor="middle">차감</text>
+     <text x="0" y="60" class="xs">각자 '현재 시각'을 읽으면 서로 다른 날로 판단</text>
+   </svg></div>
+   <p>소탕 한 요청 도중 일일 초기화 시각을 넘기면 검증과 차감이 다른 날짜로 판단될 수 있었습니다.</p>
+   <p>공용 함수(호출부 40곳 이상)를 건드리지 않는 안에도 1ms 미만의 빈틈이 남고, 그 빈틈이 유저에게 무료 횟수를 더 주는 방향임을 확인해 선택 인자 안으로 바꿨습니다.</p>
+   <div class="out"><b>기존 호출부 영향 0</b>인자 생략 시 동작 동일</div>
+  </div>
+  <div class="card">
+   <div class="cn"><span><b>C</b> DB 성능</span><span>마이크로볼츠</span></div>
+   <h4>동기 DB 구조의<br>라이브 지연 다루기</h4>
+   <div class="fig"><svg viewBox="0 0 260 64" style="width:100%">
+     <rect x="0" y="4" width="76" height="40" class="s-box"/><text x="8" y="20" class="b" style="font-size:9.5px">계측</text><text x="8" y="35" class="xs">10초 넘는 패킷</text>
+     <line x1="76" y1="24" x2="90" y2="24" class="s-ln" marker-end="url(#ah)"/>
+     <rect x="92" y="4" width="76" height="40" class="s-box"/><text x="100" y="20" class="b" style="font-size:9.5px">분석</text><text x="100" y="35" class="xs">실행 계획</text>
+     <line x1="168" y1="24" x2="182" y2="24" class="s-ln" marker-end="url(#ah)"/>
+     <rect x="184" y="4" width="76" height="40" class="s-boxf"/><text x="192" y="20" class="b" style="font-size:9.5px;fill:#FAF8F3">반영</text><text x="192" y="35" class="xs" style="fill:#CFC9BD">인덱스 3 · PK 1</text>
+     <text x="0" y="60" class="xs">확정 못 한 건은 근거를 정리해 DBA에 이관</text>
+   </svg></div>
+   <p>메인 스레드가 DB를 동기로 호출하는 구조에서 수 초~30초 쿼리 지연 경고가 나와, 구조를 바꾸기 전에 계측부터 했습니다.</p>
+   <p>PK가 없던 테이블은 약 11만 행의 유일성을 쿼리로 먼저 확인하고 PK를 걸었고, 온라인 DDL 옵션은 DBA 리뷰를 받아 다시 넣었습니다.</p>
+   <div class="out"><b>라이브 반영</b>인덱스 3건 · PK 1건</div>
+  </div>
+  <div class="card">
+   <div class="cn"><span><b>D</b> 메모리</span><span>마이크로볼츠</span></div>
+   <h4>ASan이 찾은<br>리플레이 파일 미초기화</h4>
+   <div class="fig"><svg viewBox="0 0 260 64" style="width:100%">
+     <rect x="0" y="4" width="112" height="34" class="s-box"/><text x="8" y="18" class="b" style="font-size:9.5px">판 종료 레코드</text><text x="8" y="32" class="m" style="font-size:8.6px;fill:#C8431F">size = 0xbebebebe</text>
+     <line x1="112" y1="21" x2="126" y2="21" class="s-lna" marker-end="url(#aha)"/>
+     <rect x="128" y="4" width="132" height="34" class="s-boxa"/><text x="136" y="18" class="b a" style="font-size:9.5px">약 3.2GB 쓰기 시도</text><text x="136" y="32" class="xs">ASan 빌드에서 크래시</text>
+     <text x="0" y="58" class="xs a">일반 빌드: 서버 힙이 공개 업로드 파일에 섞일 수 있음</text>
+   </svg></div>
+   <p>리플레이 객체 생성자가 '판 종료' 레코드를 초기화하지 않아, 판이 비정상 종료되면 쓰레기값 크기만큼 메모리를 파일에 쓰려 했습니다.</p>
+   <p>ASan 빌드만의 문제로 넘기지 않고 일반 빌드 영향을 분석해, 크래시보다 정보 유출이 더 큰 위험임을 실제 파일 비교로 보였습니다.</p>
+   <div class="out"><b>수정 3건</b>초기화 · 쓰기 상한 · 복사 제한</div>
+  </div>
+ </div>
+ <div class="lab" style="margin-top:11mm">HOW I WORK</div>
+ <div class="pr">
+  <div><div class="pn">1</div><h4>되돌릴 수 없는 손실을 먼저 막는다</h4><p>성능과 재시도는 나중에 다룰 수 있지만 유실된 로그와 보상, 어긋난 결제 상태는 되돌리기 어렵습니다.</p><div class="ev">사례 01 · 03 · 04 · 06</div></div>
+  <div><div class="pn">2</div><h4>바꾸는 범위는 원인만큼</h4><p>원인이 확정되면 그만큼만 고치고, 함께 찾은 기존 결함은 범위를 나눠 따로 보고합니다.</p><div class="ev">사례 02 · 03 · A</div></div>
+  <div><div class="pn">3</div><h4>가설은 실험으로 확인한다</h4><p>그럴듯한 설명보다 재현 조건, 빌드 결과, 실제 데이터를 근거로 삼고, 결정 전에 먼저 증명합니다.</p><div class="ev">사례 02 · 07 · D</div></div>
+  <div><div class="pn">4</div><h4>AI로 속도를, 판단과 검증은 직접</h4><p>Claude Code를 역할별 서브 에이전트로 나눠 분석과 구현 속도를 높이고, 선택지 결정과 빌드·QA·라이브 확인은 직접 합니다.</p><div class="ev">사례 04 정가 대신 실결제액 · 06 MD5 대신 원문 키</div></div>
+ </div>
+ <div class="ft"></div>
+</section>
+
+<!-- ============ 10 TUXBASE ============ -->
+<section class="page">
+ <div class="hd"><span><b>민경운</b> 게임 서버 포트폴리오</span><span>개인 프로젝트 · 네트워크 I/O / 수신 버퍼</span></div>
+ <div class="case">
+  <div class="side">
+   <div class="num">08</div>
+   <div class="title">TuxBase-MMO<br><span style="font-weight:500;font-size:12pt">Boost.Asio 기반 MMO 서버 엔진</span></div>
+   <div class="lead">
+    <p>업무는 주로 DB와 콘텐츠 계층이었기 때문에, 네트워크와 스레드 계층도 같은 깊이로 이해하려고 서버 엔진을 직접 만들고 있습니다.</p>
+    <p>콘텐츠는 다음 단계로 미루고 네트워크 I/O, 수신 버퍼, 패킷 프로토콜 같은 인프라 계층에 집중했습니다. 꼬이기 쉬운 버퍼 커서 계산은 GTest 시나리오로 검증했습니다.</p>
+   </div>
+   <div class="note">복사를 없애려고 RingBuffer 내부 메모리에 직접 접근하는 RAII 핸들(<code>RingBufferWriter</code> / <code>Reader</code>)을 두었고, 핸들이 스코프를 벗어나면 commit됩니다. 버퍼는 <code>std::array</code>로 세션 객체에 포함해 힙 할당을 없앴습니다.</div>
+   <div class="res"><div class="big"><em>2</em>개 스레드로 분리</div><div class="d">네트워크 I/O와 콘텐츠 처리의 책임을 나눴다</div></div>
+   <dl class="meta"><dt>기간</dt><dd>2026.03 ~ 05 (재개 예정)</dd><dt>기술</dt><dd>C++ · Boost.Asio · GTest · vcpkg · CMake · Docker(Fedora)</dd><dt>링크</dt><dd style="font-family:var(--code);font-size:7.4pt">github.com/KyungUnMin/TuxBase-MMO</dd></dl>
+  </div>
+  <div class="main">
+   <figure>
+    <svg viewBox="0 0 640 214">
+     <text x="0" y="9" class="lane">TCP는 스트림 — 수신 경계와 패킷 경계가 다르다</text>
+     <rect x="0" y="16" width="150" height="20" class="s-box"/><text x="75" y="30" class="m" text-anchor="middle">Packet 1</text>
+     <rect x="150" y="16" width="110" height="20" class="s-box"/><text x="205" y="30" class="m" text-anchor="middle">Packet 2</text>
+     <rect x="260" y="16" width="190" height="20" class="s-box"/><text x="355" y="30" class="m" text-anchor="middle">Packet 3</text>
+     <rect x="0" y="40" width="96" height="14" class="s-boxa"/><text x="48" y="51" class="xs a" text-anchor="middle">recv 1</text>
+     <rect x="98" y="40" width="196" height="14" class="s-boxa"/><text x="196" y="51" class="xs a" text-anchor="middle">recv 2</text>
+     <rect x="296" y="40" width="154" height="14" class="s-boxa"/><text x="373" y="51" class="xs a" text-anchor="middle">recv 3</text>
+     <text x="466" y="30" class="s">세션마다 누적 버퍼가 필요하다</text>
+     <rect x="0" y="82" width="58" height="44" class="s-box"/><text x="29" y="100" class="b" text-anchor="middle">Client</text><text x="29" y="115" class="xs" text-anchor="middle">TCP</text>
+     <line x1="58" y1="104" x2="74" y2="104" class="s-ln" marker-end="url(#ah)"/>
+     <rect x="76" y="72" width="340" height="140" class="s-box" style="stroke-width:1.4"/>
+     <rect x="76" y="72" width="340" height="22" class="s-boxf"/><text x="86" y="87" class="b" style="fill:#FAF8F3">네트워크 I/O 스레드</text><text x="406" y="87" class="xs" text-anchor="end" style="fill:#CFC9BD">Boost.Asio</text>
+     <rect x="88" y="104" width="148" height="32" class="s-box"/><text x="98" y="124" class="b" style="font-size:9.6px">소켓 비동기 수신</text>
+     <line x1="236" y1="120" x2="252" y2="120" class="s-ln" marker-end="url(#ah)"/>
+     <rect x="254" y="104" width="150" height="32" class="s-boxa"/><text x="264" y="124" class="b a" style="font-size:9.6px">세션 RingBuffer 적재</text>
+     <line x1="329" y1="136" x2="329" y2="150" class="s-ln" marker-end="url(#ah)"/>
+     <rect x="254" y="152" width="150" height="32" class="s-box"/><text x="264" y="172" class="b" style="font-size:9.6px">헤더 · 길이로 경계 판단</text>
+     <line x1="254" y1="168" x2="238" y2="168" class="s-ln" marker-end="url(#ah)"/>
+     <rect x="88" y="152" width="148" height="32" class="s-box"/><text x="98" y="172" class="b" style="font-size:9.6px">완전한 패킷만 파싱</text>
+     <text x="88" y="203" class="xs">소켓과 버퍼는 이 스레드만 만진다. 미완성 데이터는 버퍼에 남긴다.</text>
+     <line x1="416" y1="168" x2="440" y2="168" class="s-ln" marker-end="url(#ah)"/>
+     <rect x="442" y="156" width="18" height="26" class="s-boxf"/><rect x="462" y="156" width="18" height="26" class="s-boxf"/><rect x="482" y="156" width="18" height="26" class="s-boxg"/>
+     <text x="442" y="198" class="m" style="font-size:8.6px">LockQueue</text>
+     <line x1="491" y1="156" x2="491" y2="140" class="s-ln" marker-end="url(#ah)"/>
+     <rect x="442" y="72" width="198" height="66" class="s-box" style="stroke-width:1.4"/>
+     <rect x="442" y="72" width="198" height="22" class="s-boxf"/><text x="452" y="87" class="b" style="fill:#FAF8F3">콘텐츠 처리 스레드</text>
+     <text x="452" y="110" class="s">완성된 Packet만 받아 게임 로직 처리</text>
+     <text x="452" y="126" class="xs">소켓과 RingBuffer에 접근하지 않음</text>
+    </svg>
+    <figcaption><b>FIG 08</b>수신부터 콘텐츠 처리까지의 데이터 흐름.</figcaption>
+   </figure>
+   <div class="lab" style="margin-top:9mm;margin-bottom:0">RINGBUFFER — 버퍼 끝을 넘는 쓰기(wrap-around) 처리를 세 번 바꾼 이유</div>
+   <div class="rb">
+    <div><div class="t">V1 · 힙 임시 버퍼</div>
+     <svg viewBox="0 0 240 30" style="width:100%;display:block;margin-top:2.5mm"><rect x="0" y="4" width="240" height="22" class="s-box"/><rect x="60" y="4" width="140" height="22" class="s-boxp"/><rect x="200" y="4" width="40" height="22" class="s-boxa"/><text x="130" y="19" class="xs" text-anchor="middle">사용 중</text></svg>
+     <p>끝을 넘는 쓰기는 힙에 임시 버퍼를 잡고 commit 때 링으로 복사했습니다.</p>
+     <div class="o"><b>문제</b> wrap마다 할당·해제와 복사</div></div>
+    <div><div class="t">V2 · scatter-gather</div>
+     <svg viewBox="0 0 240 30" style="width:100%;display:block;margin-top:2.5mm"><rect x="0" y="4" width="240" height="22" class="s-box"/><rect x="0" y="4" width="50" height="22" class="s-boxa"/><rect x="60" y="4" width="140" height="22" class="s-boxp"/><rect x="200" y="4" width="40" height="22" class="s-boxa"/><text x="25" y="19" class="xs a" text-anchor="middle">조각 2</text><text x="220" y="19" class="xs a" text-anchor="middle">조각 1</text><text x="130" y="19" class="xs" text-anchor="middle">사용 중</text></svg>
+     <p>뒤쪽과 앞쪽 두 영역의 포인터를 그대로 넘겨 할당과 복사를 없앴습니다.</p>
+     <div class="o"><b>문제</b> 모든 호출부가 두 조각을 확인하고 처리</div></div>
+    <div><div class="t">V3 · tail-skip (현재)</div>
+     <svg viewBox="0 0 240 30" style="width:100%;display:block;margin-top:2.5mm"><rect x="0" y="4" width="240" height="22" class="s-box"/><rect x="0" y="4" width="56" height="22" class="s-boxf"/><rect x="60" y="4" width="140" height="22" class="s-boxp"/><rect x="200" y="4" width="40" height="22" fill="url(#hatch)" stroke="#ABA69C"/><text x="28" y="19" class="xs" text-anchor="middle" style="fill:#FAF8F3">연속 쓰기</text><text x="130" y="19" class="xs" text-anchor="middle">사용 중</text></svg>
+     <p>남은 꼬리를 건너뛰고 처음부터 연속으로 씁니다. 읽기는 연속된 만큼만 반환합니다.</p>
+     <div class="o"><b>선택</b> 꼬리 일부를 버리는 대신 항상 연속 메모리 하나</div></div>
+   </div>
+  </div>
+ </div>
+ <div class="ft"></div>
+</section>
+
+</body>
+</html>
