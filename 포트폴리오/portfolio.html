@@ -19,7 +19,7 @@ p{margin:0}
   break-after:page;page-break-after:always;counter-increment:pg}
 .page:last-child{break-after:auto}
 .ft{position:absolute;left:17mm;right:17mm;bottom:7.5mm;display:flex;justify-content:space-between;font-size:7.5pt;color:var(--faint)}
-.ft::after{content:counter(pg,decimal-leading-zero) " / 09"}
+.ft::after{content:counter(pg,decimal-leading-zero) " / 10"}
 
 .top{display:flex;align-items:center;gap:1.8mm;font-size:8pt}
 .top .no{font-weight:800;font-size:10pt;color:var(--acc);margin-right:2mm}
@@ -155,6 +155,26 @@ svg .mono{font-family:Consolas,"Pretendard",monospace;font-size:11.5px}
 .rb .o{font-size:8.8pt;color:var(--sub);margin-top:1mm}
 .rb .o b{color:var(--ink);font-weight:700}
 .rbl{margin-top:10mm;font-size:8.5pt;font-weight:700;color:var(--sub)}
+
+/* gallery */
+.gl{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;margin-top:7mm}
+.gl>div{background:var(--card);border-radius:3.5mm;padding:4mm 4.6mm 4mm}
+.gl .tg{font-size:8.3pt;font-weight:600;color:var(--sub)}
+.gl .tg b{color:var(--acc);margin-right:1.5mm}
+.gl h3{font-size:12pt;font-weight:800;letter-spacing:-.03em;margin:.8mm 0 2.6mm}
+.gl .im{display:grid;gap:1.6mm;height:72mm}
+.gl .im img{width:100%;height:100%;object-fit:cover;display:block;border-radius:1.6mm;min-height:0}
+.gl .c2{grid-template-columns:1fr 1fr}
+.gl .r2{grid-template-rows:1fr 1fr}
+.gl .b3{grid-template-columns:1fr 1fr;grid-template-rows:1.25fr 1fr}
+.gl .b3 img:first-child{grid-column:1/3}
+.gl .cp{font-size:8.8pt;color:var(--ink2);margin-top:2.4mm;line-height:1.45}
+.gl .mv>div{border:1.2px dashed #C3C8D0;background:#fff;border-radius:2.4mm;padding:3mm 4mm;height:27mm;display:flex;flex-direction:column;justify-content:center}
+.gl .mv{display:block}
+.gl .mv>div+div{margin-top:1.6mm}
+.gl .mv b{font-size:9.4pt;color:var(--ink2)}
+.gl .mv span{font-size:8.2pt;color:var(--faint);margin-top:.6mm}
+.gl .mv>div{height:24mm}
 </style>
 </head>
 <body>
@@ -505,6 +525,41 @@ svg .mono{font-family:Consolas,"Pretendard",monospace;font-size:11.5px}
    <h3>새 출석판을<br>데이터 한 줄로</h3>
    <p>출석판 동작을 플래그 조합으로 정의해, 코드 수정 없이 추가하게 했습니다.</p>
    <div class="v">데이터 +1행</div>
+  </div>
+ </div>
+ <div class="ft"><span>민경운 · 게임 서버 포트폴리오</span></div>
+</section>
+
+<!-- ===== 08b GALLERY ===== -->
+<section class="page">
+ <div class="top"><span class="no">화면</span><span class="chip">라이브 화면</span></div>
+ <h1>사례 속 기능, 실제 게임 화면</h1>
+ <div class="sum">닉네임과 크리에이터 코드는 가렸습니다.</div>
+ <div class="gl">
+  <div>
+   <div class="tg"><b>03</b>건즈 글로벌</div>
+   <h3>방송 시청 보상이 우편으로 도착</h3>
+   <div class="im c2"><img src="img/use/gz_drops_twitch.png" style="object-position:right top"><img src="img/use/gz_drops_chzzk.png" style="object-position:right top"></div>
+   <div class="cp">트위치 · 치지직 두 플랫폼의 보상이 같은 흐름으로 지급됩니다.</div>
+  </div>
+  <div>
+   <div class="tg"><b>B</b>킹스레이드 · 건즈 · DK온라인</div>
+   <h3>세 게임의 크리에이터 후원 화면</h3>
+   <div class="im b3"><img src="img/use/creators_kr.png" style="object-position:center 45%"><img src="img/use/creators_gz.png" style="object-position:left center"><img src="img/use/creators_dk.png" style="object-position:center 30%"></div>
+   <div class="cp">화면은 게임마다 다르지만, 서버는 같은 라이브러리를 씁니다.</div>
+  </div>
+  <div>
+   <div class="tg"><b>D</b>킹스레이드</div>
+   <h3>소탕 요청과 결과</h3>
+   <div class="im r2"><img src="img/use/kr_sweep_1.png" style="object-position:center 0%"><img src="img/use/kr_sweep_2.png" style="object-position:center 45%"></div>
+   <div class="cp">한 요청 안에서는 시작 시각 하나로 날짜를 판단합니다.</div>
+  </div>
+ </div>
+ <div class="gl" style="margin-top:5mm">
+  <div class="mv" style="grid-column:1/4;display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;background:none;padding:0">
+   <div><b>마이크로볼츠 · 02 리스폰</b><span>화면 준비 중</span></div>
+   <div style="margin-top:0"><b>마이크로볼츠 · A 클랜</b><span>화면 준비 중</span></div>
+   <div style="margin-top:0"><b>마이크로볼츠 · F 출석판</b><span>화면 준비 중</span></div>
   </div>
  </div>
  <div class="ft"><span>민경운 · 게임 서버 포트폴리오</span></div>
