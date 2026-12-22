@@ -19,7 +19,7 @@ p{margin:0}
   break-after:page;page-break-after:always;counter-increment:pg}
 .page:last-child{break-after:auto}
 .ft{position:absolute;left:17mm;right:17mm;bottom:7.5mm;display:flex;justify-content:space-between;font-size:7.5pt;color:var(--faint)}
-.ft::after{content:counter(pg,decimal-leading-zero) " / 10"}
+.ft::after{content:counter(pg,decimal-leading-zero) " / 09"}
 
 .top{display:flex;align-items:center;gap:1.8mm;font-size:8pt}
 .top .no{font-weight:800;font-size:10pt;color:var(--acc);margin-right:2mm}
@@ -73,37 +73,44 @@ svg .mono{font-family:Consolas,"Pretendard",monospace;font-size:11.5px}
 
 /* cover */
 .cover{padding:16mm 17mm 14mm}
-.cv{display:grid;grid-template-columns:1fr 128mm;column-gap:12mm}
-.cv-top{font-size:8pt;font-weight:600;letter-spacing:.12em;color:var(--sub)}
-.cv-h{font-size:29pt;font-weight:800;line-height:1.28;letter-spacing:-.045em;margin-top:10mm}
+.cv-bar{display:flex;justify-content:space-between;font-size:8pt;font-weight:600;letter-spacing:.12em;color:var(--sub)}
+.cv-acc{width:14mm;height:1.6mm;background:var(--acc);border-radius:1mm;margin-top:30mm}
+.cv-h{font-size:40pt;font-weight:800;line-height:1.22;letter-spacing:-.05em;margin-top:8mm}
 .cv-h em{font-style:normal;color:var(--acc)}
-.cv-intro{font-size:11pt;color:var(--ink2);margin-top:6mm;line-height:1.65}
-.cv-me{display:flex;align-items:baseline;gap:5mm;margin-top:10mm}
-.cv-me .n{font-size:20pt;font-weight:800;letter-spacing:.02em}
-.cv-me .r{font-size:10pt;color:var(--sub)}
-.cv-ct{font-size:9pt;color:var(--ink2);margin-top:2mm}
-.cv-ct span{margin-right:6mm}
-.st{display:grid;grid-template-columns:1fr 1fr;gap:3.5mm;padding-top:7mm}
-.st>div{background:var(--card);border-radius:3.5mm;padding:4.6mm 5mm}
-.st .v{font-size:20pt;font-weight:800;letter-spacing:-.035em;line-height:1}
-.st .v em{font-style:normal;color:var(--acc)}
-.st .l{font-size:8.8pt;color:var(--ink2);margin-top:2.2mm;line-height:1.45}
-.sg{position:absolute;left:17mm;right:17mm;bottom:14mm}
-.sg .lb{font-size:8.5pt;font-weight:700;color:var(--sub);margin-bottom:2.5mm}
-.sg .row{display:grid;grid-template-columns:repeat(4,1fr);column-gap:5mm}
-.sg .row>div{border-top:2px solid var(--ink);padding-top:3mm}
-.sg .n{font-size:8pt;font-weight:700;color:var(--acc)}
-.sg h4{font-size:11.5pt;font-weight:800;margin:1mm 0 1.2mm;letter-spacing:-.02em;line-height:1.35}
-.sg p{font-size:9pt;color:var(--ink2);line-height:1.5}
+.cv-intro{font-size:12.5pt;color:var(--sub);margin-top:6mm;font-weight:500}
+.cv-foot{position:absolute;left:17mm;right:17mm;bottom:16mm;display:grid;grid-template-columns:1fr 150mm;column-gap:12mm;align-items:end;
+  border-top:1px solid var(--line);padding-top:8mm}
+.cv-me .n{font-size:24pt;font-weight:800;letter-spacing:.02em;line-height:1}
+.cv-me .r{font-size:10pt;color:var(--ink2);margin-top:3mm}
+.cv-me .c{font-size:9pt;color:var(--sub);margin-top:1.4mm}
+.cv-me .c span{margin-right:5mm}
+.sg{display:grid;grid-template-columns:1fr 1fr;column-gap:8mm;row-gap:4.5mm}
+.sg>div{display:grid;grid-template-columns:7mm 1fr;align-items:baseline}
+.sg .n{font-size:8.5pt;font-weight:700;color:var(--acc)}
+.sg h4{font-size:11pt;font-weight:800;margin:0;letter-spacing:-.02em}
+.sg p{grid-column:2;font-size:9pt;color:var(--sub);line-height:1.45;margin-top:.8mm}
 
+.hd1{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:5mm;border-bottom:2px solid var(--ink)}
+.hd1 .nm{font-size:28pt;font-weight:800;letter-spacing:.01em;line-height:1}
+.hd1 .nm span{font-size:12pt;font-weight:600;color:var(--acc);margin-left:4mm;letter-spacing:-.01em}
+.hd1 .co{font-size:10.5pt;color:var(--ink2);margin-top:4.5mm}
+.hd1 .co b{color:var(--ink);font-weight:700}
+.hd1 .ds{font-size:10.5pt;color:var(--sub);margin-top:1.2mm}
+.hd1 .ct{text-align:right;font-size:9.5pt;color:var(--ink2);line-height:1.7}
 /* career cards */
-.gc{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;margin-top:8mm}
-.gc>div{background:var(--card);border-radius:3.5mm;padding:5mm 5.6mm;height:63mm}
-.gc .gn{font-size:14pt;font-weight:800;letter-spacing:-.02em}
+.gc>div.g{padding:0;overflow:hidden}
+.ban{height:22mm;display:block}
+.ban img{width:100%;height:100%;display:block}
+.in{padding:4mm 5.6mm 3mm}
+.gc .gr span{color:var(--sub);font-weight:500;margin-left:2mm}
+
+.gc{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;margin-top:5mm}
+.gc>div{background:var(--card);border-radius:3.5mm;padding:5mm 5.6mm;height:68mm}
+.gc .gn{font-size:13pt;font-weight:800;letter-spacing:-.02em}
 .gc .gr{font-size:8.5pt;color:var(--acc);font-weight:700;margin-top:.6mm}
 .gc .gs{font-size:8pt;color:var(--sub);margin-top:.4mm}
-.bl{list-style:none;margin:4mm 0 0;padding:0}
-.bl li{font-size:9.8pt;line-height:1.5;color:var(--ink2);padding-left:3.6mm;position:relative;margin-bottom:2.2mm}
+.bl{list-style:none;margin:2.8mm 0 0;padding:0}
+.bl li{font-size:9.5pt;line-height:1.5;color:var(--ink2);padding-left:3.6mm;position:relative;margin-bottom:1.5mm}
 .bl li::before{content:"";position:absolute;left:0;top:2.3mm;width:1.4mm;height:1.4mm;border-radius:50%;background:#B9BFC9}
 .bl em{font-style:normal;color:var(--ink);font-weight:700}
 .rf{display:inline-block;font-size:7pt;font-weight:700;color:var(--acc);background:#fff;border-radius:2mm;padding:0 1.5mm;margin-left:1.2mm;line-height:1.6}
@@ -161,85 +168,64 @@ svg .mono{font-family:Consolas,"Pretendard",monospace;font-size:11.5px}
  </defs>
 </svg>
 
-<!-- ===== 01 COVER ===== -->
-<section class="page cover">
- <div class="cv">
-  <div>
-   <div class="cv-top">GAME SERVER PROGRAMMER · PORTFOLIO 2026</div>
-   <div class="cv-h">라이브를 지키면서,<br>다음 개발이 쉬워지는<br>구조를 <em>만듭니다.</em></div>
-   <div class="cv-intro">5개 라이브 게임의 서버를<br>개발하고 운영하고 있습니다.</div>
-   <div class="cv-me"><span class="n">민경운</span><span class="r">게임 서버 프로그래머 · 2024.09 ~ 재직 중</span></div>
-   <div class="cv-ct"><span>insetour07@gmail.com</span><span>github.com/KyungUnMin</span></div>
-  </div>
-  <div class="st">
-   <div><div class="v">120,000 <em>→</em> 0</div><div class="l">하루 로그 누락 건수</div></div>
-   <div><div class="v">3,500<em>줄</em></div><div class="l">정리한 외부 SDK 잔재 코드</div></div>
-   <div><div class="v"><em>×</em>10</div><div class="l">마일리지 뽑기 도입 후 유료 재화 소모<br>패치 전후 한 달 DB 통계 비교</div></div>
-   <div><div class="v"><em>1</em>줄</div><div class="l">4주 추적한 버그의 수정 크기</div></div>
-   <div><div class="v"><em>3</em>개 게임</div><div class="l">같은 후원 라이브러리로 연동</div></div>
-   <div><div class="v"><em>5</em>개 게임</div><div class="l">모두에서 결제 · 정산 작업</div></div>
-  </div>
- </div>
- <div class="sg">
-  <div class="lb">이런 일을 잘합니다</div>
-  <div class="row">
-   <div><div class="n">01</div><h4>재현 안 되는 장애 추적</h4><p>가설을 하나씩 지우고,<br>원인만큼만 고칩니다.</p></div>
-   <div><div class="n">02</div><h4>결제 · 보상 정합성</h4><p>사라지거나 두 번 지급되는<br>경로부터 막습니다.</p></div>
-   <div><div class="n">03</div><h4>레거시를 안전하게</h4><p>VS2003부터 Node.js까지,<br>기존 동작을 지킵니다.</p></div>
-   <div><div class="n">04</div><h4>AI로 빠르게, 검증은 직접</h4><p>AI 결론도 데이터와<br>실험으로 확인합니다.</p></div>
-  </div>
- </div>
-</section>
-
 <!-- ===== 02 CAREER ===== -->
 <section class="page">
- <div class="top"><span class="no">경력</span><span class="chip">마상소프트 · 서버팀</span><span class="yr">2024.09 ~ 재직 중</span></div>
- <h1>5개 라이브 게임을 맡고 있습니다</h1>
- <div class="sum">서버팀 9명이 17개 라이브 서비스를 운영하는 환경입니다.</div>
- <div class="gc">
+ <div class="hd1">
   <div>
-   <div class="gn">마이크로볼츠</div><div class="gr">라이브 주 담당</div><div class="gs">C++ · Linux · MySQL</div>
+   <div class="nm">민경운<span>게임 서버 프로그래머</span></div>
+   <div class="co"><b>마상소프트 서버팀</b> · 2024.09 ~ 재직 중</div>
+   <div class="ds">서버팀 9명이 17개 라이브 서비스를 운영하는 환경에서, 5개 게임의 서버 개발과 운영을 맡고 있습니다.</div>
+  </div>
+  <div class="ct"><div>insetour07@gmail.com</div><div>github.com/KyungUnMin</div></div>
+ </div>
+ <div class="gc">
+  <div class="g">
+   <div class="ban" style="background:#010101"><img src="img/cover/microvolts.jpg" style="object-fit:contain;object-position:center" alt=""></div>
+   <div class="in"><div class="gn">마이크로볼츠</div><div class="gr">라이브 주 담당<span>C++ · Linux · MySQL</span></div>
    <ul class="bl">
     <li>로그 누락 <em>하루 12만 건 → 0</em><span class="rf">01</span></li>
     <li>리스폰 버그를 <em>1줄</em>로 수정<span class="rf">02</span></li>
     <li>클랜 서버 통합 <em>코드 수정 0</em><span class="rf">A</span></li>
     <li>마일리지 뽑기 <em>재화 소모 ×10</em> (전후 월 비교)</li>
-    <li>DB 지연 개선 · 라이브 장애 대응</li>
-   </ul>
+   </ul></div>
   </div>
-  <div>
-   <div class="gn">건즈 글로벌</div><div class="gr">신규 연동 · 결제 안정화</div><div class="gs">C++ · MySQL · Steam</div>
+  <div class="g">
+   <div class="ban" style="background:#111"><img src="img/cover/gunz.jpg" style="object-fit:cover;object-position:center 4%" alt=""></div>
+   <div class="in"><div class="gn">건즈 글로벌</div><div class="gr">신규 연동 · 결제 안정화<span>C++ · MySQL · Steam</span></div>
    <ul class="bl">
     <li>크리에이터 후원 <em>Steam 연동</em></li>
     <li>방송 시청 보상 <em>유실 · 중복 차단</em><span class="rf">03</span></li>
     <li>결제 동시 실행 버그 <em>9줄</em> 수정<span class="rf">C</span></li>
     <li>결제 · 환불 연동 버그 수정</li>
-   </ul>
+   </ul></div>
   </div>
-  <div>
-   <div class="gn">킹스레이드</div><div class="gr">Node.js 환경에 투입</div><div class="gs">Node.js · Redis · Docker</div>
+  <div class="g">
+   <div class="ban" style="background:#2a6fd1"><img src="img/cover/kingsraid.jpg" style="object-fit:cover;object-position:center 40%" alt=""></div>
+   <div class="in"><div class="gn">킹스레이드</div><div class="gr">Node.js 환경에 투입<span>Node.js · Redis · Docker</span></div>
    <ul class="bl">
     <li>소탕 콘텐츠 <em>3종 확장</em></li>
     <li>후원 기능 <em>Node.js로 재구현</em></li>
     <li>여러 서버 중 <em>한 대만</em> 환불 수집<span class="rf">04</span></li>
     <li>정산용 결제 기록 설계</li>
-   </ul>
+   </ul></div>
   </div>
-  <div>
-   <div class="gn">DK온라인</div><div class="gr">처음 맡은 프로젝트</div><div class="gs">C++ · MSSQL · 빌링 서버</div>
+  <div class="g">
+   <div class="ban" style="background:#242424"><img src="img/cover/dkonline.jpg" style="object-fit:contain;object-position:center" alt=""></div>
+   <div class="in"><div class="gn">DK온라인</div><div class="gr">처음 맡은 프로젝트<span>C++ · MSSQL · 빌링 서버</span></div>
    <ul class="bl">
     <li>외부 SDK 잔재 <em>3,500줄</em> 정리</li>
     <li>후원 기능 구현 <em>(30일 자동 만료)</em></li>
     <li>국내 빌링사 결제 연동</li>
-   </ul>
+   </ul></div>
   </div>
-  <div>
-   <div class="gn">스키드러쉬</div><div class="gr">레거시 서버 보안</div><div class="gs">C++ (VS2003) · MSSQL</div>
+  <div class="g">
+   <div class="ban" style="background:#333"><img src="img/cover/skidrush.jpg" style="object-fit:cover;object-position:center 22%" alt=""></div>
+   <div class="in"><div class="gn">스키드러쉬</div><div class="gr">레거시 서버 보안<span>C++ (VS2003) · MSSQL</span></div>
    <ul class="bl">
     <li>결제 키 <em>암호화</em> 저장<span class="rf">05</span></li>
     <li>VS2003에 <em>OpenSSL 1.1.1</em> 이식</li>
     <li>청약철회 아이템 회수 쿼리</li>
-   </ul>
+   </ul></div>
   </div>
   <div class="tech">
    <div class="gn">기술</div><div class="gr">업무에서 쓰는 것</div>
