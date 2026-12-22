@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>포트폴리오 점검 보고서</title>
+<style>
+@font-face{font-family:"Pretendard";src:url("fonts/PretendardVariable.woff2") format("woff2");font-weight:45 920}
+:root{--ink:#111418;--ink2:#3A414C;--sub:#6B7280;--faint:#A0A6B1;--line:#E6E8EC;--card:#F4F5F7;--acc:#2F54EB;--accs:#EAEFFE;
+--red:#E03E3E;--reds:#FDECEC;--yel:#B7791F;--yels:#FDF3DC;--grn:#2F855A;--grns:#E3F4EA}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Pretendard",sans-serif;color:var(--ink);font-size:15px;line-height:1.65;letter-spacing:-.01em;word-break:keep-all;background:#fff}
+.wrap{max-width:980px;margin:0 auto;padding:56px 32px 80px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--sub)}
+h1{font-size:34px;font-weight:800;letter-spacing:-.04em;margin:10px 0 6px;line-height:1.25}
+.meta{color:var(--sub);font-size:14px}
+.meta b{color:var(--ink2);font-weight:600}
+h2{font-size:22px;font-weight:800;letter-spacing:-.03em;margin:56px 0 6px}
+h2 small{font-size:13px;font-weight:600;color:var(--sub);margin-left:8px;letter-spacing:0}
+.lead{color:var(--sub);margin:0 0 18px;font-size:14px}
+p{margin:0}
+
+/* summary */
+.sum{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-top:28px}
+.box{background:var(--card);border-radius:14px;padding:22px 24px}
+.box h3{margin:0 0 10px;font-size:13px;font-weight:700;color:var(--acc)}
+.box p+p{margin-top:8px}
+.verdict{font-size:18px;font-weight:800;letter-spacing:-.02em;margin-top:12px;line-height:1.45}
+.cnt{display:flex;gap:10px;margin-top:4px}
+.cnt div{flex:1;border-radius:10px;padding:12px 14px;background:#fff}
+.cnt .n{font-size:28px;font-weight:800;line-height:1}
+.cnt .l{font-size:12px;color:var(--sub);margin-top:6px}
+.c-r .n{color:var(--red)} .c-y .n{color:var(--yel)} .c-g .n{color:var(--grn)}
+.tagline{font-size:13px;color:var(--sub);margin-top:12px}
+
+/* severity pill */
+.sv{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px;white-space:nowrap}
+.sv.r{background:var(--reds);color:var(--red)}
+.sv.y{background:var(--yels);color:var(--yel)}
+.sv.g{background:var(--grns);color:var(--grn)}
+.sv.u{background:var(--card);color:var(--sub)}
+
+/* plan */
+.plan{counter-reset:p;display:grid;gap:10px}
+.plan>div{display:grid;grid-template-columns:44px 1fr;gap:14px;border:1px solid var(--line);border-radius:12px;padding:16px 18px;align-items:start}
+.plan>div::before{counter-increment:p;content:counter(p);font-size:22px;font-weight:800;color:var(--acc);line-height:1.2}
+.plan h4{margin:0;font-size:16px;font-weight:800}
+.plan p{color:var(--ink2);font-size:14px;margin-top:4px}
+
+/* issue cards */
+.iss{display:grid;gap:12px}
+.it{border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.it .hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.it .no{font-weight:800;color:var(--faint);font-size:14px}
+.it .loc{font-size:12px;color:var(--sub);background:var(--card);border-radius:6px;padding:1px 8px}
+.it .cat{font-size:12px;color:var(--sub)}
+.it h4{margin:10px 0 0;font-size:16px;font-weight:800;letter-spacing:-.02em}
+.q{margin-top:10px;padding:8px 12px;border-left:3px solid var(--line);color:var(--ink2);font-size:14px;background:#FAFAFB}
+.why{margin-top:8px;color:var(--ink2);font-size:14px}
+.fix{margin-top:10px;font-size:14px;background:var(--accs);border-radius:8px;padding:10px 12px}
+.fix b{color:var(--acc);margin-right:6px}
+.ask{margin-top:8px;font-size:13px;color:var(--sub)}
+.ask b{color:var(--ink2)}
+
+/* matrix */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;font-weight:700;color:var(--sub);padding:0 8px 8px;border-bottom:2px solid var(--ink)}
+td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink2)}
+td:first-child{font-weight:700;color:var(--ink);white-space:nowrap}
+.mx td{text-align:center}
+.mx td:first-child,.mx td:last-child{text-align:left}
+.o{color:var(--grn);font-weight:800}.d{color:var(--yel);font-weight:800}.x{color:var(--red);font-weight:800}
+.legend{font-size:12px;color:var(--sub);margin-top:10px}
+
+/* two col lists */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+ul.clean{list-style:none;margin:0;padding:0}
+ul.clean li{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--ink2)}
+ul.clean li:last-child{border-bottom:0}
+ul.clean li b{color:var(--ink)}
+.foot{margin-top:56px;font-size:12px;color:var(--faint)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="eyebrow">PORTFOLIO REVIEW</div>
+<h1>포트폴리오 점검 보고서</h1>
+<div class="meta"><b>대상</b> 민경운_게임서버_포트폴리오.pdf (10쪽, 렌더 결과 전 페이지 확인) &nbsp;·&nbsp; <b>목표(추정)</b> 게임 서버 프로그래머 / 경력 약 2년, 주니어~미들 &nbsp;·&nbsp; <b>안 본 것</b> GitHub 링크 실제 내용, 채용 공고(JD)</div>
+
+<!-- SUMMARY -->
+<div class="sum">
+ <div class="box">
+  <h3>요약</h3>
+  <p>모든 케이스에 "버린 안 → 고른 안"과 이유가 있어서, 2년차에게 기대하는 수준보다 판단 근거가 잘 보입니다. 결제·보상 정합성이라는 강점도 사례 01·03·04·05로 일관되게 뒷받침됩니다.</p>
+  <p>가장 큰 약점은 <b>표지에서 가장 먼저 보이는 숫자 둘(−45%, ×10)이 포트폴리오 안 어디에서도 설명되지 않는다</b>는 점입니다. 또 사례 03·04·05는 해결 구조는 좋지만 "그래서 실제로 어떻게 확인했고, 라이브에 나갔는가"가 비어 있습니다.</p>
+  <div class="verdict">서류는 통과시킬 포트폴리오입니다.<br>다만 표지 숫자를 받쳐 주지 않으면 면접 첫 질문에서 신뢰가 깎입니다.</div>
+ </div>
+ <div class="box">
+  <h3>발견 건수</h3>
+  <div class="cnt">
+   <div class="c-r"><div class="n">1</div><div class="l">치명</div></div>
+   <div class="c-y"><div class="n">9</div><div class="l">중대</div></div>
+   <div class="c-g"><div class="n">6</div><div class="l">경미</div></div>
+  </div>
+  <div class="tagline">별도로 <span class="sv u">미확인</span> 1건: GitHub 저장소가 공개 상태인지 확인하지 못했습니다.</div>
+ </div>
+</div>
+
+<!-- PLAN -->
+<h2>먼저 고칠 5가지 <small>콜백에 미치는 영향 순</small></h2>
+<p class="lead">아래 다섯 개만 고쳐도 체감 신뢰도가 크게 올라갑니다.</p>
+<div class="plan">
+ <div><div><h4>표지 숫자 −45%와 ×10에 기준값을 붙인다</h4><p>원본 기록에 이미 있습니다. "월 수백만 원 규모 운영비 45% 이상 절감", "일 평균 약 4만 → 42만 RT". 숫자가 어디서 왔는지 한 줄이면 됩니다.</p></div></div>
+ <div><div><h4>사례 03·04·05에 '검증'과 '현재 상태' 한 줄씩</h4><p>QA에서 무엇을 확인했는지, 라이브에 나갔는지. 사례 01·02처럼 결과 문장이 있어야 성과로 읽힙니다.</p></div></div>
+ <div><div><h4>경력 페이지에 기간을 넣는다</h4><p>입사 연월과 게임별 담당 기간. "경력 약 2년"만으로는 연차 판단이 어렵습니다.</p></div></div>
+ <div><div><h4>사례 04의 설계값을 성과처럼 쓰지 않는다</h4><p>"5분 안에 인수 · 하루 약 24회"는 설계 기준입니다. "설계 기준"이라고 적거나, 실제 동작을 확인했으면 그 결과를 씁니다.</p></div></div>
+ <div><div><h4>GitHub 링크를 공개 상태로 확인한다</h4><p>표지와 10쪽에 두 번 나옵니다. 비공개면 검토자에게는 막다른 길입니다.</p></div></div>
+</div>
+
+<!-- ISSUES -->
+<h2>문제 목록 <small>심각도 순 · 인용과 수정안</small></h2>
+<p class="lead">수정안의 사실은 포트폴리오나 원본 업무 기록에 있는 것만 썼습니다. 확인이 필요한 곳은 따로 표시했습니다.</p>
+<div class="iss">
+
+ <div class="it">
+  <div class="hd"><span class="no">01</span><span class="sv r">치명</span><span class="loc">1쪽 표지 · 2쪽 경력</span><span class="cat">수치 추적 · 3E / 3H</span></div>
+  <h4>표지의 −45%, ×10이 포트폴리오 안에서 추적되지 않음</h4>
+  <div class="q">"−45% 서버 통합으로 줄인 운영비" · "×10 마일리지 뽑기 후 유료 재화 소모"</div>
+  <div class="why">표지 숫자 6개 중 4개는 사례 페이지로 이어지는데, 이 둘은 경력 카드에 한 줄씩만 있고 기준값도, 사례도 없습니다. 검토자가 가장 먼저 보는 숫자가 가장 근거가 약한 숫자입니다.</div>
+  <div class="fix"><b>수정안</b>표지 캡션: "월 수백만 원 규모 운영비, 서버 통합으로 45% 이상 절감" / "마일리지 뽑기 도입 후 유료 재화 소모 일 평균 약 4만 → 42만 RT". 공간이 되면 8쪽 짧은 사례 하나를 서버 통합으로 바꿉니다.</div>
+  <div class="ask"><b>확인 필요</b> 서버 통합에서 몇 대를 몇 대로 줄였는지, 비용을 무엇으로 쟀는지(청구서 비교 등).</div>
+ </div>
+
+ <div class="it">
+  <div class="hd"><span class="no">02</span><span class="sv y">중대</span><span class="loc">1쪽 · 2쪽</span><span class="cat">인과 · 3H</span></div>
+  <h4>×10이 마일리지 기능 때문이라는 근거가 없음</h4>
+  <div class="q">"마일리지 뽑기 후 유료 재화 소모"</div>
+  <div class="why">같은 시기의 이벤트·신규 상품 효과일 수도 있습니다. 면접관은 "비교 기간과 다른 요인은?"을 반드시 묻습니다.</div>
+  <div class="fix"><b>수정안</b>측정 기간을 함께 적거나, 표현을 "도입 전후 일 평균 비교"로 범위를 좁힙니다.</div>
+  <div class="ask"><b>확인 필요</b> 비교한 기간, 같은 기간의 다른 이벤트 여부.</div>
+ </div>
+
+ <div class="it">
+  <div class="hd"><span class="no">03</span><span class="sv y">중대</span><span class="loc">2쪽 경력</span><span class="cat">필수 정보 · 3G</span></div>
+  <h4>재직 기간과 게임별 담당 기간이 없음</h4>
+  <div class="q">"게임 서버 프로그래머 · 재직 중" · 표지 "경력 약 2년"</div>
+  <div class="why">연차는 레벨 판단의 첫 기준입니다. 5개 게임을 동시에 했는지 순차로 했는지도 기간이 있어야 읽힙니다.</div>
+  <div class="fix"><b>수정안</b>상단에 "2024.0X ~ 재직 중", 카드마다 담당 연도(예: 마이크로볼츠 2024~, 킹스레이드 2026.11~).</div>
+  <div class="ask"><b>확인 필요</b> 입사 연월, 게임별 시작 시점.</div>
+ </div>
+
+ <div class="it">
+  <div class="hd"><span class="no">04</span><span class="sv y">중대</span><span class="loc">6쪽 사례 04</span><span class="cat">성과 · 3E</span></div>
+  <h4>설계값이 성과 자리에 있음, 라이브 반영 여부 미확인</h4>
+  <div class="q">"서버 1대만 실행 — 장애 시 5분 안에 인수 · 호출은 하루 약 24회"</div>
+  <div class="why">원본 기록상 5분·24회는 설계 기준입니다. 성과(KPI) 자리에 두면 측정 결과로 읽힙니다.</div>
+  <div class="fix"><b>수정안</b>KPI 캡션을 "설계 기준: 장애 시 5분 안에 다른 서버가 인수"로 바꾸고, 검증했다면 "QA에서 서버 1대를 내려 인수 확인" 같은 결과를 덧붙입니다.</div>
+  <div class="ask"><b>확인 필요</b> 인수 동작을 실제로 테스트했는지, 라이브 배포 여부.</div>
+ </div>
+
+ <div class="it">
+  <div class="hd"><span class="no">05</span><span class="sv y">중대</span><span class="loc">5쪽 사례 03</span><span class="cat">검증 · 3E</span></div>
+  <h4>방송 시청 보상: 검증 방법과 결과가 없음</h4>
+  <div class="q">"유실 → 재전달 — 사라지던 보상을, 다시 받아오는 보상으로"</div>
+  <div class="why">구조 설명은 훌륭하지만, 실제로 통보 실패 상황을 만들어 중복이 막히는지 확인했는지가 빠져 있습니다. 이전에 실제 유실이 몇 건 있었는지도 없습니다.</div>
+  <div class="fix"><b>수정안</b>KPI 아래 한 줄: "검증: 통보 실패를 강제로 만들어 우편 1건만 생성되는 것 확인" (실제로 한 방법으로).</div>
+  <div class="ask"><b>확인 필요</b> 검증 방법, 기존 유실 건수(있다면), 라이브 반영 여부.</div>
+ </div>
+
+ <div class="it">
+  <div class="hd"><span class="no">06</span><span class="sv y">중대</span><span class="loc">7쪽 사례 05</span><span class="cat">성과 · 방어 가능성 · 3E / 3H</span></div>
+  <h4>결제 키 암호화: 결과가 구조 설명뿐이고, "RSA 해제 · 공개키"가 질문을 부름</h4>
+  <div class="q">"재료 3곳 분산 — 한 곳이 유출돼도 키를 만들 수 없음" · 그림 "RSA 해제 / 공개키"</div>
+  <div class="why">무엇이 바뀌었는지(소스와 git 기록에서 키 제거, 서버 정상 기동)가 결과로 적혀 있지 않습니다. 공개키로 복호화하는 구조는 보안 면접에서 "왜 공개키로 푸나요?"를 거의 확실히 부릅니다.</div>
+  <div class="fix"><b>수정안</b>KPI를 "소스 속 결제 키 0개"처럼 바뀐 상태로 쓰고, 그림의 RSA 단계에 이 구조를 고른 이유를 짧게 붙이거나 면접 답을 준비합니다.</div>
+  <div class="ask"><b>확인 필요</b> 스키드러쉬 라이브 반영 여부, git 기록 속 옛 키 처리(키 교체 여부).</div>
+ </div>
+
+ <div class="it">
+  <div class="hd"><span class="no">07</span><span class="sv y">중대</span><span class="loc">10쪽 TuxBase</span><span class="cat">성과 · 3E</span></div>
+  <h4>개인 프로젝트의 KPI가 구조이지 결과가 아님</h4>
+  <div class="q">"2개 스레드로 분리" · "2026.03 ~ 05 · 재개 예정"</div>
+  <div class="why">스레드를 나눈 것은 설계입니다. 테스트 수나 처리량 같은 결과가 없고, "재개 예정"은 멈춘 프로젝트로 읽힙니다.</div>
+  <div class="fix"><b>수정안</b>KPI를 실제 결과로(예: GTest 테스트 개수, 버퍼 경계 케이스 통과). 없으면 KPI 칸을 RingBuffer V1→V3 개선 요약으로 바꿉니다.</div>
+  <div class="ask"><b>확인 필요</b> GTest 테스트 수, 측정한 성능 수치가 있는지.</div>
+ </div>
+
+ <div class="it">
+  <div class="hd"><span class="no">08</span><span class="sv y">중대</span><span class="loc">전체</span><span class="cat">포지셔닝 공백 · 3C</span></div>
+  <h4>게임 서버 핵심 주제 중 '부하·동시성 수치'가 비어 있음</h4>
+  <div class="why">동기화(사례 02), 정합성, 레거시는 강합니다. 하지만 동시 접속자, 초당 처리량, 부하 테스트 같은 숫자는 한 번도 나오지 않습니다. 대형 게임사 서버 직무에서는 자주 묻는 영역입니다. 없는 수치를 지어 넣을 수는 없으니, 공백으로만 적습니다.</div>
+  <div class="fix"><b>수정안</b>업무에 수치가 있으면 사례 02(리전 분리)나 경력 카드에 규모를 넣고, 없으면 TuxBase에서 간단한 부하 테스트 결과를 만들어 채웁니다.</div>
+ </div>
+
+ <div class="it">
+  <div class="hd"><span class="no">09</span><span class="sv y">중대</span><span class="loc">8쪽 짧은 사례</span><span class="cat">선별 · 3B</span></div>
+  <h4>사례가 11개(본 사례 5 + 짧은 사례 6)로 선별이 약함</h4>
+  <div class="why">짧은 사례 C(9줄 수정)는 경력 카드와 겹치고, D(05:00 경계)는 한 문장으로는 무엇이 문제였는지 이해되지 않습니다.</div>
+  <div class="fix"><b>수정안</b>짧은 사례를 4개(A, B, E, F)로 줄이고, 남는 자리에 01번의 서버 통합 사례를 넣습니다.</div>
+ </div>
+
+ <div class="it">
+  <div class="hd"><span class="no">10</span><span class="sv y">중대</span><span class="loc">9쪽 AI 활용</span><span class="cat">성과 · 3E</span></div>
+  <h4>AI 흐름의 결과가 '리뷰 4차례'라는 과정뿐</h4>
+  <div class="q">"결과물은 테스트를 포함해 코드 리뷰 4차례를 거쳤습니다."</div>
+  <div class="why">리뷰 횟수는 결과가 아니라 과정입니다. 이 흐름으로 만든 후원 기능이 어떻게 됐는지(출시, 동작 일치 확인)가 결과입니다.</div>
+  <div class="fix"><b>수정안</b>"건즈의 결과 코드·예외 규칙을 테스트로 먼저 고정해, 두 게임의 동작을 같게 맞췄습니다." (원본 기록에 있는 내용)</div>
+ </div>
+
+ <div class="it">
+  <div class="hd"><span class="no">11</span><span class="sv g">경미</span><span class="loc">2쪽 경력</span><span class="cat">문장 · 3A</span></div>
+  <h4>결과 없이 이름만 있는 항목</h4>
+  <div class="q">"DB 지연 개선 · 라이브 장애 대응" · "결제 · 환불 연동 버그 수정" · "청약철회 아이템 회수 쿼리"</div>
+  <div class="fix"><b>수정안</b>무엇이 어떻게 바뀌었는지 한 마디씩 붙이거나, 다른 카드와 길이를 맞추려면 빼도 됩니다.</div>
+ </div>
+
+ <div class="it">
+  <div class="hd"><span class="no">12</span><span class="sv g">경미</span><span class="loc">2쪽 제목</span><span class="cat">역할 · 3E</span></div>
+  <h4>"맡고 있습니다"가 5개 모두 주 담당처럼 읽힘</h4>
+  <div class="q">"5개 라이브 게임을 맡고 있습니다"</div>
+  <div class="fix"><b>수정안</b>"5개 라이브 게임의 서버 개발에 참여하고 있습니다(마이크로볼츠 주 담당)". 카드의 역할 표시는 이미 좋습니다.</div>
+ </div>
+
+ <div class="it">
+  <div class="hd"><span class="no">13</span><span class="sv g">경미</span><span class="loc">4쪽 사례 02</span><span class="cat">검증 · 3E</span></div>
+  <h4>간헐 버그 검증 표본이 작고, 라이브 결과가 없음</h4>
+  <div class="q">"QA 리그전 6~7판 연속 재현 없음"</div>
+  <div class="fix"><b>수정안</b>라이브 반영 후 재발 여부를 알면 덧붙입니다. 없으면 면접에서 "재현 조건을 만들어 고친 전후를 비교했다"로 방어합니다.</div>
+ </div>
+
+ <div class="it">
+  <div class="hd"><span class="no">14</span><span class="sv g">경미</span><span class="loc">3쪽 사례 01</span><span class="cat">수치 · 3H</span></div>
+  <h4>"1년간 재발 없음"의 기간이 불분명</h4>
+  <div class="fix"><b>수정안</b>"2025.06 수정 이후 재발 없음"처럼 시작 시점을 적습니다.</div>
+ </div>
+
+ <div class="it">
+  <div class="hd"><span class="no">15</span><span class="sv g">경미</span><span class="loc">1쪽 표지</span><span class="cat">포지셔닝 · 3C</span></div>
+  <h4>한 줄 소개가 어느 서버 개발자에게나 해당됨</h4>
+  <div class="q">"라이브를 지키면서, 다음 개발이 쉬워지는 구조를 만듭니다."</div>
+  <div class="fix"><b>수정안</b>강점을 넣어 좁힙니다. 예: "결제와 보상이 사라지지 않게, 라이브 게임 서버를 고칩니다."</div>
+ </div>
+
+ <div class="it">
+  <div class="hd"><span class="no">16</span><span class="sv g">경미</span><span class="loc">9쪽 하단</span><span class="cat">3D</span></div>
+  <h4>"스킬 4종"은 목록이라 무게가 약함</h4>
+  <div class="fix"><b>수정안</b>하나만 골라 효과를 씁니다. 예: "인코딩 보존 규칙: AI가 레거시 소스(CP949)를 반복해서 깨뜨린 뒤 만든 규칙".</div>
+ </div>
+
+ <div class="it">
+  <div class="hd"><span class="no">—</span><span class="sv u">미확인</span><span class="loc">1쪽 · 10쪽</span><span class="cat">링크 · 3F</span></div>
+  <h4>GitHub 링크의 공개 여부</h4>
+  <div class="q">"github.com/KyungUnMin" · "github.com/KyungUnMin/TuxBase-MMO"</div>
+  <div class="why">이번 점검에서는 열어 보지 않았습니다. 비공개라면 치명입니다. 회사 업무 기록이 담긴 저장소가 공개로 걸려 있지 않은지도 같이 확인하세요.</div>
+ </div>
+</div>
+
+<!-- CASE MATRIX -->
+<h2>케이스별 평가 <small>3E 기준</small></h2>
+<p class="lead">비어 있는 칸이 곧 보강할 곳입니다.</p>
+<table class="mx">
+ <tr><th>사례</th><th>맥락</th><th>문제</th><th>역할</th><th>결정 근거</th><th>검증</th><th>성과</th><th>정직함</th><th>한 줄</th></tr>
+ <tr><td>01 로그 누락</td><td class="o">○</td><td class="o">○</td><td class="o">○</td><td class="o">○</td><td class="d">△</td><td class="o">○</td><td class="o">○</td><td>가장 강한 사례. 재발 없음 기간만 명확히</td></tr>
+ <tr><td>02 리스폰 버그</td><td class="o">○</td><td class="o">○</td><td class="o">○</td><td class="o">○</td><td class="d">△</td><td class="o">○</td><td class="o">○</td><td>재현 과정이 돋보임. 표본이 작음</td></tr>
+ <tr><td>03 시청 보상</td><td class="o">○</td><td class="o">○</td><td class="o">○</td><td class="o">○</td><td class="x">×</td><td class="d">△</td><td class="o">○</td><td>구조는 좋으나 확인 방법이 없음</td></tr>
+ <tr><td>04 환불 수집</td><td class="o">○</td><td class="o">○</td><td class="o">○</td><td class="o">○</td><td class="x">×</td><td class="d">△</td><td class="o">○</td><td>설계값과 결과를 구분해야 함</td></tr>
+ <tr><td>05 결제 키</td><td class="o">○</td><td class="o">○</td><td class="o">○</td><td class="o">○</td><td class="d">△</td><td class="d">△</td><td class="o">○</td><td>"진행 중" 표기는 좋음. 바뀐 상태를 결과로</td></tr>
+ <tr><td>TuxBase</td><td class="o">○</td><td class="d">△</td><td class="o">○</td><td class="o">○</td><td class="d">△</td><td class="x">×</td><td class="o">○</td><td>V1→V3 개선은 좋으나 수치 결과 없음</td></tr>
+</table>
+<div class="legend">○ 충분 · △ 약함 · × 없음</div>
+
+<!-- LEVEL -->
+<h2>레벨 평가 <small>목표: 2년차, 주니어~미들</small></h2>
+<table>
+ <tr><th style="width:16%">차원</th><th style="width:42%">보여 준 증거</th><th>판정</th></tr>
+ <tr><td>케이스 깊이</td><td>문제 · 해결 · 결과가 대부분 있음. 영향(CS 지연 해소, 사업팀 직접 확인)도 드러남</td><td><span class="sv g">미들 수준</span></td></tr>
+ <tr><td>오너십</td><td>후원 연동을 세 게임에 처음부터 끝까지 맡음, 마이크로볼츠 라이브 주 담당</td><td><span class="sv g">미들 수준</span></td></tr>
+ <tr><td>의사결정</td><td>모든 사례에 탈락한 대안과 이유가 있음. AI 결론을 데이터로 뒤집은 기록까지</td><td><span class="sv g">미들 이상</span></td></tr>
+ <tr><td>증거</td><td>01·02는 전후 비교가 있으나, 03·04·05는 검증 기록이 비어 있음</td><td><span class="sv y">주니어~미들</span></td></tr>
+</table>
+<p class="lead" style="margin-top:12px">주장한 레벨(약 2년)과 증거가 어긋나는 곳은 없습니다. 오히려 연차보다 판단 기록이 좋으므로, 증거 칸만 채우면 2~3년차 지원자 중 상위권으로 읽힙니다.</p>
+
+<!-- STRENGTHS + INTERVIEW -->
+<h2>잘된 점과 면접 대비</h2>
+<div class="two">
+ <div class="box">
+  <h3>잘된 점 (건드리지 말 것)</h3>
+  <ul class="clean">
+   <li><b>"버린 안 → 고른 안"</b> 카드. 예: "성능은 나중에 고칠 수 있지만, 사라진 로그는 되돌릴 수 없습니다." 판단 기준이 한 문장에 담겨 있습니다.</li>
+   <li><b>사례 02의 1줄 수정.</b> 4주 추적을 1줄로 끝냈다는 대비가 디버깅 실력을 바로 보여 줍니다.</li>
+   <li><b>상태를 정직하게 표기.</b> "마이크로볼츠 진행 중", "2건 반영, 3건 근거로 회신".</li>
+   <li><b>그림이 값을 함.</b> 사례 01의 세 가지 방식 비교, 사례 03의 순서 전후 비교는 가리면 이해가 안 됩니다.</li>
+   <li><b>환경 맥락.</b> "서버팀 9명이 17개 라이브 서비스"로 업무 강도를 한 줄에 보여 줌.</li>
+  </ul>
+ </div>
+ <div class="box">
+  <h3>면접관이 가장 먼저 물을 질문</h3>
+  <ul class="clean">
+   <li><b>1.</b> 운영비 45%는 무엇을 몇 대에서 몇 대로 줄였고, 무엇으로 쟀나요?</li>
+   <li><b>2.</b> 마일리지 때문에 10배가 됐다고 어떻게 확신하나요?</li>
+   <li><b>3.</b> 보상 통보가 실패하는 상황을 실제로 만들어 테스트해 봤나요?</li>
+   <li><b>4.</b> 결제 키를 왜 공개키로 복호화하나요? git 기록 속 옛 키는 교체했나요?</li>
+   <li><b>5.</b> AI가 만든 코드로 문제가 생긴 적은 없나요? (원본 기록에 건즈 사례가 있으니 회고로 답을 준비)</li>
+  </ul>
+ </div>
+</div>
+
+<!-- QUESTIONS FOR USER -->
+<h2>수정 전에 확인해 주세요</h2>
+<p class="lead">아래 사실은 원본 기록에서 찾지 못해 수정안에 넣지 않았습니다. 알려 주시면 문장으로 만들어 드립니다.</p>
+<ul class="clean">
+ <li><b>입사 연월</b>과 게임별 담당 시작 시점</li>
+ <li><b>서버 통합</b>: 통합 전후 서버 수, 비용 측정 방법</li>
+ <li><b>마일리지 ×10</b>: 비교한 기간, 같은 기간의 다른 이벤트</li>
+ <li><b>사례 03 · 04 · 05</b>: 검증 방법과 라이브 반영 여부</li>
+ <li><b>TuxBase</b>: GTest 테스트 수, 측정한 성능 수치</li>
+ <li><b>GitHub</b>: 두 링크가 공개 상태인지</li>
+</ul>
+
+<div class="foot">devfolio-review 기준으로 점검 · 포트폴리오 파일은 수정하지 않았습니다.</div>
+</div>
+</body>
+</html>
