@@ -1,0 +1,338 @@
+<title>민경운 지원 서류</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root {
+    --bg:         #FFFFFF;
+    --ink:        #15171A;
+    --ink-soft:   #3A3E44;
+    --muted:      #797F87;
+    --line:       #E6E8EA;
+    --line-firm:  #15171A;
+
+    --sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+            "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg:        #141619;
+      --ink:       #E9EAEC;
+      --ink-soft:  #C2C6CB;
+      --muted:     #8C9299;
+      --line:      #2A2E33;
+      --line-firm: #E9EAEC;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg:        #141619;
+    --ink:       #E9EAEC;
+    --ink-soft:  #C2C6CB;
+    --muted:     #8C9299;
+    --line:      #2A2E33;
+    --line-firm: #E9EAEC;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.8;
+    font-weight: 400;
+    letter-spacing: -0.003em;
+    word-break: keep-all;
+    -webkit-font-smoothing: antialiased;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .page {
+    max-width: 800px;
+    margin-inline: auto;
+    padding-inline: clamp(16px, 5vw, 48px);
+    padding-block: clamp(44px, 8vw, 96px);
+  }
+
+  /* ───── 머리글 ───── */
+
+  header { margin-bottom: 52px; }
+
+  h1 {
+    font-size: clamp(1.9rem, 5.5vw, 2.4rem);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+    margin: 0 0 10px;
+  }
+
+  .sub {
+    margin: 0;
+    font-size: 0.97rem;
+    color: var(--muted);
+  }
+
+  .apply {
+    margin: 22px 0 0;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+
+  /* ───── 라벨 / 본문 2단 ───── */
+
+  .row {
+    display: grid;
+    grid-template-columns: 112px 1fr;
+    gap: 0 36px;
+    padding-block: 30px;
+    border-top: 1px solid var(--line);
+  }
+
+  .row > h2 {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 0.01em;
+    line-height: 1.7;
+  }
+
+  .row > div { min-width: 0; }
+
+  .row.doc { border-top: 1.5px solid var(--line-firm); padding-top: 34px; }
+
+  /* ───── 경력 ───── */
+
+  .job-name {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: -0.015em;
+  }
+
+  .job-meta {
+    margin: 5px 0 0;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  .job-desc {
+    margin: 18px 0 0;
+    color: var(--ink-soft);
+    max-width: 62ch;
+  }
+
+  /* ───── 목록 ───── */
+
+  .plain { list-style: none; margin: 0; padding: 0; }
+
+  .plain li { padding-block: 3px; }
+
+  .plain li.main { font-weight: 600; }
+
+  .plain li.main::after {
+    content: "메인 담당";
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--muted);
+    margin-left: 9px;
+  }
+
+  .duties { list-style: none; margin: 0; padding: 0; }
+
+  .duties > li { break-inside: avoid; }
+
+  .duties > li + li { margin-top: 24px; }
+
+  .duties h3 {
+    margin: 0 0 4px;
+    font-size: 0.97rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .duties p {
+    margin: 0;
+    color: var(--ink-soft);
+    max-width: 62ch;
+  }
+
+  .duties .note {
+    margin-top: 4px;
+    font-size: 0.87rem;
+    color: var(--muted);
+  }
+
+  .stack { margin: 0; display: grid; gap: 7px; }
+
+  .stack div {
+    display: grid;
+    grid-template-columns: 106px 1fr;
+    gap: 0 16px;
+  }
+
+  .stack dt { color: var(--muted); font-size: 0.9rem; }
+  .stack dd { margin: 0; }
+
+  /* ───── 자기소개서 ───── */
+
+  .letter { display: flex; flex-direction: column; gap: 19px; max-width: 62ch; }
+
+  .letter p {
+    margin: 0;
+    color: var(--ink-soft);
+    line-height: 1.95;
+    break-inside: avoid;
+  }
+
+  @media (max-width: 620px) {
+    .row { grid-template-columns: 1fr; gap: 12px; }
+    .row > h2 { font-size: 0.82rem; }
+    .stack div { grid-template-columns: 98px 1fr; }
+  }
+
+  @media print {
+    @page { margin: 17mm 15mm; }
+    :root {
+      --bg: #FFFFFF; --ink: #000000; --ink-soft: #222222;
+      --muted: #5A5A5A; --line: #C8C8C8; --line-firm: #000000;
+    }
+    body { font-size: 10.3pt; line-height: 1.72; }
+    .page { padding: 0; max-width: none; }
+    header { margin-bottom: 32px; }
+    .row { padding-block: 20px; break-inside: auto; }
+    .row > h2 { break-after: avoid; }
+    .letter p { line-height: 1.8; }
+  }
+</style>
+
+<div class="page">
+
+  <header>
+    <h1>민경운</h1>
+    <p class="sub">게임 서버 개발자 · 총 경력 2년 3개월</p>
+    <p class="apply">㈜패러블 테크개발팀 유니티 개발자 지원</p>
+  </header>
+
+  <section class="row">
+    <h2>경력</h2>
+    <div>
+      <p class="job-name">㈜마상소프트 · 게임 서버 프로그래머</p>
+      <p class="job-meta">2024.09 – 재직 중 · 2년 3개월</p>
+      <p class="job-meta">서버팀 · 대리 · 팀원 &nbsp;/&nbsp; 담당 직무 서버개발자</p>
+      <p class="job-desc">마상소프트 서버팀에서 게임 서버 프로그래머로 근무하며, 5개 라이브 서비스의 게임 서버 콘텐츠 개발·운영·장애 대응을 담당했습니다. 이 중 마이크로볼츠의 라이브 서비스 주 담당자로서 운영 문의 대응과 장애 처리를 맡았으며, 게임 서버 개발부터 MySQL DB 설계·운영, Linux 환경의 서버 운영까지 담당했습니다.</p>
+    </div>
+  </section>
+
+  <section class="row">
+    <h2>담당 서비스</h2>
+    <div>
+      <ul class="plain">
+        <li class="main">마이크로볼츠</li>
+        <li>스키드러쉬</li>
+        <li>DK온라인</li>
+        <li>건즈</li>
+        <li>킹스레이드</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="row">
+    <h2>주요 작업</h2>
+    <div>
+      <ul class="plain">
+        <li>트위치·치지직 드롭스 연동</li>
+        <li>마상 크리에이터즈 라이브러리</li>
+        <li>출석판 시스템</li>
+        <li>킹스레이드 소탕 시스템</li>
+        <li>스키드러쉬 스키드 아이템</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="row">
+    <h2>담당 업무</h2>
+    <div>
+      <ul class="duties">
+        <li>
+          <h3>스트리밍 플랫폼 드롭스 연동 개발</h3>
+          <p>시청자가 방송을 시청하면 게임 아이템을 지급받는 드롭스 기능을 게임 서버에 연동했습니다. 트위치와 치지직을 지원하며, 스트리밍 플랫폼의 시청 데이터를 게임 서버의 아이템 지급 처리와 연결하는 작업을 담당했습니다.</p>
+          <p class="note">숲(SOOP) 연동 추가 예정</p>
+        </li>
+        <li>
+          <h3>마상 크리에이터즈 지원 DLL 개발</h3>
+          <p>사내 크리에이터 지원 시스템의 DLL을 구현하여 건즈 글로벌과 DK온라인에 적용했습니다. 두 게임의 서비스 구조 차이에 따라 각각 다른 결제 처리 방식(Steamworks API / 국내 빌링사 API)을 적용했습니다.</p>
+          <p class="note">사내 전 게임 프로젝트로 도입 진행 중</p>
+        </li>
+        <li>
+          <h3>라이브 서비스 운영 및 장애 대응</h3>
+          <p>다수의 라이브 서비스를 모니터링하며 장애 원인 분석 및 처리 로직 개선 업무를 수행했습니다. 대표적으로 일 평균 약 12만 건에 달하던 에러 로그 누락 문제를 분석하고 처리 구조를 개선하여, 1년이 지난 현재까지 동일 유형의 재발 없이 안정적인 운영을 유지하고 있습니다.</p>
+        </li>
+        <li>
+          <h3>게임 콘텐츠 서버 기능 설계 및 구현</h3>
+          <p>출석판 시스템을 기획 데이터 기반 구조로 재설계하여 신규 출석판 추가 시 서버 코드 수정 범위를 최소화했습니다. 또한 무기 튜닝 데이터 구조를 개선하여 기존 튜닝 데이터를 여러 무기에서 재사용할 수 있는 구조로 전환했습니다.</p>
+        </li>
+        <li>
+          <h3>킹스레이드 소탕 시스템 개발 참여</h3>
+          <p>Node.js, Docker, Redis 기반 환경에서 기존 소탕 시스템을 지하던전·길드 레이드로 확장하는 작업을 담당했습니다.</p>
+        </li>
+        <li>
+          <h3>스키드러쉬 콘텐츠 개발</h3>
+          <p>드리프트 자국을 표현하는 스키드마크 아이템 시스템과, 특정 콘텐츠에서만 추가 보상을 획득하는 패시브 아이템 시스템을 개발했습니다.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="row">
+    <h2>기술 스택</h2>
+    <div>
+      <dl class="stack">
+        <div>
+          <dt>언어</dt>
+          <dd>C++, C#, JavaScript</dd>
+        </div>
+        <div>
+          <dt>엔진</dt>
+          <dd>Unity, Unreal, DirectX</dd>
+        </div>
+        <div>
+          <dt>서버·네트워크</dt>
+          <dd>네트워킹, Node.js, Docker, Redis, Logstash</dd>
+        </div>
+        <div>
+          <dt>DB</dt>
+          <dd>MySQL 8.0, MSSQL (Microsoft SQL Server), SQL</dd>
+        </div>
+        <div>
+          <dt>OS</dt>
+          <dd>Linux (CentOS, Fedora), Windows</dd>
+        </div>
+        <div>
+          <dt>도구</dt>
+          <dd>Git, GitLab, SVN, Steamworks API</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="row doc">
+    <h2>자기소개서</h2>
+    <div>
+      <div class="letter">
+        <p>저는 게임을 직접 하는 것보다 보는 쪽을 더 즐거워하는 사람이었습니다. 우왁굳 채널을 보다가 이세계아이돌을 데뷔 때부터 지켜봤고, 패러블 소속 크리에이터인 마왕, 클라비스, 미르도 각각 2년 넘게 챙겨봤습니다. 요즘은 아이리제 노래를 즐겨 듣습니다. 퇴근하고 가장 먼저 켜는 것이 늘 인터넷 방송이었고, 몇 년째 변하지 않는 제 취미입니다.</p>
+
+        <p>게임 서버 개발자로 일하면서, 최근에는 AI에게 구현을 맡기는 비중이 크게 늘었습니다. 작업은 빨라졌지만 코드를 직접 손으로 짜던 때만큼의 만족감은 줄었고, 자연스럽게 제가 일에서 무엇을 즐거워했는지 돌아보게 됐습니다. 구현이 점점 쉬워지는 시대라면 결국 남는 차이는 무엇을 만드느냐, 그리고 그 대상을 얼마나 좋아하고 잘 아느냐라고 생각했습니다. 그 기준으로 봤을 때 제가 가장 오래, 가장 꾸준히 좋아해 온 것은 버추얼 콘텐츠였습니다. 그래서 지금까지 쌓은 커리어의 연장선이 아니라, 제가 진짜 즐거워하는 쪽에서 일해보기로 결정하고 패러블에 지원합니다.</p>
+
+        <p>다만 좋아하는 마음만 가지고 지원하지는 않았습니다. 지난 2년 3개월간 마상소프트 서버팀에서 라이브 서비스 게임 서버를 개발했고, 최근에는 담당 게임에 트위치·치지직 드롭스 연동 기능을 구현했습니다(숲 지원 예정). 시청자의 시청 데이터를 게임 서버와 연결해 아이템을 지급하는 구조로, 실시간 스트리밍과 서비스가 맞닿는 지점을 직접 다뤄본 경험입니다.</p>
+
+        <p>콘텐츠를 만들 때는 한 번 쓰고 끝나는 기능보다 다음 확장이 쉬운 구조를 고민합니다. 마이크로볼츠 출석판 이벤트를 맡았을 때 처음 요청은 두 가지 출석판을 각각 구현하는 것이었지만, 비슷한 콘텐츠가 계속 추가될 것이라 판단해 출석 시작 기준과 결석 처리 방식을 기획 데이터 조합으로 정의하는 범용 구조로 설계했고, 이후 신규 출석판을 서버 코드 수정 없이 추가할 수 있게 됐습니다. Unity와 C#은 학생 때 개인 프로젝트와 사내 킹스레이드 프로젝트에서 다뤘습니다.</p>
+
+        <p>새로운 환경에 빠르게 적응하는 데에도 자신이 있습니다. 서버팀 9명이 17개 라이브 서비스를 담당하는 환경에서 낯선 프로젝트에 투입되는 일이 잦았고, AI 코딩 에이전트를 업무 전반에 활용하며 모르는 코드와 기술을 빠르게 파악하는 방식에 익숙해졌습니다. 오래 좋아하고 응원해 온 크리에이터들의 콘텐츠를 기술로 뒷받침하는 사람이 되겠습니다.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
